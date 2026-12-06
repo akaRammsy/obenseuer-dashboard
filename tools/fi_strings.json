@@ -1,0 +1,1444 @@
+{
+ "ui": {
+  "Advance (OC)": "Etusijoitus (OC)",
+  "Alcohol Brewing": "Alkoholin valmistus",
+  "Alcohol in": "Alkoholi",
+  "Alcohol packaging": "Alkoholipakkaus",
+  "Alcohol: best bottle for each drink": "Alkoholi: paras pullo jokaiselle juomalle",
+  "All workstations": "Kaikki työpisteet",
+  "Animal Breeding": "Eläinten kasvatusta",
+  "Animal farm (cats)": "Eläintila (kissat)",
+  "Animal farm — cats for leather and meat": "Eläintila — kissat nahalle ja lihalle",
+  "Any consequences": "Mitä tahansa seuraukset",
+  "Apartments in plan": "Asunnot suunnitelmassa",
+  "Available now": "Saatavilla nyt",
+  "Bad ×0.6": "Huono ×0.6",
+  "Bank and scam invoices": "Pankki ja huijauslaskut",
+  "Bank freeze chance / letter": "Pankin jamautumisen todennäköisyys / kirje",
+  "Base fail": "Perusepäonnistuminen",
+  "Bazaar Security — police and jail": "Bazaar Security — poliisi ja vankila",
+  "Best buyer:": "Paras ostaja:",
+  "Best profit / batch": "Paras voitto / erä",
+  "Best profit / game hour": "Paras voitto / peli-tunti",
+  "Best route for": "Paras reitti",
+  "Bottles / L cost": "Pullot / L kustannus",
+  "Bottles: bought": "Pullot: ostetut",
+  "Bottles: collected empties (free)": "Pullot: kerätyt tyhjät (ilmaiset)",
+  "Bottles: made yourself": "Pullot: omatekemä",
+  "Bottling": "Pulloitus",
+  "Bars are scaled to the largest value in view.": "Palkit skaalautuvat suurimpaan arvoon näkymässä",
+  "Alcohol: per litre, no bottle": "Alkoholi: litraa kohden, ilman pulloa",
+  "Breed animals in cages in your tenement and slaughter them from the inventory. A grown cat (any colour) gives": "Kasvata eläimiä holoissa vuokratalossasi ja teurasta ne inventaariosta. Aikuinen kissa (mikä väri tahansa) antaa",
+  "Bribe / day": "Lahjoitus / päivä",
+  "Buy": "Osta",
+  "Buy cost": "Ostohinta",
+  "Buy everything a shop sells": "Osta kaikki mitä kauppa myy",
+  "Buy from": "Osta kohteesta",
+  "Buy the starting pair": "Osta aloituspari",
+  "Buy:": "Osta:",
+  "Buys at": "Ostaa kohteesta",
+  "Buys categories": "Ostaa kategoriat",
+  "Cash on hand": "Käteistä käteen",
+  "Certificate (OC)": "Todistus (OC)",
+  "Certificate: forge it (expected cost)": "Todistus: valmistele se (odotettu kustannus)",
+  "Certificate: found in a safe (free)": "Todistus: löytyy kovasta (ilmainen)",
+  "Cheapest source": "Halvin lähde",
+  "Chicken": "Kana",
+  "Clear plan": "Tyhjennä suunnitelma",
+  "Click a recipe for its full chain, raw-resource list and tickable steps.": "Klikkaa reseptiä nähdäksesi sen koko ketjun, raaka-aineluettelon ja merkittävät vaiheet.",
+  "Condition": "Kunto",
+  "Consequences": "Seuraukset",
+  "Container": "Säiliö",
+  "Contractor": "Rakentaja",
+  "Cost": "Kustannus",
+  "Count base fail chance": "Laske perus epäonnistumismahdollisuus",
+  "Craft everything (full vertical integration)": "Valmista kaikki (täysi vertikaalinen integrointi)",
+  "Crap ×0.3": "Crap ×0.3",
+  "Crime points / day": "Rikospisteet / päivä",
+  "Crime, bounty and jail": "Rikos, etsintäpalkkio ja vankeus",
+  "Crimes": "Rikokset",
+  "Currencies": "Valuutat",
+  "Currency": "Valuutta",
+  "Days to grow one": "Päiviä kasvaa yksi",
+  "Distilling also gives methanol, a sellable chemical used to purify green mushrooms. The wiki documents no effect of drinking it.": "Tislaus antaa myös metanolia, myytävän kemikaalin, jota käytetään vihreiden sienien puhdistamiseen. Wiki ei documenteeri sen juomisen vaikutusta.",
+  "Don't settle": "Älä tyydy",
+  "Done": "Valmis",
+  "Door and Mines positions (map.fistshake.net)": "Ovi ja kaivosten sijainnit (map.fistshake.net)",
+  "Drink part / L": "Juomiosa / L",
+  "Each (OC)": "Jokainen (OC)",
+  "Each step is valued at what its products are worth if you then take their best route (up to 3 steps deep), minus the other ingredients it needs. Machine time, fuel and your own time are not costed — the per-hour figure helps judge that.": "Jokainen vaihe arvioidaan sen tuotteiden arvon perusteella, jos otat niiden parhaan reitin (enintään 3 vaihetta syvemmälle), miinus muut ainesosat, joita se vaatii. Koneen aika, polttoaine ja oma ajasi ei lasketa kustannuksiin — tunnin luku auttaa arvioimaan sitä.",
+  "Eating or drinking it builds mushroom addiction and can give Fungal Disease (S.M.V.), which can kill if untreated (Fungicide or Dr. Pena's surgery). Selling it has no consequence.": "Syöminen tai juominen rakentaa sieni riippuvuutta ja voi aiheuttaa sientautia (S.M.V.), joka voi tappaa, jos se ei hoideta (Fungicide tai Dr. Pena's surgery). Myymisellä ei ole seurauksia.",
+  "Every crafting recipe in the game data by workstation, with multi-step chains costed down to raw resources,\n  every tenement renovation with its materials and unlock order, and where to buy, gather or make each resource.": "Jokainen pelidatan resepti työpisteittäin, monivaiheiset ketjut hintatietoineen raaka-aineisiin asti,\n  jokainen vuokratalon remontti sen materiaaleineen ja avausjärjestyksineen, sekä mistä kukin resurssi voi ostaa, kerätä tai valmistaa.",
+  "Every ingredient and renovation material: who sells it and for how much, who buys it best, which recipes make it, and where to gather it.": "Jokainen ainesosa ja remonttimateriaali: kuka myy sitä ja mille hinnalle, kuka ostaa sen parhaiten, mitkä reseptit tuottavat sen, ja mistä se löytyy kerättävänä.",
+  "Excellent ×3.51": "Excellent ×3.51",
+  "Expected output": "Odotettu tuotos",
+  "Expected revenue": "Odotettu tulot",
+  "Expensive goods — make or find, certify, sell to the Gold Jewellery Store (Bazaar, 0.5.x)": "Kalleita tavaroita — tee tai löydä, varmista, myy Gold Jewellery Storelle (Bazaar, 0.5.x)",
+  "Filter ingredients": "Suodata ainesosat",
+  "Filter ingredients…": "Suodata ainesosia…",
+  "Filter prices": "Suodata hinnat",
+  "Filter…": "Suodata…",
+  "Final (RM)": "Lopullinen (RM)",
+  "Final step:": "Viimeinen vaihe:",
+  "Crime, scams &amp; consequences": "Rikos, huijaukset &amp; seuraukset",
+  "Fine / day": "Sakko / päivä",
+  "Fine ×2.64": "Sakko ×2.64",
+  "Flat size": "Asunnon koko",
+  "For comparison: sell it alive": "Vertailuksi: myy se elävänä",
+  "Forged certificates let Torsten (Gold Jewellery Store) buy a valuable at 90% of value in RM. No detection rule is documented. A failed attempt destroys the certificate and the ink. Counterfeit Money fails 99% of the time and gives worthless Fake Money.": "Väärennetyt todistukset antavat Torstenin (Gold Jewellery Store) ostaa arvokkaan 90 % sen arvosta RM:ssa. Tunnistussääntöä ei ole dokumentoitu. Epäonnistunut yritys tuhoaa todistuksen ja musten. Counterfeit Money epäonnistuu 99 % tapauksista ja antaa arvottoman Fake Money.",
+  "From one animal": "Yhdestä eläimestä",
+  "Fungal Disease": "Sienitauti",
+  "Fungal Disease (S.M.V.)": "Sienitauti (S.M.V.)",
+  "Game files (your install, 0.5.19):": "Pelitiedostot (asennuksesi, 0.5.19):",
+  "Gatehouse — militia, jail, fines": "Portinvahvista — miliisi, vankila, sakot",
+  "Gather / other": "Keruu / muu",
+  "Gather:": "Keruu:",
+  "GitHub issue: account freeze (Oct 2026)": "GitHub-ongelma: tilin jäädytys (lokakuu 2026)",
+  "Gold Jewellery Store": "Gold Jewellery Store",
+  "Good ×1.89": "Hyvä ×1.89",
+  "Green mushrooms": "Vihreät sienet",
+  "Grinding meat, smelting metal and crushing ore remove stolen/owned status. Crafting with owned items while someone sees you counts as theft.": "Lihanylkeminen, metallin sulatus ja malmin murskaus poistavat varastetun/omistetun statuksen. Omistamillasi ainesosilla valmistaminen kun joku näkee sinut lasketaan varastukseksi.",
+  "Growing slots": "Kasvatuspaikat",
+  "Hide rows without a sell price": "Piilota rivit ilman myyntihintaa",
+  "Holds": "Sisältää",
+  "How it is valued": "Miten sitä arvostetaan",
+  "How to read this": "Miten tätä luetaan",
+  "How you get it": "Miten saat sen",
+  "Income / day": "Tulo / päivä",
+  "Income per day": "Tulo päivässä",
+  "Ingredient &amp; material prices": "Ainesosa- &amp; materiaalihinnat",
+  "Ingredient cost": "Ainesosan kustannus",
+  "Ingredients I craft myself": "Ainesosat, jotka valmistan itse",
+  "Interior Tenement A": "Tenement A:n sisätila",
+  "Intermediate items you make": "Välivaiheessa valmistamasi esineet",
+  "Item": "Esine",
+  "Item icons are the game's own sprites (© Loiste Interactive), exported locally to obenseuer\\icons — no internet needed. The whole page works offline.": "Esineikonit ovat pelin omia spritejä (© Loiste Interactive), viedyt paikallisesti kansioon obenseuer\\icons — internetiä ei tarvita. Koko sivu toimii ilman internetiä.",
+  "Items no shop sells start as": "Esineet, joita ei myydä kaupoissa, alkavat",
+  "Jail": "Vankila",
+  "Jail if caught": "Vankila, jos saadaan kiinni",
+  "Jump to:": "Hyppää:",
+  "Known gaps and conflicts": "Tunnetut puutteet ja ristiriidat",
+  "Label / bottle": "Merkintä / pullo",
+  "Large": "Suuri",
+  "Letters / day": "Kirjeet / päivä",
+  "Letters / day within limit": "Kirjeet / päivä rajan sisällä",
+  "Letters until a freeze": "Kirjeet ennen pakotusta",
+  "Liquids": "Nesteet",
+  "Long-term consequences — reference": "Pitkäaikaiset seuraukset — viite",
+  "Loot:": "Saalis:",
+  "Mailbox — send the letters": "Postilaatikko — lähetä kirjeet",
+  "Make": "Valmista",
+  "Make it": "Tee se",
+  "Map — where to buy and sell": "Kartta — mistä ostaa ja myydä",
+  "Material": "Materiaali",
+  "Materials (OC)": "Materiaalit (OC)",
+  "Materials / letter": "Materiaalit / kirjain",
+  "Max bounty I carry": "Maksimi etsintäpalkkio, jonka kantan",
+  "Meat:": "Liha:",
+  "Medium": "Keskikokoinen",
+  "Min. skill": "Min. taito",
+  "Mining": "Kaivous",
+  "Needs": "Tarvitsee",
+  "Needs certificate": "Tarvitsee todistuksen",
+  "Needs first": "Tarvitsee ensin",
+  "Net / L": "Netto / L",
+  "Net / day": "Netto / vrk",
+  "No certificate: sell to other shops": "Ei todistusta: myy muille kaupoille",
+  "No consequence tags": "Ei seurausmerkkejä",
+  "No map position:": "Ei karttapositio:",
+  "No recipes match.": "Ei vastaavia reseptejä.",
+  "Not matched to an item": "Ei vastaa kohdetta",
+  "Not sold in any shop": "Ei myydä missään kaupassa",
+  "Nothing consumed.": "Ei kulutusta.",
+  "OC +": "OC +",
+  "OC each": "OC kpl",
+  "OC fine →": "OC sakko →",
+  "OC if sold now (": "OC jos myydään nyt (",
+  "OC in,": "OC sisään,",
+  "OC materials,": "OC ainesosat,",
+  "OC per": "OC kohta",
+  "OC upkeep": "OC ylläpito",
+  "OC ·": "OC ·",
+  "OC, into your bank": "OC, pankkiisi",
+  "OC/meat": "OC/liha",
+  "Obenseuer — Crafting, Tenement &amp; Sourcing": "Obenseuer — Valmistus, vuokratalo &amp; Hankinta",
+  "OC per bottle.": "OC/pullo.",
+  "OC per game hour of machine time": "OC/pelitunti koneen ajasta",
+  "OC per unit": "OC/yksikkö",
+  "OC per unit)": "OC/yksikkö)",
+  "Obenseuer — crafting, tenement upgrades &amp; sourcing": "Obenseuer — valmistus, vuokrataloparannukset &amp; hankinta",
+  "Okay ×1": "Kelpo ×1",
+  "Only chains that start from shop-bought items": "Vain ketjut, jotka alkavat kaupasta ostetuista tavaroista",
+  "Only with consequences": "Vain seurauksin",
+  "Or make it": "Tai valmista se",
+  "Paperwork": "Paperityö",
+  "Pays back in": "Tasuu",
+  "Perfect ×4": "Täydellinen ×4",
+  "Plan": "Suunnitelma",
+  "Plan everything available now": "Suunnittele kaikki nyt saatavilla",
+  "Plan total": "Suunnitelman yhteensä",
+  "Planned": "Suunniteltu",
+  "Planned but missing a prerequisite that is neither done nor planned:": "Suunniteltu, mutta puuttuu edellytys, joka ei ole tehty eikä suunniteltu:",
+  "Police": "Poliisi",
+  "Poor ×0.41": "Huono ×0.41",
+  "Process times are the game's ProcessTime (game time). Farm plots use wiki times.": "Prosessiajat ovat pelin ProcessTime (peliaika). Pellot käyttävät wiki-aikoja.",
+  "Profit / batch": "Voitto / erä",
+  "Qty": "Määrä",
+  "Quality of your item": "Tavaran laatu",
+  "RM × quality": "RM × laatu",
+  "Radiation": "Säteily",
+  "Raw resources (full chain)": "Raaka-aineet (kokonaisketju)",
+  "Raw resources for one batch": "Raaka-aineet yhdelle erälle",
+  "Recipes": "Reseptit",
+  "Per bottle": "Pulloa kohden",
+  "Per letter:": "Kirjeä kohden:",
+  "Profit per batch": "Voitto erää kohden",
+  "Profit per item": "Voitto esineellä",
+  "RM paid per letter sent": "RM maksettu lähetetystä kirjeestä",
+  "Recipes shown": "Näytettävät reseptit",
+  "Renovation materials only": "Vain remonttimateriaalit",
+  "Rent by level 1 → 6": "Vuokra tasolla 1 → 6",
+  "Rent per week by the apartment's condition level (1 = lowest the tenant accepts … 6 = luxurious), and what the tenant needs before moving in.": "Viikkovuokra asunnon kuntoasteen mukaan (1 = alin mitä vuokranantaja hyväksyy … 6 = luksuksellinen), sekä se mitä vuokranantaja tarvitsee ennen muutosta.",
+  "Reset": "Nollaa",
+  "Reset all prices": "Nollaa kaikki hinnat",
+  "Reset to defaults": "Palauta oletusarvot",
+  "Residential + Bazaar": "Asuin + Basari",
+  "Residential locations (obenseuer.stalburg.net)": "Asuinpaikat (obenseuer.stalburg.net)",
+  "Resource Recycling": "Resurssien kierrätys",
+  "Rock Mining": "Kivikaivos",
+  "Scaled ×": "Skaalattu ×",
+  "Scam and forgery calculators →": "Huijaus- ja valehtelulaskurit →",
+  "Scam invoices — profit vs. getting caught": "Huijauslaskut — voitto vs. karkkeminen",
+  "Search": "Haku",
+  "Search item": "Hae esine",
+  "Search item…": "Hae esine…",
+  "Search recipe, ingredient or station…": "Hae resepti, ainesosa tai työpiste…",
+  "Sell / L": "Myy / L",
+  "Sell Leather Roll": "Myy nahkarulla",
+  "Sell each": "Myy kukin",
+  "Sell price": "Myyntihinta",
+  "Sell raw meat": "Myy raakaa lihaa",
+  "Sell to (best)": "Myy (paras)",
+  "Sell:": "Myy:",
+  "Sells at": "Myy",
+  "Sells for (OC)": "Myydään (OC)",
+  "Settle each day: bribe (OC, can fail)": "Maksa päivittäin: lahjoitus (OC, voi epäonnistua)",
+  "Settle each day: pay fine (RM)": "Maksa päivittäin: sakko (RM)",
+  "Setup": "Asetukset",
+  "Shopping list for planned upgrades": "Ostoslista suunnitelluille parannuksille",
+  "Skill:": "Taito:",
+  "Skin:": "Iho:",
+  "Slots S / M / L": "Paikat S / M / L",
+  "Small cages": "Pienet häkit",
+  "Smithed or smelted valuables have no certificate; Torsten buys only with one (found in safes or forged). Carrying stolen valuables makes militiamen stop you.": "Hitautetut tai sulatetut arvokkuudet eivät varmenteella; Torsten ostaa vain varmenteen kanssa (löytyy kappaista tai väärennetty). Varastettujen arvokkuuksien kantoaminen saa militsiimiä pysäyttämään sinut.",
+  "Sold in shops": "Myydään kaupoissa",
+  "Some recipe outputs have no value in the data (e.g. plants before harvest, Shit, Ruined Mash), so profit shows as a loss of the input cost.": "Joidenkin reseptien tuotteilla ei ole arvoa datassa (esim. kasvit ennen sadonkorjuutta, Shit, Ruined Mash), joten voitto näkyy syöttökulujen tappiona.",
+  "Sources &amp; gaps": "Lähteet &amp; puutteet",
+  "Sources:": "Lähteet:",
+  "Steam patch notes": "Steam-päivitykset",
+  "Steam: “How invoices work?” (Feb 2025)": "Steam: „Miten laskut toimivat?“ (helmik. 2025)",
+  "Steps": "Vaiheet",
+  "Still from the wiki": "Wikistä",
+  "Stolen goods and laundering": "Varastetut tavarat ja rahanpesu",
+  "Suomeksi": "Suomeksi",
+  "Takes": "Kestää",
+  "Tenant": "Vuokralainen",
+  "Tenants and the rent they pay (game file CharactersRent.json)": "Vuokraajat ja heidän maksamansa vuokra (pelitiedosto CharactersRent.json)",
+  "Tenement upgrades": "Vuokratalon parannukset",
+  "Tenement-wide upgrades (stairwell, basement, sauna …) are assumed to need the previous level when the wiki lists no prerequisite; these show as “(assumed)”. Apartment upgrades follow the wiki exactly, since it says most do not need the previous level.": "Koko vuokrataloa koskevat parannukset (portaikko, kellari, sauna …) oletetaan vaativan edellisen tason, kun wiki ei mainitse edellytystä; näkyvät muodossa „(oletettu)“. Asuntoparannukset noudattavat wikii täsmälleen, sillä siinä kerrotaan, että useimmissa ei tarvita edellistä tasoa.",
+  "The chain follows your “Ingredients I craft myself” choices; ticking or unticking an ingredient there changes the steps below.": "Ketju seuraa „Ainesosat, joita valmistan itse“ -valintoja; ainesosan valinta tai poisto siellä muuttaa alla olevia vaiheita.",
+  "The map library is missing: keep the obenseuer folder next to this page.": "Karttakirjasto puuttuu: pidä obenseuer-kansio tämän sivun vieressä.",
+  "The other side of profit: what illegal or risky recipes cost you later. Every recipe in the table carries consequence tags (hover them; filter with the menu above the table).\n   The calculators weigh scam invoices and forged certificates against fines, jail and lost goods. Numbers marked": "Voiton toinen puoli: mitä laittomat tai riskialttiit reseptit maksaavat myöhemmin. Jokainen taulukon resepti sisältää seurausmerkinnät (viipele niiden päällä; suodata yläpuolelta löytyvällä valikolla).\n   Laskurit painottavat huijauslaskut ja väärennetyt todistukset sakkoja, vankeutta ja kadonneita tavaroita vasten. Numerot merkitty",
+  "Tick Plan on upgrades to get a combined shopping list.": "Valitse parannukset saadaksesi yhdistetyn ostoslistan.",
+  "Time": "Aika",
+  "Total (OC)": "Yhteensä (OC)",
+  "Trader": "Kauppias",
+  "Traders": "Kauppiaat",
+  "Tree Chopping": "Puunkaato",
+  "Unit (OC)": "Yksikkö (OC)",
+  "Unlock step": "Aukaisevaihe",
+  "Upgrade": "Parannus",
+  "Use Leather Roll in renovations (saves shop price)": "Käytä Leather Roll remo...",
+  "Value": "Arvo",
+  "Value added": "Lisäarvo",
+  "What you can make from": "Mitä voit tehdä siitä",
+  "Where": "Missä",
+  "Where bottles come from": "Mistä pullot tulevat",
+  "Where to get resources": "Mistä saada resursseja",
+  "Workstation": "Työpiste",
+  "Your installed game files (0.5.19)": "Asennetut pelitiedostosi (0.5.19)",
+  "available now": "saatavilla nyt",
+  "barely:": "apena:",
+  "before any fine or jail": "ennen mitään sakkoa tai vankeutta",
+  "bought from": "ostettu",
+  "buy ingredients": "osta ainesosat",
+  "cash (face value)": "käteinen (nimellisarvo)",
+  "Torsten pays base value × quality × 0.9 in RM and keeps the certificate. Smithed gold and silver come without one. Bars are priced at Torsten's 110% unless you craft them (see “Ingredients I craft myself”).": "Torsten maksaa perusarvon × laatu × 0.9 RM:ää ja pitää todistuksen. Valmiit kulta- ja hopearahat ilman sitä. Rahat hinnoitellaan Torstenin 110 %:lla, ellei sinä valmista niitä (ks. ”Ainesosat, joita valmistan itse”).",
+  "chance with": "mahdollisuus",
+  "collected empty (counted at what the empty sells for)": "kerätty tyhjänä (laskettu tyhjän myyntihinnan mukaan)",
+  "contractor days in total": "rakentajapäivät yhteensä",
+  "crime points (both from the game files); the lawyer's price is not in the data files.": "rikospisteet (molemmat pelitiedostoista); asianajajan hinta ei ole datatiedostoissa.",
+  "crime points ÷": "rikospisteet ÷",
+  "est.": "arv.",
+  "found / looted": "löydetty / ryöstetty",
+  "from game ratio": "pelin suhde",
+  "game file": "pelitiedosto",
+  "gather for free": "kerää ilmaiseksi",
+  "instead of": "sijasta",
+  "letters (": "kirjaimet (",
+  "materials +": "materiaalit +",
+  "more — narrow the search.": "lisää — rajoita hakua.",
+  "next step": "seuraava vaihe",
+  "no buyer in the game data": "ei ostajaa pelidatassa",
+  "no shop — loot or gather": "ei kauppaa — ryöstä tai kerää",
+  "no value data": "ei arvotietoja",
+  "not published": "ei julkaistu",
+  "nothing consumed": "ei kulutettu mitään",
+  "one every": "yksi joka",
+  "over your limit": "yli rajan",
+  "counts consumed ingredients. Containers and tools a recipe gives back (jars, canisters, syringes) are netted out. Machines, fuel and power are not costed.": "laskee kulutetut ainesosat. Säiliöt ja työkalut, joita resepti palauttaa (purkit, kanistrat, syringät) vähennetään. Koneet, polttoaine ja virta eivät sisälly hintaan.",
+  "player test": "pelaajatestaus",
+  "points ÷": "pisteet ÷",
+  "replaces a bought roll (renovations: Sauna & Pier, Basement sauna, Mushroom farm)": "korvaa ostetun rullan (remonnat: Sauna & Pier, Basement sauna, Mushroom farm)",
+  "s per day": "s vuorokausi",
+  "sell instead (": "myy sen sijaan (",
+  "sell the product": "myy tuote",
+  "sell to": "myy",
+  "selling now": "myydään nyt",
+  "sources &amp; gaps": "lähteet &amp; puutteet",
+  "stamps + paper + envelope,": "postimerkit + paperi + kirjekuori,",
+  "unverified: the trader data lets Colton (Gatehouse) buy anything at 70%; the wiki says Emma-Maija pays only about 8 OC for a cat": "epävarma: kauppiasdata antaa Coltonin (Gatehouse) ostaa mitä tahansa 70 %:lla; wiki sanoo Emma-Maijan maksavan vain noin 8 OC kissasta",
+  "version 0.5.19": "versio 0.5.19",
+  "vs selling now": "vs. myynti nyt",
+  "with a sell price": "myyntihinnalla",
+  "worth it:": "kannattaa:",
+  "· floors": "· kerrokset",
+  "· make": "· tee",
+  "— OC each (litre for liquids). Defaults: cheapest shop price; items no shop sells use the game's item value (marked est.)": "— OC kpl (litra nestemäille). Oletukset: halvin kauppahinta; tuotteita, joita ei myydä missään kaupassa, käytetään pelin esineen arvoa (merkitty est.)",
+  "— about": "— noin",
+  "— no price data.": "— ei hinnatietoja.",
+  "— no shop sells it; costed at item value. Edit its price or gather it.\"": "— ei kauppa myy sitä; hinnoiteltu esineen arvolla. Muuta hintaa tai kerää se.\"",
+  "— tick an ingredient and every recipe using it is costed at what it takes to make (chains through every step), not the shop price": "— valitse ainesosa ja jokainen resepti, joka sitä käyttää, hinnoitellaan sen valmistuskustannuksen mukaan (ketjuu joka vaiheessa), ei kauppahinnan mukaan",
+  "— uses": "— käyttää",
+  "per jail hour (game file)": "vankilatunti (peltiedosto)",
+  "per letter": "kirjainkohta",
+  "per litre": "litrakohta",
+  "slots − 2 per cage for the breeding pair": "paikat − 2 haudakohta kasvatuspari",
+  "to build a shopping list. Apartment upgrades are paid per apartment.\n   Material cost uses your prices and crafting choices above; the RM final payment is converted at your RM rate.": "ostoslistan luomiseksi. Asuntoparannukset maksetaan asunnon kohti.\n   Materiaalikustannukset käyttävät hintoasi ja valintasi yllä; RM-lopullinen maksu muunnetaan RM-kurssillasi.",
+  "· per apartment": "· asunnon kohti",
+  "— wiki price lists = item value × 1.5": "— wiki-hintalistat = item arvo × 1.5",
+  "← All recipes": "← Kaikki recipe",
+  "% chance per paid letter and jails you 1 hour per": "% mahdollisuus per maksettu kirjain ja vankeuttaa sinut 1 h per",
+  "% craft fail": "% valmistus epäonnistuu",
+  "% each, game file)": "% kukin, pelitiedosto)",
+  "% fail": "% epäonnistuu",
+  "% fail)": "% epäonnistuu)",
+  "(as “": "(kuten “",
+  "(assumed)": "(oletettu)",
+  "(badge “no shop”); untick to cost them at your own price instead. Pick the recipe for each step from the menu.": "(merkki “ei kauppaa”); poista valinta, jotta ne lasketaan omalla hinnallasi. Valitse kunkin vaiheen resepti valikosta.",
+  ") is as good as or better than any next step at your current prices.": ") on yhtä hyvä tai parempi kuin mikään seuraava vaihe nykyisillä hinnoillasi.",
+  "); a label adds": "); etiketti lisää",
+  "+ bought pairs": "+ ostetut parit",
+  ", about": ", noin",
+  ". Bottle it first: wine bottles and fancy glass bottles pay the most.": ". Pullota se ensin: viinipullot ja hienot lasipullot maksavat eniten.",
+  "1 RM =": "1 RM =",
+  "10 L Bottle": "10 L pullo",
+  ": count the brown slots in your cage and time one litter, then type them in.": ": laske ruskeat paikat häkistäsi ja ajoita yksi pentue, syötä sitten ne.",
+  ": process further via": ": käsittele edelleen kautta",
+  ": with “Count base fail chance” on, output = (1 − fail) × normal output + fail × failure output. Fail chance is the recipe's base value; your skill and machine lower it.": ": kun “Laske perus epäonnistumismahdollisuus” on päällä, tuotos = (1 − epäonnistuu) × normaali tuotos + epäonnistuu × epäonnistumistuotos. Epäonnistumismahdollisuus on reseptin perusarvo; taitosi ja kone alentaa sitä.",
+  "= the chain needs something no shop sells (loot, gather or byproduct), costed at item value — hover it to see what.": "= ketju tarvitsee jotain, mitä mikään kauppa ei myy (saalis, keräily tai sivutuote), hinnattu esineen arvolla — aseta hiiri päälle nähdäksesi mitä.",
+  "ATM booth — payouts arrive in your bank": "ATM booth — maksut saapuvat pankkiisi",
+  "About": "Tietoja",
+  "About &amp; sources": "Tietoja &amp; lähteet",
+  "Account frozen today": "Tili jäädytetty tänään",
+  "Addictions": "Riippuvuudet",
+  "Animal": "Eläin",
+  "Animal farm: slots per cage, growth time, upkeep and chicken egg rate are not published; the calculator uses your numbers (defaults are placeholders).": "Eläintila: paikat per häkki, kasvuaika, ylläpito ja kananmunien tuotannonopeus eivät ole julkistettu; laskin käyttää numeroitasi (oletukset ovat paikkamerkkejä).",
+  "Animals": "Eläimet",
+  "Area": "Alue",
+  "Best profit now": "Paras voitto nyt",
+  "Bribe OC per point": "Lahjoitus OC per piste",
+  "Category": "Kategoria",
+  "Certificate": "Todistus",
+  "Clear filters": "Tyhjennä suodattimet",
+  "Cleared ticks, plans, step ticks, crafting choices, price edits and settings.": "Poistettu valinnat, suunnitelmat, vaihevalinnat, valmistusvalinnat, hinnamuokkaukset ja asetukset.",
+  "Click a dot for items and prices. Cheapest 3 shops per ingredient, best 3 buyers per product. Switch between the Residential + Bazaar map and the Mines map; the count shows how many places are on each.": "Klikkaa pistettä nähdäksesi tuotteet ja hinnat. Halvimmat 3 kauppaa per ainesosa, parhaat 3 ostajaa per tuote. Vaihda Asuinalue- ja Basaarikartan sekä Kaivoskartan välillä; luku näyttää paikkamäärän kussakin.",
+  "Close": "Sulje",
+  "Compare with “No certificate”: in the game data (0.5.19) the One Stop Shop also pays 90% of value without a certificate; whether it still does in 0.5.x is unverified. Quality changes the price only of items that come in random quality (tableware, ducks, mechanical watches); bars, nuggets and digital watches have one fixed price. Smithed quality depends on your Smithing skill. Silver items lose money at Okay quality and start paying from Good (pots, urns, vases, teapots) or Fine (bars, trays, ducks).": "Vergleiche mit „Kein Todistus“: pelidatassa (0.5.19) One Stop Shop maksaa myös 90 % arvosta ilman todistusta; onko se edelleen näin 0.5.x:ssä on tukimaton. Laatu muuttaa hintaa vain tuotteissa, joissa laatu on satunnainen (astiat, ankat, mekaaniset kellot); pullot, nuggetit ja digitaaliset kellot ovat yhdellä kiinteällä hinnalla. Sepäntyön laatu riippuu sepätaitostasi. Hopeaesineet tuottavat tappiota Okay-laadulla ja alkavat maksaa Good-laadulta (pannut, urnat, vaasit, teepannut) tai Fine-laadulta (pullot, tarjoilulaudat, ankat).",
+  "Cost per item (OC)": "Kustannus per tuote (OC)",
+  "Crime": "Rikos",
+  "Crime points per letter": "Rikospisteet per kirjain",
+  "Distilling also gives methanol, a sellable chemical used to purify green mushrooms. No effect of drinking it is known.": "Tislaus tuottaa myös metanolia, myytävää kemikaalia, jota käytetään vihreiden sienten puhdistamiseen. Sen juomisen vaikutusta ei tunneta.",
+  "Drinking builds alcohol addiction (above 100% it drains mental health); light alcohol and sauna help. Torsten won't serve you while Drunk is 35 or more. Selling has no consequence.": "Juominen lisää alkoholiiriippuvuutta (yli 100 % se vie mielenterveyttä); kevyet alkoholit ja sauna auttavat. Torsten ei tarjoile, kun Humala on 35 tai enemmän. Myymisellä ei ole seurauksia.",
+  "Field guide · game data 0.5.19": "Kenttäopas · pelidata 0.5.19",
+  "Find what’s worth crafting, plan your tenement, see where to get everything.": "Löydä mitä kannattaa valmistaa, suunnittele vuokratalosi, katso mistä saat kaiken.",
+  "Fine RM per point": "Sakko RM per piste",
+  "Forgery: Bottle of Ink and Fancy Paper are bought at the game's shop prices (edit them under prices). No detection or penalty for forged certificates is documented.": "Väärennös: Mustepullo ja Siisti paperi ostetaan pelin kauppahinnoilla (muokkaa niitä hinnastoista). Väärennettyjen todistusten havaitsemisesta tai rangaistuksista ei ole dokumentoitua.",
+  "Game data: version 0.5.19": "Pelidata: versio 0.5.19",
+  "Growth time and slots per cage are": "Kasvuaika ja paikat per käfig ovat",
+  "Harvest {0} per plant": "Sato {0} per kasvi",
+  "How profit is calculated": "Miten voittoa lasketaan",
+  "Item values, recipes, traders, renovations, bottles, rent and icons are read straight from the installed game files.": "Tuotearvot, reseptit, kauppiaat, remontit, pulloat, vuokra ja ikonit luetaan suoraan asennetusta pelikansiosta.",
+  "Known from the start.": "Tunnettu alusta asti.",
+  "Light theme": "Vaalea teema",
+  "Locked": "Lukittu",
+  "Maps: the game’s own in-game maps (Residential + Bazaar, and the Mines), exported from the game files. Marker positions for building doors and Mines spots come from map.fistshake.net: Bazaar shops are pinned at their doors; Mines spots (Service Area, Shroom Farm, OS Mining Services, Saunaklonkku Island, mining claims) are that map’s labels, so the Mine Market sits at “Service Area”. The map images are in the obenseuer\\maps folder next to this page and the map library (OpenLayers 10.4.0) is in obenseuer\\lib, so nothing needs the internet.": "Kartat: pelin omat pelisisäiset kartat (Asuinalue + Bazaari sekä Kaivot), viedyt pelitiedostoista. Merkkipaikat rakentamien ovet ja Kaivoksen kohteet viety map.fistshake.netistä: Bazaarin kaupat kiinnitetään oviin; Kaivoksen kohteet (Palvelualue, Sienifarmi, OS Mining Services, Saunaklonkku-saari, kaivausalueet) ovat kyseisen kartan tunnisteita, joten Kaivosmarkkinat sijaitsevat ”Palvelualueella”. Karttakuvat ovat obenseuer\\maps-kansiossa tällä sivun vieressä ja karttakirjasto (OpenLayers 10.4.0) on obenseuer\\lib-kansiossa, joten internetiä ei tarvita.",
+  "Market": "Markkinat",
+  "Material cost uses your prices and crafting choices above; the RM final payment is converted at your RM rate.": "Ainesosakustannukset käyttävät hintoja ja valmistusvalintoja yllä; RM-lopullinen maksu muunnetaan määrittämälläsi RM-kurssilla.",
+  "Must be learned, but no source was found in the game files (maybe a quest or a person).": "On opittava, mutta pelitiedostoista ei löytynyt lähdettä (ehkä tehtävä tai henkilö).",
+  "Items.json, Recipes.json, CharactersRent.json and StorageSpawnCategory.json from StreamingAssets; traders, renovations, furniture prices, vending machines, the scam freeze chance (3.5% per letter), the fine multiplier (1.5) and jail time (1 h per 250 crime points) from the scene and resource files, read with UnityPy; item icons from the game's sprites. The game folder was only read.": "Items.json, Recipes.json, CharactersRent.json ja StorageSpawnCategory.json StreamingAssetsista; kauppiaat, remontit, huonekaluhinnat, myymäläautomaatit, huijausjäädytysmahdollisuus (3.5% per kirjain), sakkerotin (1.5) ja vankiluaika (1 h per 250 rikospistettä) scenestä ja resurssitiedostoista, luettu UnityPyllä; esineikoniit pelin spriteistä. Pelihakemisto luettiin ainoastaan.",
+  "My workstations": "Omat työpisteet",
+  "Not in the game's data files:": "Ei pelin tiedostoissa:",
+  "Notes": "Muistiinpanot",
+  "Numbers marked": "Numerot merkitty",
+  "Obenseuer": "Obenseuer",
+  "On fail": "Epäonnistuessa",
+  "Only what I can make": "Vain mitä voin valmistaa",
+  "Prices": "Hinnat",
+  "Process times are the game's ProcessTime (game time).": "Prosessiajat ovat pelin ProcessTime (peliaika).",
+  "Profit per batch = expected output × best trader price − ingredient cost (bottles and labels included).": "Voitto per erä = odotettu tuotos × paras kauppiahinta − ainesosakustannus (pulot ja etiketit mukana).",
+  "Read {0}: always teaches this recipe.": "Lue {0}: opettaa aina tämän reseptin.",
+  "Read {0}: teaches {1} random recipes from a pool of {2}.": "Lue {0}: opettaa {1} satunnaista reseptiä {2}:sta joukosta.",
+  "Recipe book": "Reseptikirja",
+  "Recipe book, teaches {0} random recipe(s) from a pool of {1}:": "Reseptikirja, opettaa {0} satunnaista reseptiä {1}:sta joukosta:",
+  "Recipe for": "Resepti:",
+  "Recipe must be learned": "Resepti on opittava",
+  "Recipe note": "Reseptin huomio",
+  "Recipe note for exactly this recipe:": "Reseptin huomio tälle tarkalleen reseptille:",
+  "Remove filter": "Poista suodatin",
+  "Reset all ticks, plans, prices and settings saved in this browser?": "Nollaa kaikki merkinnät, suunnitelmat, hinnat ja asetukset tallennetut tässä selaimessa?",
+  "Reset everything": "Nollaa kaikki",
+  "Resources": "Resurssit",
+  "Result": "Tulos",
+  "Scams: payout per letter, crime points per letter and the bribe rate come from one player's 55-letter test (Feb 2025); bank-freeze odds, the lawyer's price, the bounty that triggers arrest and jail length per point are not published. “Letters / day within limit” is your own bounty limit ÷ points per letter, not a game rule.": "Huijaukset: palkkio per kirje, rikospisteet per kirje ja lahjoituskorko perustuvat yhden pelaajan 55-kirjeeseen tehtyyn testiin (helmikuu 2025); pankin lukittamisen todennäköisyys, asianajajan hinta, etsintäpalkkio, joka käynnistää pidätteen, ja vangitsemisen pituus per piste eivät ole julkistettu. ”Kirjeitä / päivä rajassa” on oma etsintäpalkkiosi raja ÷ pisteet per kirje, ei pelisääntö.",
+  "Sections": "Osiot",
+  "Sell": "Myy",
+  "Settle": "Selvitä",
+  "Shop price = item value × markup; what they pay = item value × buy rate. RM traders' prices are a tenth in RM (about 10 OC per RM).": "Kaupan hinta = arvo × korotus; mitä he maksavat = arvo × ostohinta. RM-kauppiaiden hinnat on kymmenesosa RM:ssa (n. 10 OC per RM).",
+  "Renovations: all levels including V (Luxurious) and the shop bathroom are in the game files; level V has no price yet, so it cannot be bought in 0.5.19. “Value added” is the game's own value field. Costs scale with custom difficulty (0.25×–4×).": "Remontit: kaikki tasot mukaan lukien V (Luxurious) sekä kaupan kylpyhuone ovat pelin tiedostoissa; tasolla V ei ole vielä hintaa, joten sitä ei voi ostaa versiossa 0.5.19. “Value added” on pelin oma arvo-kenttä. Kustannukset skaalautuvat mukautetun vaikeuden mukaan (0.25×–4×).",
+  "Scam invoice: fraud crime points (about 29 per letter sent in one player test), fine 1.5 RM per point, and now and then the bank freezes your account (unfrozen through a lawyer). Money is paid into your bank account.": "Huijauslasku: petos rikospisteet (noin 29 per lähetetty kirje yhdessä pelaajan testissä), sakko 1.5 RM per piste, ja ajoittain pankki lukitsee tilisi (avaamaton asianajajan kautta). Rahat maksetaan tilillesi.",
+  "Show only what I can make": "Näytä vain se, mitä voin tehdä",
+  "Show {0} more": "Näytä {0} lisää",
+  "Skip to content": "Siirry sisältöön",
+  "Slaughtering needs an axe.": "Teurastaminen vaatii kirveen.",
+  "Slots L": "Paikat L",
+  "Slots M": "Paikat M",
+  "Slots S": "Paikat S",
+  "Smoking builds smoking addiction and lowers hygiene (−2% per cigarette, −4% per shroom rollie).": "Tupakointi lisää tupakiriippuvuutta ja laskee hygieniaa (−2 % per tupakka, −4 % per sienirolli).",
+  "Sort by": "Lajittele",
+  "Sort:": "Lajittelu:",
+  "Sources": "Lähteet",
+  "Tenement": "Vuokratalo",
+  "Tenement plan": "Vuokratalon suunnitelma",
+  "Tenement-wide upgrades (stairwell, basement, sauna …) are assumed to need the previous level when the game files list no prerequisite; these show as “(assumed)”. Apartment upgrades follow the game files exactly.": "Koko vuokratalon kattavat parannukset (portaikko, kellari, sauna …) oletetaan vaativan edellisen tason, kun pelitiedostot eivät luettele edellytyksiä; nämä näkyvät merkinnällä „(oletettu)“. Asunnon parannukset noudattavat pelitiedostoja tarkalleen.",
+  "Tick the workstations you have. “Show only what I can make” then hides recipes whose chain needs another one. With nothing ticked it shows recipes whose chain starts from shop-bought items.": "Valitse omistamasi työpisteet. „Näytä vain se, mitä voin tehdä“ piilottaa reseptit, joiden ketju vaatii toista. Ilman valintoja näkyvät reseptit, joiden ketju alkaa kaupasta ostetuista aineista.",
+  "Undo": "Kumoa",
+  "Upkeep per animal": "Ylläpito per eläin",
+  "Uses Polonium-210 / Cobalt-60. Cased Polonium about 9 mSv/h, smashed 20 Sv/h; 1 Sv is lethal, get out at 700 mSv. Torsten does not buy radioactive items.": "Käyttää poloniumia-210 / kobolia-60. Kotelointu polonium n. 9 mSv/h, murskattuna 20 Sv/h; 1 Sv on kuoleellinen, poistu 700 mSv:ssa. Torsten ei osta radioaktiivisia tavaroita.",
+  "Value per": "Arvo per",
+  "Value per litre = trader rate × (drink value × bottle multiplier + bottle value ÷ capacity). “Drink part” leaves out the bottle's own value, so a big gap to “Sell / L” means you are mostly selling glassware. Bottle cost uses your choice above (": "Arvo per litra = kauppiaan hinta × (juoman arvo × pullon kerroin + pullon arvo ÷ tilavuus). „Juomaosa“ jättää pullon oman arvon pois, joten suuri ero „Myy / L“ tarkoittaa, että myyt lähinnä lasitavaraa. Pullon hinta käyttää valintaasi yllä (",
+  "Where to get one:": "Mistä saada:",
+  "Where to learn it": "Mistä oppia se",
+  "Works offline": "Toimii offline-tilassa",
+  "any of:": "mikä tahansa:",
+  "come from one player's report (Steam, Feb 2025), not from game rules, and the game has changed since.": "peräisin yhdestä pelaajan raportista (Steam, helmik. 2025), ei pelisäännöistä, ja peli on muuttunut sen jälkeen.",
+  "days per slot": "päiviä per paikka",
+  "grows in daylight only": "kasvaa vain valaistessa",
+  "if you always pay the fine.\n    Militiamen chase you once the bounty is high enough (threshold not documented) and you are likely to be arrested if you sleep with a bounty, so settle before sleeping.\n    Turning yourself in cuts jail time by 30%; a failed bribe adds 25%; paying the fine also takes any stolen items you carry. The game freezes your bank account with a": "jos makset aina sakot.\n    Militsiä jahtaavat sinua, kun etsintäpalkkio on tarpeeksi korkea (rajaa ei ole dokumentoitu) ja todennäköisesti pidätetään, jos nukut etsinnän alla, joten sovitele ennen nukkumista.\n    Itsesynty lyhentää vankeusaikaa 30 %; epäonnistunut lahjoitus lisää 25 %; sakkojen maksu ottaa myös varastamasi tavarat. Peli jäädyttää pankkitilisi",
+  "in the tenement table is how many prerequisite upgrades sit in the longest chain before it: do lower steps first.": "vuokratalotaulukossa on se, montako edellytykseen perustuvaa parannusta on pisimmässä ketjussa ennen sitä: tee alimmaiset vaiheet ensin.",
+  "are per litre. Fermenter recipes are scaled from the game's 0.1 L ratio to 1 L.": "ovat per litra. Fermenter-reseptit skaalataan pelin 0.1 L suhteesta 1 L:ään.",
+  "is the base process time in game minutes from the game's recipe data; farm plots use the plant’s own grow time. Recipes without a time show no profit per hour.": "on peruskäsittelyaika pelin minuutteina pelin reseptidatasta; viljelysalueet käyttävät kasvin oman kasvuajan. Reseptit ilman aikaa eivät näytä voittoa tunnissa.",
+  "is the best price any trader in the game pays for that item (Colton at the Gatehouse buys anything at 70% of value). Item quality (Crap … Excellent) and bottle choice change real prices: the game’s container multipliers go from 0.65 (8 L bucket) to 2.0 (wineglass, fancy glass bottle).": "on paras hinta, jonka pelin jokin kauppias maksaa tuotteesta (Colton Gatehousessa ostaa mitä tahansa 70 % arvosta). Tuotteen laatu (Huono … Erinomainen) ja pullon valinta muuttavat oikeita hintoja: pelin säiliökertoimet vaihtelevat 0.65 (8 L emätti) – 2.0 (viinilasi, haarniska lasipullo).",
+  "learn the recipe": "Opettele resepti",
+  "must learn": "On opittava",
+  "not sold in shops; catch or breed one.": "Ei myydä kaupoissa; kalastaa tai kasvattaa yksi.",
+  "per batch)": "per erä)",
+  "the scam payout and crime points per letter (one player's test on Steam). Farm yields and grow times come from each plant's own harvest data; O-Market's stock is what its shop scene places on the shelves, so goods the game stocks at run time (flour, oil, eggs …) show as est.": "Huijauksen palkkio ja rikospisteet per kirjain (yhden pelaajan testi Steamissä). Viljelystuotos ja kasvuajat peräisin kunkin kasvin omista satotiedoista; O-Marketin varasto on se, mitä sen kauppatapahtuma asettaa hyllyille, joten tuotteet, joita peli varastoo ajonaikaisesti (jauhot, öljy, munat …), näkyvät arviona.",
+  "then fruits again every {0} h": "Sitten hedelmät uudelleen joka {0} h",
+  "{0} changed": "{0} muuttui",
+  "{0} of {1} done": "{0} / {1} valmis",
+  "{0} of {1} recipes shown": "{0} / {1} reseptiä näytetty",
+  "{0} recipes": "{0} reseptiä",
+  "{0} traders": "{0} kauppiaita",
+  "{0} upgrades": "{0} parannusta",
+  "⚙ Settings": "⚙ Asetukset"
+ },
+ "data": {
+  " PizzaWeird": "PizzaWeird",
+  "3D printer": "3D-tulostin",
+  "Alcohol": "Alkoholi",
+  "Alcohol Good": "Hyvä alkoholi",
+  "AlocholBottlesGood": "Hyviä alkoholipulloja",
+  "Animal": "Eläin",
+  "Anvil": "Aare",
+  "Apartment electricity": "Vuokratalon sähkö",
+  "Apartment heating": "Vuokratalon lämmitys",
+  "Apartment water": "Vuokratalon vesi",
+  "Apartments": "Vuokratalot",
+  "Apples": "Omenat",
+  "Backpack": "Rykkä",
+  "Backpack Empty": "Tyhjä rykkä",
+  "Balcony (back, large flats)": "Parveke (takapuoli, suuret asunnot)",
+  "Balcony (front)": "Parveke (etupuoli)",
+  "Bare": "Raaka",
+  "Basement": "Kellari",
+  "Basement sauna": "Kellarisauna",
+  "Bathroom": "Kylpyhuone",
+  "BathroomCabinet": "Kylpyhuonekaappi",
+  "Batteries": "Paristot",
+  "Bazaar streets": "Basaarikadut",
+  "Bazaar: Alco": "Basaari: Alco",
+  "Bazaar: Books": "Basaari: Kirjat",
+  "Bazaar: Butchershop": "Basaari: Liha kauppa",
+  "Bazaar: General Store": "Basaari: Yleiskauppa",
+  "Bazaar: Gold Shop": "Basaari: Kultakauppa",
+  "Bazaar: Mallment": "Basaari: Mallment",
+  "Bazaar: Mentti A": "Basaari: Mentti A",
+  "Bazaar: Metal Shop": "Bazaar: Metal Shop",
+  "Bazaar: Murju A": "Bazaar: Murju A",
+  "Bazaar: Pawn": "Bazaar: Pawn",
+  "Bazaar: Pontikka": "Bazaar: Pontikka",
+  "Bazaar: Ratfighting Arena": "Bazaar: Ratfighting Arena",
+  "Bazaar: Restaurant": "Bazaar: Restaurant",
+  "Bazaar: Slum Shack 3": "Bazaar: Slum Shack 3",
+  "Bazaar: Slum Shack 3 · Bazaar: Books": "Bazaar: Slum Shack 3 · Bazaar: Books",
+  "Bazaar: Slum Shack 5": "Bazaar: Slum Shack 5",
+  "Bazaar: Welho": "Bazaar: Welho",
+  "Berry": "Berry",
+  "Best": "Paras",
+  "Bird nest": "Lintupesa",
+  "Bottle": "Pullo",
+  "Bottle corker": "Pullonkorkki",
+  "Bottle recycling": "Pullonkierrätys",
+  "Bottled Alcohol": "Pulloitettu alkoholi",
+  "BowlFood": "Astiaruoka",
+  "Brewing": "Oluenpano",
+  "Burnable": "Polttava",
+  "By hand": "Käsin",
+  "Cabbages": "Kaalit",
+  "Candle": "Kynttilä",
+  "Candy": "Karkki",
+  "CannedFood": "Säilöruoka",
+  "Carpentry": "Puutyö",
+  "Carrots": "Porkkanat",
+  "CashRegister": "Kassarekisteri",
+  "Central": "Keskusta",
+  "Ceramic": "Keramiikka",
+  "Certificate": "Todistus",
+  "Chemical": "Kemikaali",
+  "Chemical refinery": "Kemikaaliraaffinaattori",
+  "Chemicals": "Kemikaalit",
+  "Chemistry": "Kemia",
+  "Chemistry & paper": "Kemia ja paperi",
+  "Chemistry lab": "Kemialaboratorio",
+  "Chocolate": "Suklaa",
+  "Chocolate Bars": "Suklaapatukat",
+  "Cigarette packs": "Savukepaketit",
+  "Clock": "Kello",
+  "Clock Calendar": "Kello ja kalenteri",
+  "Coffee": "Kahvi",
+  "Coffee maker": "Kahvinkeittin",
+  "Composter": "Kompostori",
+  "Cooking": "Kokkaus",
+  "Courtyard": "Sisäpiha",
+  "Crafting Material": "Valmistusmateriaali",
+  "CrateSack": "Laatikkosäkki",
+  "CrateSackMines": "Kaivoslaatikkosäkki",
+  "Crusher": "Murskain",
+  "Cupboard": "Kaappi",
+  "CupboardPoor": "Huono kaappi",
+  "Decent": "Kohtalainen",
+  "Deekula C": "Deekula C",
+  "Depressing": "Masentava",
+  "DeskFancy": "Siisti pöytä",
+  "Diesel": "Diesel",
+  "Dirty": "Likaista",
+  "DiscountBasket": "Alennuskori",
+  "Distillery": "Tislaamo",
+  "Distilling": "Tislaus",
+  "District": "Alue",
+  "Dough": "Taikina",
+  "Drain": "Viemäri",
+  "DrainGlowing": "Kirkas viemäri",
+  "Drinks": "Juomat",
+  "DryingCabinet": "Kuivauskaappi",
+  "Dumpster": "Jätelava",
+  "Dynamite": "Dynamiitti",
+  "Electronic": "Elektroninen",
+  "Electronics": "Elektroniikka",
+  "Electronics bench": "Elektroniikkatyöpiste",
+  "Elevator": "Hissi",
+  "Empty bottle": "Tyhjä pullo",
+  "EmptyBottles": "Tyhjät pullot",
+  "Engineering": "Insinööritoiminta",
+  "Engineering desk": "Insinööripöytä",
+  "Extension back (your apartment)": "Takalaajennus (vuokratalosi)",
+  "Extension front (your apartment)": "Etulaajennus (vuokratalosi)",
+  "Facade": "Julkkis",
+  "Face": "Kasvot",
+  "Farm plot": "Viljelysala",
+  "Farming": "Viljelys",
+  "Feces": "Ulosteet",
+  "Fermenter": "Fermentaattori",
+  "FillingCabinetGood": "Täyttökaappi (hyvä)",
+  "Fine": "Sakko",
+  "Fireplace": "Takka",
+  "Fish": "Kala",
+  "FishGood": "Hyvä kala",
+  "FishTrap": "Kalatippa",
+  "FiveRoomFlat": "Viisi huoneen asunto",
+  "Food": "Ruoka",
+  "FoodBag": "Ruokapussi",
+  "FoodPortion": "Ruoka-annos",
+  "Forge": "Hitä",
+  "Forgery": "Väärennös",
+  "FourRoomFlat": "Neljä huoneen asunto",
+  "Fraud": "Petos",
+  "Freezer": "Pakastin",
+  "FreezerGrill": "Pakastin-grilli",
+  "FreezerPoor": "Huono pakastin",
+  "FreezerRotten": "Homeinen pakastin",
+  "FreezerSMV": "SMV-pakastin",
+  "FreezerVegetables": "Kasvipakastin",
+  "Fridge": "Jääkaappi",
+  "Fridge Moonshiner": "Pontikka-jääkaappi",
+  "Fridge Moonshiner Professional": "Profi pontikka-jääkaappi",
+  "FridgePoor": "Huono jääkaappi",
+  "FridgeRich": "Hyvä jääkaappi",
+  "FridgeRotten": "Homeinen jääkaappi",
+  "Fruit": "Hedelmät",
+  "Fuel": "Polttoaine",
+  "Fume Cabinet": "Huoneilma-kaappi",
+  "Furnace": "Uuni",
+  "Fuses": "Sulakkeet",
+  "Gas Station": "Huoltoasema",
+  "GasBottles": "Kaasupullot",
+  "Gatehouse jail": "Gatehouse-vankila",
+  "Geostash": "Geostash",
+  "Glass bottle": "Lasi pullo",
+  "Good": "Hyvä",
+  "Green Orbs": "Vihreät orpit",
+  "Growable_plant": "Kasvatettava kasvi",
+  "Growing": "Kasvatus",
+  "Hardware": "Laitteisto",
+  "Head": "Pää",
+  "Hospital Refigerator": "Sairaalan jääkaappi",
+  "Huge": "Jättiläinen",
+  "Hygiene": "Hygienia",
+  "In the game files but not priced yet (not buyable in 0.5.19).": "Pelitiedostoissa mutta ei vielä hinnatettu (ei ostettavissa versiossa 0.5.19).",
+  "Industrial": "Teollinen",
+  "ItemGroup": "Esine ryhmä",
+  "Junk": "Roska",
+  "Kebab": "Kebab",
+  "Keycard": "Avainkortti",
+  "Kitchen": "Keittiö",
+  "KitchenDrawer": "Keittiön lade",
+  "KitchenDrawerAbandoned": "Hylätty keittiön lade",
+  "KitchenSinkDrawer": "Keittiön allas lade",
+  "Kitties Candy Bags": "Kitties Candy Bags",
+  "Lab": "Laboratorio",
+  "Large": "Suuri",
+  "LargeBag": "Suuri laukku",
+  "Launders": "Pesulapset",
+  "Liquid": "Neste",
+  "Liquid Container": "Nestesäilö",
+  "Locker": "Loker",
+  "Lockpick": "Lukkopick",
+  "Loom": "Kutoaja",
+  "Lottery": "Arvonta",
+  "Luxurious": "Luksuksellinen",
+  "Machining": "Koneistaminen",
+  "Magazine": "Aikakauslehti",
+  "Mail": "Posti",
+  "MailBox": "Postilaatikko",
+  "Makeshift": "Väliaikainen",
+  "Malter": "Mallas",
+  "Malting": "Mallasointi",
+  "Manufacturing": "Valmistus",
+  "Mash": "Mäski",
+  "Mashing": "Mäskaus",
+  "Mashing tun": "Mäskauskuurna",
+  "MasonJars": "Mason-purkit",
+  "Materials": "Materiaalit",
+  "Meal": "Ruoka",
+  "MealPlate": "Ruokalautanen",
+  "Meat": "Liha",
+  "Meat Raw": "Raakaliha",
+  "Meat grinder": "Lihamylly",
+  "MeatProductsGood": "Hyvä lihatuote",
+  "MeatRawNormal": "Normaali raakaliha",
+  "Medical": "Lääkkeet",
+  "Medium": "Keskikokoinen",
+  "Metal can": "Metallipurkki",
+  "Metallurgy": "Metallurgia",
+  "Metalwork": "Metallityö",
+  "Metalworking lathe": "Metallitokari",
+  "Methanol": "Metanoli",
+  "Microwave": "Mikroaaltouuni",
+  "Mine Market": "Mine Market",
+  "Minecart": "Kaivosvaunu",
+  "Mines": "Kaivokset",
+  "Mines canteen": "Kaivosten kanttiini",
+  "Mines office": "Kaivoksen toimisto",
+  "Mines shroom farm": "Kaivoksen sientila",
+  "MinesSteelCabinet ": "Kaivoksen teräskappi",
+  "Mining": "Kaivaus",
+  "Money": "Raha",
+  "Moon": "Kuu",
+  "Mortuary": "Ruumashuone",
+  "Mushroom Alcohol": "Sienialkoholi",
+  "Mushroom Farm": "Sieniviljavuus",
+  "Mushrooms": "Sienet",
+  "Mushrooms Green": "Vihreät sienet",
+  "Mushrooms Orange": "Oranssit sienet",
+  "MushroomsGreen": "Vihreät sienet",
+  "MushroomsLanternFactory": "Sienilyhtytehdas",
+  "Mättöx Candy Bags": "Mättöx Candy Bags",
+  "Needs certificate": "Tarvitsee todistuksen",
+  "NightStand": "Yöpöytä",
+  "None": "Ei mitään",
+  "O-Market (residential)": "O-Market (residential)",
+  "O-Market (residential) · Mine Market": "O-Market (residential) · Mine Market",
+  "OC": "OC",
+  "OfficeElectronics": "Toimistoelektroniikka",
+  "On": "Päällä",
+  "One Stop Shop": "One Stop Shop",
+  "OneRoomFlat": "Yksiöhuvila",
+  "Onions": "Sipulit",
+  "Ore": "Malmi",
+  "Osmo-Olut Bottles": "Osmo-Olut pullot",
+  "Oven": "Uuni",
+  "Packaged meat": "Paketoitu liha",
+  "Packaging": "Pakkaus",
+  "Paper": "Paperi",
+  "Paperwork": "Paperityö",
+  "Parts Drawer": "Osien laatikko",
+  "Peppers": "Paprikat",
+  "Pie": "Piirakka",
+  "Pizza": "Pizza",
+  "PizzaNasty": "Rikeä pizza",
+  "PizzaNormal": "Normaali pizza",
+  "PizzaShrooms": "Sienipizza",
+  "Plant": "Kasvi",
+  "Plastic Box": "Muovilaatikko",
+  "Plastic bottle": "Muovipullo",
+  "Pluto Candy Bars": "Pluto Candy Bars",
+  "Potato Mine (Mines)": "Potato Mine (Mines)",
+  "Potatoes": "Perunat",
+  "Prepackaged": "Esipaketoitu",
+  "Press": "Paino",
+  "Printing press / printer": "Painokone / tulostin",
+  "PrisonContraband": "Vankilakielletty",
+  "QuestItem": "Tehtäväesine",
+  "RM": "RM",
+  "Radiation": "Säteily",
+  "Readable": "Luettava",
+  "RefinedMaterial": "Jalostettu materiaali",
+  "Residential market square": "Asuinalueen tori",
+  "Roof": "Katto",
+  "Rooftop Greenhouse": "Kattokasvihuone",
+  "SNW": "SNW",
+  "Safe": "Luukku",
+  "SafeGold": "Kultaluukku",
+  "SafeLab": "Laboratorioluukku",
+  "SafePapers": "Paperiluukku",
+  "SafePoor": "Köyhä luukku",
+  "SafeWelho": "Velhon luukku",
+  "Sandwich": "Voileipä",
+  "Sauna & Pier": "Sauna ja molo",
+  "SchoolDesk": "Koulupöytä",
+  "Scratchcards": "Arvokortit",
+  "Seeds": "Siemenet",
+  "SeedsDecorativePlants": "Korokkasvien siemenet",
+  "SeedsGood": "Laadukkaat siemenet",
+  "SeedsPoor": "Huonolaatuiset siemenet",
+  "Sewing": "Ompelu",
+  "Sewing machine": "Ompelukone",
+  "SewingSupplies": "Ompelutarvikkeet",
+  "Shabby": "Röpö",
+  "Shit": "Paska",
+  "Shop bathroom": "Kaupan vessa",
+  "Small": "Pieni",
+  "SmallHardware": "Pienet rautatarvikkeet",
+  "SmallWoodbox": "Pieni puulaatikko",
+  "Smithing": "Sepäntö",
+  "SmokePacks": "Tupakkapakat",
+  "Smokes": "Tupakat",
+  "Smoking": "Savustus",
+  "Soft drink": "Virvoitusjuoma",
+  "Soups": "Keitot",
+  "Speakeasy, Tenement A basement": "Speakeasy, Tenement A:n kellari",
+  "Special": "Erikois",
+  "Stairwell": "Portaikko",
+  "Stairwell and elevator": "Portaikko ja hissi",
+  "Storage": "Varasto",
+  "Stove": "Liesi",
+  "SugarBeets": "Sokerinaurikset",
+  "Suicidal": "Itsemurhaava",
+  "Suitcase": "Matkalaukku",
+  "Tableware": "Pöytävarusteet",
+  "TakeAwayCoffee": "Mukaanottokaffe",
+  "Tea": "Tee",
+  "Tenement A": "Tenement A",
+  "Tenement B (Passmore)": "Tenement B (Passmore)",
+  "Tenement B (Passmore) · Bazaar: Mentti A": "Tenement B (Passmore) · Bazaar: Mentti A",
+  "Tenement Customization": "Vuokratalon mukauttaminen",
+  "Tenement Resource": "Vuokratalon resurssi",
+  "Tenement electricity": "Vuokratalon sähkö",
+  "Tenement heating room": "Vuokratalon lämmityshuone",
+  "Tenement plumbing": "Vuokratalon putkisto",
+  "ThreeRoomFlat": "Kolmen huoneen asunto",
+  "TinCanFoods": "Konservit",
+  "Toilet": "Vessa",
+  "Tolerable": "Kestävä",
+  "Tomatoes": "Tomaatit",
+  "Toolbox": "Työkalupakki",
+  "Tools": "Työkalut",
+  "Toy": "Leikkikalu",
+  "Trap": "Louna",
+  "Trash Machineshop": "Jätekonepaja",
+  "Trash Organic": "Orgaaninen jätte",
+  "TrashBale": "Jätepaakka",
+  "TrashBin": "Roskis",
+  "Trashcan": "Jätekori",
+  "Turnips": "Nauris",
+  "TwoRoomFlat": "Kaksiotso",
+  "Utility": "Hyöty",
+  "Valuable": "Arvokas",
+  "ValuableBrassContainer": "Messinkisäilö",
+  "ValuableGoldContainer": "Kultasäilö",
+  "ValuableSilverContainer": "Hopeasäilö",
+  "ValuableSteelContainer": "Terässäilö",
+  "Valves": "Venttiilit",
+  "VegetablesSmall": "Pienet vihannekset",
+  "Vending machine (Bazaar)": "Myyntiautomaatti (Bazaar)",
+  "Vending machine (Deekula C / residential)": "Myyntiautomaatti (Deekula C / asuin)",
+  "Walls": "Seinät",
+  "Wardrobe": "Vaatekappi",
+  "WashingMachine": "Pesukone",
+  "Waste": "Jäte",
+  "Watch": "Kello",
+  "Water": "Vesi",
+  "Watermelons": "Vesimelonit",
+  "Weapon": "Ase",
+  "Welho": "Welho",
+  "Wieldable Primary": "Ensisijainen kädessä pidettävä",
+  "Wieldable Secondary": "Toissijainen kädessä pidettävä",
+  "Wine bottle": "Viinipullo",
+  "Wine rack": "Viinihylly",
+  "WineInWineBottle": "Viini viinipullossa",
+  "Wood": "Puuta",
+  "Woodworking bench": "Puutyöpöytä",
+  "Workshop": "Työpaja",
+  "Yard": "Piha",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table).": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa).",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Large farm only": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Vain suuri tila.",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Large farm; Farming 3": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Suuri tila; Viljely 3.",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Leek yield changed in 0.5.17": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Puron tuotos muutettu versiossa 0.5.17.",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Vine farm; 14 pods × ~2 peas; one crop": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Viinitila; 14 luokua × ~2 hernettä; yksi sadonkorjuu.",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Vine farm; Farming 2": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Viinitila; Viljely 2.",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Vine farm; Farming 3; one crop": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Viinitila; Viljely 3; yksi sadonkorjuu.",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Vine farm; Farming 4": "Tuotos ja aika Stalburg-wikistä (pelissä ei ole viikukaskohtaista tuotos-taulukkoa). Viinitila; Viljely 4.",
+  "filing cabinet medical": "Lääkearkisto",
+  "game file": "Pelitiedosto",
+  "nobody yet": "Ei ketään vielä",
+  "rare": "Harvinainen",
+  "wiki": "Wiki",
+  "(sells only)": "(myy vain)",
+  "(sells only; price factor and stock from the game files)": "(myy vain; hintakerroin ja varasto pelitiedostoista)",
+  "Mushroom farm": "Sieniviljely",
+  "Vine farm": "Viiniviljely",
+  "Water farm": "Vesiviljely",
+  "Yield and time from the Stalburg wiki (the game has no per-crop yield table). Vine farm; ~42 fruits over ~10.6 days": "Tuotto ja aika Stalburg wiki (pelissä ei ole kasviikohtaista tuottotaulukkoa). Viiniviljely; ~42 hedelmää yli ~10.6 päivää"
+ },
+ "lits": [
+  [
+   "\" (est.)\"",
+   "\" (arv.)\""
+  ],
+  [
+   "\" (wiki)\"",
+   "\" (wiki)\""
+  ],
+  [
+   "\" per litre\"",
+   "\" litraa kohti\""
+  ],
+  [
+   "\"1 Sv accumulated is lethal; leave at 700 mSv. Background 0.4 μSv/h does not count.\"",
+   "\"1 Sv kertynyt on kuolellinen; poistu, kun 700 mSv. Tausta 0.4 μSv/h ei lasketa.\""
+  ],
+  [
+   "\"<b>anything</b>\"",
+   "\"<b>mitä tahansa</b>\""
+  ],
+  [
+   "\"Addictions\"",
+   "\"Riippuvuudet\""
+  ],
+  [
+   "\"Alcohol and sauna slow it; Fungicide stops mild and moderate cases (regular −0.5%, prescription −1.5%, both cost health and raise depression); surgery for serious cases.\"",
+   "\"Alkoholi ja sauna hidastavat sitä; Fungicide pysäyttaa lievät ja keskitasoiset tapaukset (normaali −0.5%, reseptillä −1.5%, molemmat vahingoittavat terveyttä ja lisäävät masennusta); leikkaus vakaviin tapauksiin.\""
+  ],
+  [
+   "\"Alcohol, smoking and mushroom addiction: when the need hits 100% it drains mental health. Sauna sessions reduce all three.\"",
+   "\"Alkoholi-, tupakka- ja sienenriippuvuus: kun tarve osiągaa 100%, se tyhjentää henkistä terveyttä. Saunailut vähentävät kaikkia kolmea.\""
+  ],
+  [
+   "\"Ankea vending\"",
+   "\"Ankea-automaatti\""
+  ],
+  [
+   "\"At 0% mental health you cut yourself (bleeding) and drink random alcohol from your inventory.\"",
+   "\"0% henkisessä terveydessä leikkaat itsesi (verenvuoto) ja juot satunnaista alkoholia inventaariostasi.\""
+  ],
+  [
+   "\"Bank and scam invoices\"",
+   "\"Pankki ja huijauslaskut\""
+  ],
+  [
+   "\"Bazaar police\"",
+   "\"Basaarin poliisi\""
+  ],
+  [
+   "\"Bribe = OC scaled by crime points and Bribery skill; can fail (jail +25%).\"",
+   "\"Lahjoitus = OC skaalattuna rikospisteiden ja Lahjoittamisen taitojen mukaan; voi epäonnistua (vangla +25%).\""
+  ],
+  [
+   "\"Burnt fuel; failed cooking\"",
+   "\"Palanut polttoaine; epäonnistunut ruoanlaitto\""
+  ],
+  [
+   "\"Butcher shop\"",
+   "\"Lihakauppa\""
+  ],
+  [
+   "\"Byproduct of machining\"",
+   "\"Koneistuksen sivutuote\""
+  ],
+  [
+   "\"Byproduct of woodworking\"",
+   "\"Puutyön sivutuote\""
+  ],
+  [
+   "\"Canteen\"",
+   "\"Kantine\""
+  ],
+  [
+   "\"Caught from green mushrooms (or a starting choice). Forces a mushroom diet and Shroom Water.\"",
+   "\"Löytyy vihreistä sienistä (tai aloitusvalinta). Pakottaa sieni-dieettiin ja Sienivesiin.\""
+  ],
+  [
+   "\"Cheap Rats vending, Deekula C\"",
+   "\"Cheap Rats -myyntiautomaatti, Deekula C\""
+  ],
+  [
+   "\"Chicken breeding\"",
+   "\"Kanankasvatus\""
+  ],
+  [
+   "\"Chicken breeding; One Stop Shop\"",
+   "\"Kanankasvatus; One Stop Shop\""
+  ],
+  [
+   "\"Clean them: dishwasher (not food), meat grinder, furnace (metals), crusher (ores), or use them in crafting and renovations.\"",
+   "\"Puhdista ne: astianpesukoneella (ei ruokaa), lihakoneella, uunilla (metallit), särköllä (malmit) tai käytä niitä käsityössä ja remonteissa.\""
+  ],
+  [
+   "\"Composter (20 compostables → 1)\"",
+   "\"Kompostori (20 kompostoitavaa → 1)\""
+  ],
+  [
+   "\"Crime, bounty and jail\"",
+   "\"Rikos, palkkio ja vankila\""
+  ],
+  [
+   "\"Crimes: theft, burglary, trespassing, violence, <b>fraud</b> (scam invoice money), animal cruelty and more. Each adds to your bounty.\"",
+   "\"Rikokset: varasto, murto, luvaton sisäänpääsy, väkivalta, <b>petos</b> (huijauslaskun rahat), eläinkruuteus ja muuta. Jokainen lisää palkkiota.\""
+  ],
+  [
+   "\"Decorative Plants & Pots stall\"",
+   "\"Dekoratiivisten kasvien ja astioiden myyntitupa\""
+  ],
+  [
+   "\"Deekula C vending machines\"",
+   "\"Deekula C -myyntiautomaatit\""
+  ],
+  [
+   "\"Duck addiction (hidden) after the Quack Quack! quest.\"",
+   "\"Ankkariippuvuus (piilotettu) Quack Quack! -tehtävän jälkeen.\""
+  ],
+  [
+   "\"Ducks! vending, Deekula C\"",
+   "\"Ducks! -myyntiautomaatti, Deekula C\""
+  ],
+  [
+   "\"Emma-Maija, Tenement A\"",
+   "\"Emma-Maija, Tenement A\""
+  ],
+  [
+   "\"Farm plot (Rye Seeds)\"",
+   "\"Viljelysala (ruisiemenet)\""
+  ],
+  [
+   "\"Farm plot (Tobacco Plant Seeds)\"",
+   "\"Viljelysala (tupakkasiemenet)\""
+  ],
+  [
+   "\"Farm plot (Wheat Seeds)\"",
+   "\"Viljelysala (vehnäsiemenet)\""
+  ],
+  [
+   "\"Fine = 1.5 RM per crime point; clears the bounty but confiscates stolen items you carry.\"",
+   "\"Sakko = 1.5 RM rikospisteen kohden; poistaa palkinnon mutta konfiskoi varastetut tavarat, joita kuljet.\""
+  ],
+  [
+   "\"Fungal Disease (S.M.V.)\"",
+   "\"Sienitauti (S.M.V.)\""
+  ],
+  [
+   "\"Gatehouse jail (cell)\"",
+   "\"Portinvartijavankila (solu)\""
+  ],
+  [
+   "\"Gift Shop stall\"",
+   "\"Lahjakaupan loska\""
+  ],
+  [
+   "\"Gold Jewellery Store (Bazaar, weekdays 8–16)\"",
+   "\"Kultakorukauppa (Bazaar, arkisin 8–16)\""
+  ],
+  [
+   "\"In jail, owned or stolen items not inside a backpack are lost for good.\"",
+   "\"Vankilassa ruksakissa eivätkä olevat omistetut tai varastetut esineet menettävät pysyvästi.\""
+  ],
+  [
+   "\"Items in occupied homes are owned; taking them while seen is theft. Carrying valuable stolen items makes militiamen search you.\"",
+   "\"Esineet asutetuissa kodoissa ovat omistettuja; niiden ottaminen nähtäessä on varastusta. Arvokkaiden varastettujen esineiden kantaaminen saa militsiomiehet hakemaan sinut.\""
+  ],
+  [
+   "\"Juniper trees; Sirkku Maltanen\"",
+   "\"Katajapuut; Sirkku Maltanen\""
+  ],
+  [
+   "\"Kurahaara Brothers' seed stall\"",
+   "\"Kurahaara Brothers' seed stall\""
+  ],
+  [
+   "\"Loot; smelt metal junk; Machining/Anvil byproduct\"",
+   "\"Saalis; sulata metallirossi; Koneistaminen/Kovanen sivutuote\""
+  ],
+  [
+   "\"Lore progression if untreated: day 25 weakness, day 36 death.\"",
+   "\"Tarinan eteneminen ilman hoitoa: 25. päivä heikkous, 36. päivä kuolema.\""
+  ],
+  [
+   "\"Mailbox — send the letters\"",
+   "\"Postilaatikko — lähetä kirjeet\""
+  ],
+  [
+   "\"Mallment vending\"",
+   "\"Mallment-myymäläautomaatti\""
+  ],
+  [
+   "\"Mine Market (Service Area)\"",
+   "\"Mine Market (huoltotila)\""
+  ],
+  [
+   "\"Mines (pickaxe)\"",
+   "\"Kaivos (kirves)\""
+  ],
+  [
+   "\"Mines office (Service Area, approximate)\"",
+   "\"Kaivostoimisto (huoltotila, likimäärin)\""
+  ],
+  [
+   "\"Mining claim (pickaxe)\"",
+   "\"Kaivausoikeus (kirves)\""
+  ],
+  [
+   "\"Mushroom farm; Colton\"",
+   "\"Sienitila; Colton\""
+  ],
+  [
+   "\"Needs the Stalburg Bank account (Missing Debitcard quest). Letters go in the Market Square mailbox; mail arrives at 09:00 except Sundays.\"",
+   "\"Tarvitsee Stalburg Bank -tilin (Missing Debitcard -tehtävä). Kirjeet menevät Torin postilaatikkoon; posti saapuu klo 09:00 paitsi sunnuntaisin.\""
+  ],
+  [
+   "\"No trader in the game buys this item.\"",
+   "\"Yksikään pelin kauppias ei osta tätä esinettä.\""
+  ],
+  [
+   "\"Passmore, Tenement B (password)\"",
+   "\"Passmore, Tenement B (salasana)\""
+  ],
+  [
+   "\"Pine trees; Sirkku Maltanen\"",
+   "\"Männyt; Sirkku Maltanen\""
+  ],
+  [
+   "\"Player test, Feb 2025: 55 Excellent letters → 4,092 RM, 1,589 crime points, fine 2,384 RM or bribe 10–11k OC. Another player says fraud points depend on invoice quality.\"",
+   "\"Pelaajan testi, helmik. 2025: 55 erinomaista kirjettä → 4,092 RM, 1,589 rikospistettä, sakko 2,384 RM tai lahjoitus 10–11k OC. Toinen pelaaja sanoo, että petospisteet riippuvat laskun laadusta.\""
+  ],
+  [
+   "\"Polonium-210 cased ≈9 mSv/h (lethal in about 5 days carried), smashed 20 Sv/h; Cobalt-60 cased ≈90 mSv/h.\"",
+   "\"Polonium-210 kotelossa ≈9 mSv/h (kuolemaisen noin 5 päivän kuluessa kantaessa), murrettuna 20 Sv/h; Cobalt-60 kotelossa ≈90 mSv/h.\""
+  ],
+  [
+   "\"Rat fighting arena\"",
+   "\"Rottaintapeluareena\""
+  ],
+  [
+   "\"Rats (catch / breed)\"",
+   "\"Rotat (kaptaa / kasvata)\""
+  ],
+  [
+   "\"Rock mining with a Pickaxe (Backyard rock piles); Mines\"",
+   "\"Kivien kaivaminen kurvilla (takapihan kivipinat); kaivokset\""
+  ],
+  [
+   "\"Rock pile (pickaxe)\"",
+   "\"Kivipino (kurvi)\""
+  ],
+  [
+   "\"Scam invoices sometimes pay into the account; now and then the bank freezes it. A lawyer unfreezes it (price not published; a 0.5.x bug report says interest stopped afterwards).\"",
+   "\"Huijauslaskut maksavat joskus tilille; ajoittain pankki jäädyttää sen. Asianajaja palauttaa tilin käyttöön (hintaa ei julkistettu; 0.5.x-virheraportin mukaan korot loppuivat sen jälkeen).\""
+  ],
+  [
+   "\"Shoreline; water farm\"",
+   "\"Rannikko; vesiviljely\""
+  ],
+  [
+   "\"Shroom Farm apartment\"",
+   "\"Sieniviljelyasunto\""
+  ],
+  [
+   "\"Shroom Farm\"",
+   "\"Sieniviljely\""
+  ],
+  [
+   "\"Shroom vending machines\"",
+   "\"Sienimyyntiautomaatit\""
+  ],
+  [
+   "\"Slum shack 3\"",
+   "\"Törmäke 3\""
+  ],
+  [
+   "\"Slum shack 5\"",
+   "\"Törmäke 5\""
+  ],
+  [
+   "\"Smash glass bottles / jars; Crusher\"",
+   "\"Särkyttää lasipulloja / purkkeja; särkin\""
+  ],
+  [
+   "\"Speakeasy Bar, Tenement A basement\"",
+   "\"Speakeasy-baari, Tenement A:n kellari\""
+  ],
+  [
+   "\"Stolen goods and laundering\"",
+   "\"Varastetut tavarat ja rahanpesu\""
+  ],
+  [
+   "\"Taps and water sources (free)\"",
+   "\"Hanut ja vesi-lähteet (ilmaiseksi)\""
+  ],
+  [
+   "\"Tenement A (apartment A7)\"",
+   "\"Tenement A (asunto A7)\""
+  ],
+  [
+   "\"Tenement A\"",
+   "\"Tenement A\""
+  ],
+  [
+   "\"Tenement B\"",
+   "\"Tenement B\""
+  ],
+  [
+   "\"Toilets (yours)\"",
+   "\"WC:t (teidän)\""
+  ],
+  [
+   "\"Torsten does not buy radioactive items.\"",
+   "\"Torsten ei osta radioaktiivisia esineitä.\""
+  ],
+  [
+   "\"Torsten refuses stolen items, and refuses you unless Hygiene > 50 and Drunk, SMV and High < 35.\"",
+   "\"Torsten hylkää varastetut esineet ja hylkää sinut, ellei Hygieeni > 50 ja Humala, SMV ja High < 35.\""
+  ],
+  [
+   "\"Tree chopping with an Axe (tree debris, Backyard / Deekula)\"",
+   "\"Puiden hakkuu sokerilla (puutonta, Takapiha / Deekula)\""
+  ],
+  [
+   "\"Tree chopping; Woodworking bench\"",
+   "\"Puiden hakkuu; Puutyöpöytä\""
+  ],
+  [
+   "\"Tree chopping; woodworking waste\"",
+   "\"Puiden hakkuu; puutyön jäte\""
+  ],
+  [
+   "\"Tree debris (axe)\"",
+   "\"Puutonta (sokeri)\""
+  ],
+  [
+   "\"Turning yourself in: jail −30%. At a high bounty militiamen knock you out on sight. Sleeping with a bounty usually ends in arrest.\"",
+   "\"Itseluovutus: vankila −30%. Korkealla palkinnolla militiieet lyövät sinut maahan heti näkevänsä. Nukkuminen palkinnon ollessa johtaa yleensä arrestille.\""
+  ],
+  [
+   "\"Vine farm (Hop Seeds)\"",
+   "\"Viniviljely (humalasiemenet)\""
+  ],
+  [
+   "\"Water farm\"",
+   "\"Vesiviljely\""
+  ],
+  [
+   "\"Water sources; purify in Distillery or Chemistry lab\"",
+   "\"Vedenlähteet; puhdistaa distillaattorissa tai kemialaboratoriossa\""
+  ],
+  [
+   "\"Withdraw RM\"",
+   "\"Nosta RM\""
+  ],
+  [
+   "\"after settling\"",
+   "\"selvityksen jälkeen\""
+  ],
+  [
+   "\"all prerequisites done\"",
+   "\"kaikki edellytykset täytetty\""
+  ],
+  [
+   "\"bathroom \"+",
+   "\"kylpyhuone \"+"
+  ],
+  [
+   "\"buy \"+fmt(",
+   "\"osta \"+fmt("
+  ],
+  [
+   "\"cash (face value)\"",
+   "\"käteinen (nimellisarvo)\""
+  ],
+  [
+   "\"free (tap / toilet)\"",
+   "\"ilmainen (hanat / vessa)\""
+  ],
+  [
+   "\"heating \"+",
+   "\"lämmitys \"+"
+  ],
+  [
+   "\"on average\"",
+   "\"keskimäärin\""
+  ],
+  [
+   "\"upgrades ticked done\"",
+   "\"päivitykset merkitty valmiiksi\""
+  ],
+  [
+   "\"“Cold Drinks” stall\"",
+   "\"“Kylmät juomat” loska\""
+  ],
+  [
+   "\"“Firewood” stall\"",
+   "\"“Polttopuu” loska\""
+  ],
+  [
+   "\"“Hardware” stall\"",
+   "\"“Rautatarvikkeet” loska\""
+  ],
+  [
+   "\"“Jams & Canned Food” stall\"",
+   "\"“Hilloa ja säilöntä” loska\""
+  ],
+  [
+   "${lim} points ÷",
+   "${lim} pistettä ÷"
+  ],
+  [
+   "${nd} of ${allSteps.length} done",
+   "${nd} / ${allSteps.length} valmis"
+  ],
+  [
+   "${on} of ${ids.length} crafted</b>",
+   "${on} / ${ids.length} valmistettu</b>"
+  ],
+  [
+   "+\" days\":\"—\"",
+   "+\" vrk\":\"—\""
+  ],
+  [
+   "+\" min\"",
+   "+\" min\""
+  ],
+  [
+   "</i>both</span>",
+   "</i>molemmat</span>"
+  ],
+  [
+   "<b>auto-crafted</b>",
+   "<b>automaattisesti valmistettu</b>"
+  ],
+  [
+   "<b>profit = expected output × best trader price − ingredient cost</b>",
+   "<b>voitto = odotettu tuotto × parhaan kauppiaan hinta − ainesosien kustannus</b>"
+  ],
+  [
+   "<span class=\"badge crafted\">best</span>",
+   "<span class=\"badge crafted\">paras</span>"
+  ],
+  [
+   "<span class=\"badge crafted\">made</span>",
+   "<span class=\"badge crafted\">valmistettu</span>"
+  ],
+  [
+   "<span class=\"badge\">no shop</span>",
+   "<span class=\"badge\">ei kaupassa</span>"
+  ],
+  [
+   "<span class=\"badge\">renovation</span>",
+   "<span class=\"badge\">remontti</span>"
+  ],
+  [
+   "<span class=\"est\">assumed</span>",
+   "<span class=\"est\">oletettu</span>"
+  ],
+  [
+   "<span class=\"muted\">not sold</span>",
+   "<span class=\"muted\">ei myydä</span>"
+  ],
+  [
+   "<span class=\"ok\">within your limit</span>",
+   "<span class=\"ok\">rajasi sisällä</span>"
+  ],
+  [
+   ">done<",
+   ">valmis<"
+  ],
+  [
+   ">nothing<",
+   ">ei mitään<"
+  ],
+  [
+   "[\"cost\",\"Cost\",1]",
+   "[\"cost\",\"Kustannus\",1]"
+  ],
+  [
+   "[\"f\",\"Fail\",1]",
+   "[\"f\",\"Epäonnistuu\",1]"
+  ],
+  [
+   "[\"hour\",\"Profit / game hour\",1]",
+   "[\"hour\",\"Voitto / pelitunti\",1]"
+  ],
+  [
+   "[\"ing\",\"Ingredients\",0,1]",
+   "[\"ing\",\"Ainesosat\",0,1]"
+  ],
+  [
+   "[\"name\",\"Recipe\"]",
+   "[\"name\",\"Resepti\"]"
+  ],
+  [
+   "[\"profit\",\"Profit / batch\",1]",
+   "[\"profit\",\"Voitto / erä\",1]"
+  ],
+  [
+   "[\"roi\",\"ROI\",1]",
+   "[\"roi\",\"ROI\",1]"
+  ],
+  [
+   "[\"sell\",\"Sell each\",1]",
+   "[\"sell\",\"Myy kpl\",1]"
+  ],
+  [
+   "[\"t\",\"Time\",1]",
+   "[\"t\",\"Aika\",1]"
+  ],
+  [
+   "[\"y\",\"Makes\",1]",
+   "[\"y\",\"Tuottaa\",1]"
+  ],
+  [
+   "`crime points ÷",
+   "`rikospisteet ÷"
+  ],
+  [
+   "box(\"Radiation\"",
+   "box(\"Säteily\""
+  ],
+  [
+   "c.el?\"electricity\":\"\"",
+   "c.el?\"sähkö\":\"\""
+  ],
+  [
+   "c.kit?\"kitchen\":\"\"",
+   "c.kit?\"keittiö\":\"\""
+  ],
+  [
+   "c.water?\"water\":\"\"",
+   "c.water?\"vesi\":\"\""
+  ],
+  [
+   "crafted\">available<",
+   "crafted\">saatavilla<"
+  ],
+  [
+   "l:\"Alcohol\"",
+   "l:\"Alkoholi\""
+  ],
+  [
+   "l:\"Forgery\"",
+   "l:\"Väärennös\""
+  ],
+  [
+   "l:\"Fraud\"",
+   "l:\"Petos\""
+  ],
+  [
+   "l:\"Green mushrooms\"",
+   "l:\"Vihreät sienet\""
+  ],
+  [
+   "l:\"Launders\"",
+   "l:\"Rahapesuja\""
+  ],
+  [
+   "l:\"Methanol\"",
+   "l:\"Metanoli\""
+  ],
+  [
+   "l:\"Needs certificate\"",
+   "l:\"Tarvitsee sertifikaatin\""
+  ],
+  [
+   "l:\"Radiation\"",
+   "l:\"Säteily\""
+  ],
+  [
+   "l:\"Smoking\"",
+   "l:\"Tupakointi\""
+  ],
+  [
+   "label:\"Mines\"",
+   "label:\"Kaivokset\""
+  ],
+  [
+   "mc:\"Market\"",
+   "mc:\"Markkinat\""
+  ],
+  [
+   "tile(\"Best return on cost\"",
+   "tile(\"Paras tuotto kustannuksiin nähden\""
+  ],
+  [
+   "{t:\"Sell\", b:",
+   "{t:\"Myy\", b:"
+  ]
+ ]
+}

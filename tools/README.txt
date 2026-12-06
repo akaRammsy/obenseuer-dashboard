@@ -1,0 +1,26 @@
+Obenseuer dashboard - rebuild after a game update (game folder is only read)
+venv_unity: a Python venv with UnityPy + TypeTreeGeneratorAPI
+GAME = <your Steam library>\steamapps\common\Obenseuer\Obenseuer_Data
+1. copy GAME\StreamingAssets\{Items,Recipes,CharactersRent,Characters,StorageSpawnCategory,Wearables}.json and LevelNames\LevelNames.bytes to ..\gamedata
+2. venv_unity\Scripts\python -I traders.py GAME extracted\traders.json full
+3. venv_unity\Scripts\python -I dump.py GAME resources.assets,sharedassets0.assets TenementUpgrade,GrowItem,Furniture,TaskItemBlueprint extracted\res.json
+4. venv_unity\Scripts\python -I dump.py GAME level10 ItemDatabase,RecipeDatabase,CharacterRentDatabase,InvoiceController,FakeInvoiceReceiver,Crime,ShopController,VendingMachine extracted\level10.json
+   venv_unity\Scripts\python -I dump.py GAME level13,level14,level107,level118 MarketShop,VendingMachine extracted\markets.json
+5. venv_unity\Scripts\python -I icons.py GAME ..\gamedata\Items.json ..\icons
+5b. venv_unity\Scripts\python -I grow_data.py GAME extracted\grow.json   (harvest per plant)  ;  venv_unity\Scripts\python -I market_stock.py GAME extracted\market_stock.json   (O-Market stock)
+6. python -I build_data2.py ..\gamedata <dir containing gd\ = a copy of extracted\> data2.json ; python -I assemble.py   (game files only; no wiki data)
+6b. Where each recipe is learned: venv_unity\Scripts\python -I recipe_sources.py GAME extracted\recipe_sources.json ; then python -I build_learn.py (adds "learn" to data2.json; run it again after every build_data2.py)
+6c. Fail chance, machines and where to get them: venv_unity\Scripts\python -I machines.py GAME extracted\machines.json ; venv_unity\Scripts\python -I machine_sources.py GAME extracted\machine_sources.json (scans every scene, ~5 min) ; then python -I build_skill.py (run it again after every build_data2.py)
+
+7. Ukrainian page: python -I build_uk.py   (re-extracts text positions itself; names from names_uk.json, UI text from uk_strings.json + uk_extra*.py)
+8a. One single-file page with ALL languages, icons and maps as WebP (~6.5 MB, fits a Discord upload): venv_unity\Scripts\python -I make_standalone.py -> ..\standalone\obenseuer-dashboard-standalone.html
+8. Zip with everything (also written unpacked to ..\Obenseuer-dovidnyk\) (both languages, icons, maps, map library, tools): python -I make_zip.py
+After a game update: redo steps 1-8; new items/recipes appear in English on the Ukrainian page until names_uk.json / uk_strings.json get their translations.
+
+9. Finnish page (game's own Finnish only; untranslated text stays English):
+   venv_unity python -I export_lang.py <...\Obenseuer_Data\StreamingAssets\aa\StandaloneWindows64> extracted\strings_fi.json "localization-string-tables-finnish(fi)_assets_all.bundle"
+   (same for english(en) -> extracted\strings_en.json), then: python -I build_fi.py   -- run before step 8.
+10. Maps: venv_unity\Scripts\python -I game_maps.py GAME <tmp dir>, then save town.png and mines_drawings.png as JPG
+    (quality 88) to ..\maps\town.jpg and ..\maps\mines.jpg. Same extents as before; marker positions are unchanged.
+
+11. Fonts: venv_unity\Scripts\python -I game_fonts.py GAME writes Noto Sans Bold (SIL OFL, licence in the font metadata) to ..\fonts. Headings use system typewriter fonts.
