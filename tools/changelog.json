@@ -1,0 +1,214 @@
+[
+ {
+  "version": "2.0.1",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Ukrainian and Finnish pages: translated the last leftover English bits (quest step counts, yes/no columns, the snapshot note, the slot-machine note, the Bandage filter, contractor \"nobody yet\").",
+   "Ukrainian page: item names on the Survival tab, vending machines, machine names and district names are now in Ukrainian."
+  ],
+  "uk": [
+   "Українська та фінська сторінки: перекладено останні англійські залишки (кількість кроків у квестах, стовпці так/ні, примітка про знімок, примітка про ігровий автомат, фільтр бинтів, підрядник «поки ніхто»).",
+   "Українська сторінка: назви предметів у вкладці «Виживання», торгових автоматів, обладнання та районів тепер українською."
+  ],
+  "fi": [
+   "Ukrainan- ja suomenkieliset sivut: käännetty viimeiset englanninkieliset jäänteet (tehtävien vaiheiden määrät, kyllä/ei-sarakkeet, tilannekuvan huomautus, peliautomaatin huomautus, siteiden suodatin, urakoitsija \"ei vielä ketään\").",
+   "Ukrainankielinen sivu: Selviytyminen-välilehden esineiden, myyntiautomaattien, laitteiden ja alueiden nimet ovat nyt ukrainaksi."
+  ]
+ },
+ {
+  "version": "2.0",
+  "date": "2026-12-06",
+  "game": "0.5.19",
+  "en": [
+   "New tabs: Skills (XP per craft, best crafts for levelling, what a level changes), Survival (needs, food and drug effects, fungal disease, shelf life, difficulty and start choices), Money (exchange offices and banks, jobs, gambling), Quests (46 quests, achievements, NPC directory) and Map.",
+   "Tenement: tenants table and electricity (power use, generators, batteries, contracts). Resources: dismantle yields, tree yields, farming and furnace fuel, hidden mechanics.",
+   "Map: one map of the Residential district, Bazaar and Mines with switchable layers: loot spawners by category (respawn time, item list), locked doors by difficulty, banks and exchange offices, mailboxes and parcel lockers, plus the shops and traders. Layer choices are remembered.",
+   "About: the game version is read from the game files, a section for changes in game data between versions, and this changelog.",
+   "Fixed: Torsten's map label said weekdays 8–16; his game hours are 8–18 every day, and the hours now come from the hours data.",
+   "Traders: type an item to see who buys it, what they pay and whether they are open. Resources: a Used in column (recipes, fuel, renovation), a storage slots and cooling table, and a searchable list of item IDs.",
+   "Tenement: the planner follows the difficulty (Default, Casual or your own multipliers for renovation cost, materials, speed and rent), with an estimate of when the plan pays for itself in rent; a generator calculator compares fuel cost and payback with the grid.",
+   "Survival: radiation (dose rate, damage thresholds, iodine, sources in the game files, calculator), an addiction recovery calculator, and doctor visit totals. Animals: facts from the game files. Map: key doors table and a key-name search on the locks layer; the loot respawn setting is explained (a higher multiplier means a longer wait).",
+   "Resources: one item finder at the top (\"Where do I get…?\"): shops with price and open now, markets, loot categories (linked to the map layer), dismantle sources, recipes, farm and tree yields in one card.",
+   "Resources: ore and metal chain with fail, price and profit per step and per stack, plus the owned/stolen/mined price factors; brewing profit per litre; container value and spoil factors; planters, crop timing and planting fail; dishwasher rules for laundering.",
+   "Traders: restock time, stolen-goods factor and the price formula in plain words. Money: a per-game-day ranking of crafting, jobs and farming from your own hours, slots and skills (marked est.).",
+   "Money: a new table \"OC → RM: better than the exchange office\" lists recipes you can make from ingredients bought with OC and sell to a trader who pays RM (mash to Pentti Penttilä and others), with RM per 1,000 OC against the office rate, the buyer's cash per restock and a realistic RM per day.",
+   "Recipes: a \"pays RM\" tag and a \"Sells for RM\" filter. Money per game day: craft income is now capped by the best buyer's cash per game day, so it no longer shows unrealistic totals. Traders: cash ranges of RM traders are shown in RM, and untitled traders (Pentti, Metal Shop, Gold Shop, Butcher) now get their restock data.",
+   "Survival: “What changes your mood” (how the bar works, items that lift or lower it with search, activities, reading and electronics, bed quality, hygiene, withdrawal, the status bars explained) and a Sauna section (strengths per sauna, overheating by skill, what building one takes).",
+   "Map: new layers People (NPC spots, beds with an owner, work points; tenants highlighted), Ore deposits (gold highlighted, other ores optional) and Safe and door codes (off by default, a spoiler warning, codes hidden until you reveal them; list under the map). Quests and Tenement link each person to their map spot.",
+   "Recipes: a “Why can’t I make this?” box in every recipe panel and an explainer in Skills. Hours: timed places and events (gates, bank, films, jail routine, courses, timers, daily triggers). Crime: a Jail box with sentence, fine and bribe calculator and what is confiscated. Tenement: contractors and upgrade gates."
+  ],
+  "uk": [
+   "Нові вкладки: «Навички» (досвід за крафт, найкращі крафти для прокачування, що змінює рівень), «Виживання» (потреби, ефекти їжі й наркотиків, грибкова хвороба, термін придатності, складність і стартові вибори), «Гроші» (обмінники та банки, робота, азартні ігри), «Квести» (46 квестів, досягнення, довідник NPC) і «Карта».",
+   "Житловий будинок: таблиця мешканців і електрика (споживання, генератори, батареї, контракти). Ресурси: що дає розбирання, скільки дають дерева, землеробство й паливо для печей, приховані механіки.",
+   "Карта: одна карта Житлового району, Базару й Шахт із перемикними шарами: спавнери здобичі за категоріями (час відновлення, список предметів), замкнені двері за складністю, банки й обмінники, поштові скриньки й поштомати, а також магазини й торговці. Вибір шарів запам’ятовується.",
+   "Про сайт: версія гри береться з файлів гри, є розділ про зміни в даних гри між версіями та цей журнал змін.",
+   "Виправлено: на мітці Торстена на карті було «будні 8–16»; насправді його ігрові години — 8–18 щодня, і тепер години беруться з даних про години.",
+   "Торговці: введіть предмет, щоб побачити, хто його купує, скільки платить і чи відчинено. Ресурси: колонка «Використовується в» (рецепти, паливо, ремонт), таблиця комірок і охолодження сховищ та пошуковий список ID предметів.",
+   "Житловий будинок: планувальник враховує складність (стандартна, легка або власні множники вартості ремонту, матеріалів, швидкості й оренди) з оцінкою, коли план окупиться орендою; калькулятор генератора порівнює вартість палива й окупність із мережею.",
+   "Виживання: радіація (швидкість дози, пороги шкоди, йод, джерела у файлах гри, калькулятор), калькулятор одужання від залежності та підсумки візитів до лікаря. Тварини: факти з файлів гри. Карта: таблиця дверей із ключами й пошук за назвою ключа на шарі замків; пояснено налаштування часу відновлення здобичі (більший множник — довше очікування).",
+   "Ресурси: один пошук предметів угорі («Де це взяти?»): магазини з ціною й «відчинено зараз», ринки, категорії здобичі (з посиланням на шар карти), джерела розбирання, рецепти, врожай ферм і дерев в одній картці.",
+   "Ресурси: ланцюг руди й металу з невдачею, ціною та прибутком за крок і за стопку, а також коефіцієнти ціни для власного, краденого й добутого; прибуток варіння за літр; вартість контейнерів і коефіцієнти псування; грядки, терміни росту й невдача посадки; правила посудомийки для відмивання.",
+   "Торговці: час поповнення, коефіцієнт краденого й формула ціни простими словами. Гроші: рейтинг крафту, роботи й землеробства за ігровий день за вашими годинами, місцями й навичками (позначено «оцін.»).",
+   "Гроші: нова таблиця «OC → RM: краще, ніж в обмінника» перелічує рецепти, які можна зробити з інгредієнтів, куплених за OC, і продати торговцеві, що платить RM (брага для Пентті Пентіля та інших), з RM за 1 000 OC проти курсу обмінника, готівкою покупця за поповнення й реальними RM на день.",
+   "Рецепти: мітка «платить RM» і фільтр «Продається за RM». Гроші за ігровий день: дохід від крафту тепер обмежено готівкою найкращого покупця за ігровий день, тож нереалістичних сум більше немає. Торговці: діапазони готівки торговців RM показано в RM, а безіменні торговці (Пентті, Metal Shop, Gold Shop, Butcher) тепер мають дані про поповнення.",
+   "Виживання: «Що змінює ваш настрій» (як працює шкала, предмети, що покращують чи погіршують настрій, із пошуком, заняття, читання й електроніка, якість ліжок, гігієна, абстиненція, пояснення шкал стану) і розділ «Сауна» (сили за саунами, перегрів за навичкою, що потрібно для будівництва).",
+   "Карта: нові шари «Люди» (місця NPC, ліжка з власником, робочі точки; мешканці виділені), «Родовища руди» (золото виділене, інші руди за бажанням) і «Коди сейфів і дверей» (вимкнено за замовчуванням, з попередженням про спойлер, коди приховані, доки не покажете; список під картою). «Квести» й «Житловий будинок» ведуть від кожної людини до її місця на карті.",
+   "Рецепти: блок «Чому я не можу це зробити?» у кожній панелі рецепта та пояснення в «Навичках». Години: місця й події за часом (ворота, банк, фільми, розпорядок в’язниці, курси, таймери, щоденні тригери). Злочини: блок «В’язниця» з калькулятором вироку, штрафу й хабара та тим, що конфіскується. Житловий будинок: підрядники й межі покращень."
+  ],
+  "fi": [
+   "Uudet välilehdet: Taidot (kokemus per valmistus, parhaat valmistukset tason nostoon, mitä taso muuttaa), Selviytyminen (tarpeet, ruoan ja huumeiden vaikutukset, sienitauti, säilyvyys, vaikeustaso ja aloitusvalinnat), Raha (vaihtopisteet ja pankit, työt, uhkapelit), Tehtävät (46 tehtävää, saavutukset, hahmohakemisto) ja Kartta.",
+   "Vuokratalo: vuokralaistaulukko ja sähkö (kulutus, generaattorit, akut, sopimukset). Resurssit: purkutuotot, puiden tuotot, viljely ja uunien polttoaine, piilotetut mekaniikat.",
+   "Kartta: yksi kartta asuinalueesta, Basaarista ja kaivoksista vaihdettavilla tasoilla: löytöpaikat luokittain (uusiutumisaika, esinelista), lukitut ovet vaikeuden mukaan, pankit ja vaihtopisteet, postilaatikot ja pakettiautomaatit sekä kaupat ja kauppiaat. Tasovalinnat muistetaan.",
+   "Tietoja: pelin versio luetaan pelitiedostoista, mukana on osio pelidatan muutoksille versioiden välillä sekä tämä muutosloki.",
+   "Korjattu: Torstenin karttamerkki sanoi arkisin 8–16; hänen peliaikansa ovat 8–18 joka päivä, ja ajat tulevat nyt aukioloaikadatasta.",
+   "Kauppiaat: kirjoita esine nähdäksesi, kuka sen ostaa, paljonko maksaa ja onko auki. Resurssit: Käytetään-sarake (reseptit, polttoaine, kunnostus), säilytyspaikkojen ja jäähdytyksen taulukko sekä haettava esine-ID-lista.",
+   "Vuokratalo: suunnittelija seuraa vaikeustasoa (Oletus, Helppo tai omat kertoimesi kunnostuskuluille, materiaaleille, nopeudelle ja vuokralle) ja arvioi, milloin suunnitelma maksaa itsensä takaisin vuokrissa; generaattorilaskuri vertaa polttoainekuluja ja takaisinmaksua verkkosähköön.",
+   "Selviytyminen: säteily (annosnopeus, vahinkorajat, jodi, pelitiedostojen lähteet, laskuri), riippuvuudesta toipumisen laskuri ja lääkärikäyntien summat. Eläimet: faktoja pelitiedostoista. Kartta: avainovien taulukko ja avaimen nimihaku lukkotasolla; löytöpaikkojen uusiutumisasetus on selitetty (suurempi kerroin tarkoittaa pidempää odotusta).",
+   "Resurssit: yksi esinehaku ylhäällä (”Mistä saan…?”): kaupat hintoineen ja auki nyt, torit, löytöluokat (linkki karttatasoon), purkulähteet, reseptit, viljelmien ja puiden tuotot yhdellä kortilla.",
+   "Resurssit: malmi- ja metalliketju epäonnistumisineen, hintoineen ja voittoineen vaiheittain ja pinoa kohti sekä omistetun/varastetun/louhitun hintakertoimet; tislauksen ja panimon voitto litraa kohti; astioiden arvo ja pilaantumiskertoimet; istutuslaatikot, kasvuajat ja istutuksen epäonnistuminen; astianpesukoneen säännöt rahanpesuun.",
+   "Kauppiaat: täydennysaika, varastetun tavaran kerroin ja hintakaava selkokielellä. Raha: peliä päivää kohti laskettu askartelun, töiden ja viljelyn järjestys omista tunneistasi, paikoistasi ja taidoistasi (merkitty arv.).",
+   "Raha: uusi taulukko ”OC → RM: parempi kuin vaihtopiste” listaa reseptit, jotka voi valmistaa OC:lla ostetuista aineksista ja myydä RM:ää maksavalle kauppiaalle (mäski Pentti Penttilälle ja muille), RM per 1 000 OC vaihtopisteen kurssia vasten, ostajan käteinen täydennystä kohti ja realistinen RM päivässä.",
+   "Reseptit: ”maksaa RM:ää” -merkki ja ”Myy RM:llä” -suodatin. Raha pelipäivässä: askartelutuloa rajoittaa nyt parhaan ostajan käteinen pelipäivää kohti, joten epärealistisia summia ei enää näy. Kauppiaat: RM-kauppiaiden käteisvälit näytetään RM:nä, ja nimettömille kauppiaille (Pentti, Metal Shop, Gold Shop, Butcher) tulee nyt täydennystiedot.",
+   "Selviytyminen: ”Mikä muuttaa mielialaasi” (miten palkki toimii, mielialaa nostavat ja laskevat esineet hakuineen, toiminnot, lukeminen ja elektroniikka, sängyn laatu, hygienia, vieroitusoireet, tilapalkit selitettyinä) sekä Sauna-osio (saunojen voimakkuudet, ylikuumeneminen taidon mukaan, mitä rakentaminen vaatii).",
+   "Kartta: uudet tasot Ihmiset (hahmojen paikat, omistajalliset sängyt, työpisteet; vuokralaiset korostettu), Malmiesiintymät (kulta korostettu, muut malmit valinnaisia) sekä Kassakaappien ja ovien koodit (oletuksena pois, juonipaljastusvaroitus, koodit piilossa kunnes paljastat; luettelo kartan alla). Tehtävät ja Vuokratalo linkittävät jokaisen henkilön karttapaikkaan.",
+   "Reseptit: ”Miksi en voi valmistaa tätä?” -ruutu jokaisessa reseptipaneelissa ja selitys Taidoissa. Aukioloajat: ajastetut paikat ja tapahtumat (portit, pankki, elokuvat, vankilan rutiini, kurssit, ajastimet, päivittäiset laukaisimet). Rikokset: Vankila-ruutu tuomio-, sakko- ja lahjuslaskurilla sekä takavarikoidun tavaran luettelolla. Vuokratalo: urakoitsijat ja päivitysrajat."
+  ]
+ },
+ {
+  "version": "1.7",
+  "date": "2026-12-06",
+  "game": "0.5.19",
+  "en": [
+   "Switching language keeps the open tab, the filters you typed and your scroll position (the filters use language-independent values)."
+  ],
+  "uk": [
+   "Перемикання мови зберігає відкриту вкладку, введені фільтри та позицію прокручування (фільтри використовують значення, не залежні від мови)."
+  ],
+  "fi": [
+   "Kielen vaihto säilyttää avoimen välilehden, kirjoittamasi suodattimet ja vierityskohdan (suodattimet käyttävät kieliriippumattomia arvoja)."
+  ]
+ },
+ {
+  "version": "1.6",
+  "date": "2026-12-06",
+  "game": "0.5.19",
+  "en": [
+   "New Hours tab: opening hours of every shop and trader by in-game day, with an open-now filter.",
+   "Map popups show the shop’s hours for the chosen day and time."
+  ],
+  "uk": [
+   "Нова вкладка «Години»: години роботи кожного магазину й торговця за ігровим днем, із фільтром «відчинено зараз».",
+   "Спливні вікна на карті показують години магазину для обраного дня й часу."
+  ],
+  "fi": [
+   "Uusi Aukioloajat-välilehti: jokaisen kaupan ja kauppiaan aukioloajat pelipäivän mukaan, auki nyt -suodattimella.",
+   "Karttaikkunat näyttävät kaupan ajat valitulle päivälle ja kellonajalle."
+  ]
+ },
+ {
+  "version": "1.5",
+  "date": "2026-12-06",
+  "game": "0.5.19",
+  "en": [
+   "Restyle and usability overhaul: real tabs with their own links, results first, a Settings drawer, a side panel for each recipe, cards on narrow screens, light and dark theme, Obenseuer colours.",
+   "About & sources tab; search is debounced and long tables load in steps."
+  ],
+  "uk": [
+   "Оновлений вигляд і зручність: справжні вкладки з власними посиланнями, спершу результати, панель налаштувань, бічна панель для кожного рецепта, картки на вузьких екранах, світла й темна теми, кольори Obenseuer.",
+   "Вкладка «Про сайт і джерела»; пошук із затримкою, довгі таблиці вантажаться частинами."
+  ],
+  "fi": [
+   "Ulkoasun ja käytettävyyden uudistus: oikeat välilehdet omine linkkeineen, tulokset ensin, asetuslaatikko, sivupaneeli jokaiselle reseptille, kortit kapeilla näytöillä, vaalea ja tumma teema, Obenseuer-värit.",
+   "Tietoja ja lähteet -välilehti; haku viivästetyllä päivityksellä ja pitkät taulukot latautuvat osissa."
+  ]
+ },
+ {
+  "version": "1.4",
+  "date": "2026-11-25",
+  "game": "0.5.19",
+  "en": [
+   "Machines: the game’s fail-chance rule, each machine’s quality and where machines are sold or placed; a machines table and your own skill levels in Settings.",
+   "Where to learn each recipe (recipe notes, books, magazines) and a dot on the map for it.",
+   "Item quality is averaged in prices instead of using a single quality."
+  ],
+  "uk": [
+   "Верстати: правило шансу невдачі з гри, якість кожного верстата та де верстати продаються чи стоять; таблиця верстатів і ваші рівні навичок у налаштуваннях.",
+   "Де вивчити кожен рецепт (записки, книги, журнали) і крапка на карті для цього.",
+   "Якість предмета усереднюється в цінах замість однієї якості."
+  ],
+  "fi": [
+   "Koneet: pelin epäonnistumissääntö, kunkin koneen laatu sekä missä koneita myydään tai on; konetaulukko ja omat taitotasosi Asetuksissa.",
+   "Mistä jokainen resepti opitaan (reseptimuistiinpanot, kirjat, lehdet) ja piste kartalla sitä varten.",
+   "Esineen laatu keskiarvoistetaan hinnoissa yhden laadun sijaan."
+  ]
+ },
+ {
+  "version": "1.3",
+  "date": "2026-11-24",
+  "game": "0.5.19",
+  "en": [
+   "Finnish page, using the game’s own Finnish text only; untranslated text stays English.",
+   "Maps switched to the game’s own map images (Residential + Bazaar, Mines), with the same marker positions.",
+   "One single-file page with all languages, icons and maps for sharing.",
+   "Made safe to publish: no local paths, credits and licences added."
+  ],
+  "uk": [
+   "Фінська сторінка лише з власним фінським текстом гри; неперекладений текст лишається англійським.",
+   "Карти замінено на власні зображення карт гри (Житловий район + Базар, Шахти) з тими самими позиціями міток.",
+   "Одна самодостатня сторінка з усіма мовами, піктограмами й картами для поширення.",
+   "Підготовлено до безпечної публікації: без локальних шляхів, додано подяки й ліцензії."
+  ],
+  "fi": [
+   "Suomenkielinen sivu, jossa käytetään vain pelin omaa suomenkielistä tekstiä; kääntämätön teksti pysyy englanniksi.",
+   "Kartat vaihdettu pelin omiin karttakuviin (Asuinalue + Basaari, Kaivokset) samoilla merkkipaikoilla.",
+   "Yksi yhden tiedoston sivu kaikilla kielillä, kuvakkeilla ja kartoilla jakamista varten.",
+   "Tehty turvalliseksi julkaistavaksi: ei paikallisia polkuja, mukana kiitokset ja lisenssit."
+  ]
+ },
+ {
+  "version": "1.2",
+  "date": "2026-11-23",
+  "game": "0.5.19",
+  "en": [
+   "Ukrainian names synced with the Ukrainian game translation mod (1,716 names); trader names, places, map labels and bottle containers are translated."
+  ],
+  "uk": [
+   "Українські назви синхронізовано з українським модом перекладу гри (1 716 назв); назви торговців, місць, мітки на карті й пляшкові контейнери перекладено."
+  ],
+  "fi": [
+   "Ukrainankieliset nimet synkronoitu ukrainankielisen pelikäännösmodin kanssa (1 716 nimeä); kauppiaiden nimet, paikat, karttamerkinnät ja pullosäiliöt on käännetty."
+  ]
+ },
+ {
+  "version": "1.1",
+  "date": "2026-11-20",
+  "game": "0.5.19",
+  "en": [
+   "Rebuilt from the installed game files (0.5.19): 935 recipes, 51 traders, 106 tenement upgrade levels, furniture prices and 1,235 icons.",
+   "Ukrainian page with an EN | УКР switch that keeps your recipe and scroll position; zip with both pages and the tools."
+  ],
+  "uk": [
+   "Перебудовано з установлених файлів гри (0.5.19): 935 рецептів, 51 торговець, 106 рівнів покращень житлового будинку, ціни на меблі та 1 235 піктограм.",
+   "Українська сторінка з перемикачем EN | УКР, що зберігає ваш рецепт і прокручування; zip з обома сторінками та інструментами."
+  ],
+  "fi": [
+   "Rakennettu uudelleen asennetuista pelitiedostoista (0.5.19): 935 reseptiä, 51 kauppiasta, 106 vuokratalon päivitystasoa, huonekalujen hinnat ja 1 235 kuvaketta.",
+   "Ukrainankielinen sivu EN | УКР -vaihtimella, joka säilyttää reseptisi ja vierityskohdan; zip, jossa molemmat sivut ja työkalut."
+  ]
+ },
+ {
+  "version": "1.0",
+  "date": "2026-11-18",
+  "game": "0.4.17",
+  "en": [
+   "First English page: recipe profit table, tenement upgrade planner, crime and scam calculators, animal farm, bottling and valuables, and a map on each recipe page. Data from game version 0.4.17 and the community wiki."
+  ],
+  "uk": [
+   "Перша англійська сторінка: таблиця прибутку рецептів, планувальник покращень житлового будинку, калькулятори злочинів і шахрайства, ферма тварин, розлив і цінності та карта на кожній сторінці рецепта. Дані з версії гри 0.4.17 та спільнотної вікі."
+  ],
+  "fi": [
+   "Ensimmäinen englanninkielinen sivu: reseptien voittotaulukko, vuokratalon päivityssuunnittelija, rikos- ja huijauslaskurit, eläintila, pullotus ja arvoesineet sekä kartta jokaisella reseptisivulla. Data pelin versiosta 0.4.17 ja yhteisön wikistä."
+  ]
+ }
+]

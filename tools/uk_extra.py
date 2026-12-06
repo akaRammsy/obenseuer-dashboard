@@ -49,7 +49,7 @@ LITS = [
  ('"Tree chopping; woodworking waste"', '"Рубання дерев; відходи деревообробки"'), ('"Vine farm (Hop Seeds)"', '"Ферма лози (насіння хмелю)"'), ('"Water farm"', '"Водна ферма"'),
  ('"Water sources; purify in Distillery or Chemistry lab"', '"Джерела води; очистити в дистиляторі або хімлабораторії"'),
  ('"Decorative Plants & Pots stall"', '"Ятка декоративних рослин і горщиків"'), ('"Gatehouse jail (cell)"', '"В’язниця Gatehouse (камера)"'), ('"Gift Shop stall"', '"Сувенірна ятка"'),
- ('"Gold Jewellery Store (Bazaar, weekdays 8–16)"', '"Ювелірна крамниця (Базар, будні 8–16)"'), ("\"Kurahaara Brothers' seed stall\"", '"Ятка насіння братів Kurahaara"'),
+ ('"Gold Jewellery Store (Bazaar)"', '"Ювелірна крамниця (Базар)"'), ("\"Kurahaara Brothers' seed stall\"", '"Ятка насіння братів Kurahaara"'),
  ('"Mine Market (Service Area)"', '"Mine Market (сервісна зона)"'), ('"Passmore, Tenement B (password)"', '"Passmore, будинок B (пароль)"'), ('"Shroom Farm apartment"', '"Квартира грибної ферми"'),
  ('"Speakeasy Bar, Tenement A basement"', '"Бар Speakeasy, підвал будинку A"'), ('"Tenement A (apartment A7)"', '"Будинок A (квартира A7)"'), ('"Tenement A"', '"Будинок A"'), ('"Tenement B"', '"Будинок B"'),
  ('"“Cold Drinks” stall"', '"Ятка «Холодні напої»"'), ('"“Firewood” stall"', '"Ятка «Дрова»"'), ('"“Hardware” stall"', '"Ятка «Господарські товари»"'), ('"“Jams & Canned Food” stall"', '"Ятка «Варення та консерви»"'),

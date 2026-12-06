@@ -21,7 +21,8 @@ _sp=_u.spec_from_file_location('uk_extra', P('uk_extra.py')); EX=_u.module_from_
 ui = dict(UK['ui']); ui.update(EX.UI)
 _sp2=_u.spec_from_file_location('uk_extra2', P('uk_extra2.py')); EX2=_u.module_from_spec(_sp2); _sp2.loader.exec_module(EX2)
 ui.update(getattr(EX2,'UI',{}))
-_sp3=_u.spec_from_file_location('uk_extra3', P('uk_extra3.py')); _EX3=_u.module_from_spec(_sp3); _sp3.loader.exec_module(_EX3); ui.update(getattr(_EX3,'UI',{})); spans = []
+_sp3=_u.spec_from_file_location('uk_extra3', P('uk_extra3.py')); _EX3=_u.module_from_spec(_sp3); _sp3.loader.exec_module(_EX3); ui.update(getattr(_EX3,'UI',{}))
+_sp4=_u.spec_from_file_location('uk_extra4', P('uk_extra4.py')); EX4=_u.module_from_spec(_sp4); _sp4.loader.exec_module(EX4); ui.update(EX4.UI); spans = []
 missing = []
 for s in SEG:
     tr = ui.get(s['text'])
@@ -45,18 +46,25 @@ tweaks = [
     ('card(A.n+"с на день"', 'card({cat:"Котів",chicken:"Курей",rat:"Щурів"}[faAn]+" на день"'),
     ('card("Вартість за "+A.n.toLowerCase()', 'card("Вартість: "+{cat:"кіт",chicken:"курка",rat:"щур"}[faAn]'),
     ('<option value="cat">Cat</option><option value="chicken">Курка</option><option value="rat">Rat</option>', '<option value="cat">Кіт</option><option value="chicken">Курка</option><option value="rat">Щур</option>'),
-    ('${g}<span class="c">${g==="All"?R.length', '${g==="All"?"Усі":g}<span class="c">${g==="All"?R.length'),
-    ('${esc(s)}<span class="c">${s==="All"?RN.length', '${esc(s==="All"?"Усі":s)}<span class="c">${s==="All"?RN.length'),
+    ('${g==="All"?"All":GL[g]}<span class="c">', '${g==="All"?"Усі":GL[g]}<span class="c">'),
+    ('${esc(s==="All"?"All":SECL[s])}<span class="c">', '${esc(s==="All"?"Усі":SECL[s])}<span class="c">'),
 ]
 _sp2=_u.spec_from_file_location('uk_extra2', P('uk_extra2.py')); EX2=_u.module_from_spec(_sp2); _sp2.loader.exec_module(EX2)
 _sp3=_u.spec_from_file_location('uk_extra3', P('uk_extra3.py')); EX3=_u.module_from_spec(_sp3); _sp3.loader.exec_module(EX3)
-tweaks += EX.LITS + EX2.LITS + EX3.LITS
+tweaks += EX.LITS + EX2.LITS + EX3.LITS + EX4.LITS
 for a, b in tweaks:
     if a in T: T = T.replace(a, b)
     else: print('tweak not found:', a[:60])
+for _pat, _rep in getattr(EX4, 'REGEX', []): T = re.sub(_pat, _rep, T)   # unit suffixes after ${...}
 
 # 3) data display fields
-dt = dict(UK['data']); dt.update(EX2.DATA)
+# language-independent copies for logic, saved state and lookups (display fields below get translated)
+for r in D['recipes']:
+    r['st0'] = r['st']; r['g0'] = r['g']
+    if r.get('sk'): r['sk0'] = r['sk']
+for r in D['reno']: r['sec0'] = r['sec']
+for c in D['rent']: c['bath0'] = c['bath']; c['heat0'] = c['heat']
+dt = dict(UK['data']); dt.update(EX2.DATA); dt.update(EX4.DATA)
 tr = lambda v: dt.get(v, v) if isinstance(v, str) else v
 for m in D.get('machines', []) + D.get('skills', []): m[1] = tr(m[0])   # display names; m[0] stays the English settings key
 for r in D['recipes']:
@@ -70,6 +78,11 @@ for r in D['recipes']:
         r['nd'] = 'Виростити: ' + NAMES.get(x_, x_) + ((' (' + ('пересадити ' if rp_ else '') + NAMES.get(y_, y_) + ')') if y_ else '')
 for i in D['items'].values():
     if i['n'] in NAMES: i['nd'] = NAMES[i['n']]
+# names of items that are only in the feature data (survival / skills / money 'nn' maps)
+_NL = {k.lower(): v for k, v in NAMES.items()}
+for _f in D.get('feat', {}).values():
+    if isinstance(_f, dict) and isinstance(_f.get('nn'), dict):
+        for _k, _v in _f['nn'].items(): _f['nn'][_k] = NAMES.get(_v) or _NL.get(_v.lower(), _v)
     if i.get('loot'): i['loot'] = [(tr(l[:-7]) + ' (' + tr('rare') + ')') if l.endswith(' (rare)') else tr(l) for l in i['loot']]
 for t in D['traders']:
     t['loc'] = ' · '.join(tr(x) for x in t['loc'].split(' · '))
@@ -93,17 +106,30 @@ if os.path.exists(_ukj):
 _ukn_file = os.path.join(HERE, 'uk_display_names.json')
 _pieces = set()
 def _split(s):
+    for p in re.split(r' · |, |: | — ', s):   # whole names with a bracket part, e.g. "Bag of Green Mushrooms (High Potency)"
+        if p.strip(): _pieces.add(p.strip())
     for p in re.split(r' · |, |: | — | \(|\)', s):
         p = p.strip()
         if p: _pieces.add(p)
     _pieces.add(s)
 for t in D['traders']:
     _split(t['n']); _split(t['loc'])
+for _m in D.get('machines', []):   # machine names in the recipe chips and the Machines dialog
+    for _e in _m[2]: _split(_e[0])
 for s in re.findall(r'"([A-Z][^"\n]{2,60})"', T): _split(s)
 UKN = {}
+# place names the game's Ukrainian files do not cover (used only when nothing else translates them)
+PLACE_UK = {'Tenement': 'Житловий район', 'Police and Jail': 'Поліція та в’язниця', 'Clock Tower': 'Годинникова вежа',
+            'Chamber of Commerce': 'Торгова палата', 'Residential district': 'Житловий район', 'Bazaar streets': 'Вулиці Базару', 'Mines': 'Шахти', 'Mine': 'Шахта', 'Deekula Mine Entrance': 'Вхід до шахти Deekula'}
 for p in _pieces:
     v = NAMES.get(p) or EXACT.get(p)
     if v and v != p: UKN[p] = v
+for k, v in PLACE_UK.items(): UKN.setdefault(k, v)
+def _nob(o):   # contractor not known yet, inside the feature data
+    if isinstance(o, list): return [_nob(x) for x in o]
+    if isinstance(o, dict): return {k: _nob(v) for k, v in o.items()}
+    return 'поки ніхто' if o == 'nobody yet' else o
+D['feat'] = _nob(D['feat'])
 if EXACT: json.dump(UKN, open(_ukn_file, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 elif os.path.exists(_ukn_file): UKN = json.load(open(_ukn_file, encoding='utf-8'))
 ukn_js = 'const UKN=' + json.dumps(UKN, ensure_ascii=False, separators=(',', ':')) + ';\n' + r'''const uN=s=>{ if(typeof s!=="string") return s; if(UKN[s]) return UKN[s]; let m;
@@ -158,9 +184,15 @@ for a, b in [('MAPLOC[TR[k].n]', 'MAPLOC[TR[k].ne||TR[k].n]')]:
     else: print('name tweak not found:', a)
 print('display names (UKN):', len(UKN))
 
+# 3c) display strings inside data2.json 'feat' (rules text, job and activity labels, status bar names); canonical keys stay English
+EX4.fix_feat(D, uN, EX4.FEAT)
+if os.path.exists(P('changelog.json')): D['changelog'] = json.load(open(P('changelog.json'), encoding='utf-8'))   # picks up the uk array without rebuilding data2.json
+
 # 4) assemble like assemble.py
 css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
 data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
+GV = D.get('feat', {}).get('version', {}).get('v') or '0.5.19'
+T = T.replace('0.5.19', GV).replace('const QUK = false;', 'const QUK = true;')   # game version from the data; Ukrainian quest text from the game
 out = T.replace('<!--CREDITS-->', json.load(open(os.path.join(HERE, 'credits.json'), encoding='utf-8'))['uk']).replace('/*CSS*/', css).replace('/*DATA*/', data)
 open(os.path.join(ROOT, 'obenseuer-dashboard-uk.html'), 'w', encoding='utf-8').write(out)
 print('ok; ui spans', len(spans), 'missing ui', len(missing), 'names', len(NAMES), 'items with uk name', sum(1 for i in D['items'].values() if 'nd' in i))

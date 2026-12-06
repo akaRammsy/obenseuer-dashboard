@@ -34,6 +34,7 @@ FS = json.load(open(P('fi_strings.json'), encoding='utf-8')) if os.path.exists(P
 # fi_extra.json: hand-written Finnish for interface text the Nemotron cache does not have yet (the cache wins where both exist)
 if os.path.exists(P('fi_extra.json')):
     _ex = json.load(open(P('fi_extra.json'), encoding='utf-8')); _xl = _ex.pop('__lits__', []); FS['data'] = {**_ex.pop('__data__', {}), **FS.get('data', {})}
+    FS['feat'] = _ex.pop('__feat__', {}); FS['jobs'] = _ex.pop('__jobs__', {})   # display texts inside data2.json 'feat' (notes, tooltips, labels) and job names
     FS['ui'] = {**_ex, **FS['ui']}
     FS['lits'] = list({**dict(_xl), **dict(FS.get('lits', []))}.items())
 def ui_of(x):
@@ -47,8 +48,8 @@ def FI_TWEAKS(FS):
         ('startsWith("bought")', 'startsWith(' + json.dumps(bought) + ')'),
         ('grp[shopPrice(id)?' + json.dumps(u(sold), ensure_ascii=False) + ':' + json.dumps(u(notsold), ensure_ascii=False) + ']', 'grp[shopPrice(id)?"Sold in shops":"Not sold in any shop (est. = item value)"]'),
         ('Object.entries(grp).map(([g,list])=>`<div class="pgroup"><h3>${g}', 'Object.entries(grp).map(([g,list])=>`<div class="pgroup"><h3>${(' + json.dumps({sold: u(sold), notsold: u(notsold)}, ensure_ascii=False) + ')[g]||g}'),
-        ('${g}<span class="c">${g==="All"?R.length', '${g==="All"?' + json.dumps(u('All', 'Kaikki'), ensure_ascii=False) + ':g}<span class="c">${g==="All"?R.length'),
-        ('${esc(s)}<span class="c">${s==="All"?RN.length', '${esc(s==="All"?' + json.dumps(u('All', 'Kaikki'), ensure_ascii=False) + ':s)}<span class="c">${s==="All"?RN.length'),
+        ('${g==="All"?"All":GL[g]}<span class="c">', '${g==="All"?' + json.dumps(u('All', 'Kaikki'), ensure_ascii=False) + ':GL[g]}<span class="c">'),
+        ('${esc(s==="All"?"All":SECL[s])}<span class="c">', '${esc(s==="All"?' + json.dumps(u('All', 'Kaikki'), ensure_ascii=False) + ':SECL[s])}<span class="c">'),
     ]
 
 # 1) page text by exact spans (same mechanism as build_uk.py)
@@ -81,6 +82,12 @@ for a, b in FI_TWEAKS(FS):
     else: print('fi tweak not found:', a[:70])
 
 # 3) data display fields (same fields build_uk.py translates); game Finnish first
+# language-independent copies for logic, saved state and lookups (display fields below get translated)
+for r in D['recipes']:
+    r['st0'] = r['st']; r['g0'] = r['g']
+    if r.get('sk'): r['sk0'] = r['sk']
+for r in D['reno']: r['sec0'] = r['sec']
+for c in D['rent']: c['bath0'] = c['bath']; c['heat0'] = c['heat']
 dt = FS['data']
 tr = lambda v: (fi_of(v) or dt.get(v, v)) if isinstance(v, str) else v
 for m in D.get('machines', []) + D.get('skills', []): m[1] = tr(m[0])   # display names; m[0] stays the English settings key
@@ -102,9 +109,38 @@ for r in D['reno']:
 for c in D['rent']:
     c['cond'] = [tr(x) for x in c['cond']]; c['size'] = [tr(x) for x in c['size']]; c['bath'] = tr(c['bath']); c['heat'] = tr(c['heat'])
 
+# 3b) display texts of the new tabs inside D['feat'] (hand-written Finnish in fi_extra.json '__feat__' / '__jobs__'); logic keys stay English
+FT = FS.get('feat', {}); ft = lambda x: FT.get(x, x) if isinstance(x, str) else x
+_w = D['feat']['ask_world']; _m = _w['mood']
+for k in _m['rules']: _m['rules'][k] = ft(_m['rules'][k])
+_m['bars'] = {ft(k): ft(v) for k, v in _m['bars'].items()}
+for a in _m['act']: a[1] = ft(a[1]); a[4] = [[ft(x[0])] + x[1:] for x in a[4]]
+_j = _w['jail']
+for k in _j['f']: _j['f'][k] = ft(_j['f'][k])
+_j['note'] = ft(_j['note'])
+for a in _j['act']: a[1] = ft(a[1]); a[3] = [[ft(x[0])] + x[1:] for x in a[3]]
+_w['gates']['note'] = ft(_w['gates']['note'])
+for k in _w['gates']['rules']: _w['gates']['rules'][k] = ft(_w['gates']['rules'][k])
+_t = _w['timed']; _t['notes'] = [ft(x) for x in _t['notes']]; _t['qt'] = [ft(x) for x in _t['qt']]; _t['auction'] = ft(_t['auction'])
+_w['sauna']['skill'] = ft(_w['sauna']['skill']); _w['ore']['note'] = ft(_w['ore']['note']); _w['npc']['note'] = ft(_w['npc']['note'])
+_w['codes']['note'] = ft(_w['codes']['note'])
+for k in _w['codes']['kp']: k[4] = ft(k[4]); k[6] = ft(k[6])
+_w['rr']['stolen'] = ft(_w['rr']['stolen'])
+for k in _w['rr']['rules']: _w['rr']['rules'][k] = ft(_w['rr']['rules'][k])
+for r in _w['gates']['up']:
+    if r[3] == 'nobody yet': r[3] = 'ei vielä ketään'
+for j in D['feat']['money']['jobs']: j['l'] = FS.get('jobs', {}).get(j['l'], j['l'])
+
+def _nob(o):   # contractor not known yet, inside the feature data
+    if isinstance(o, list): return [_nob(x) for x in o]
+    if isinstance(o, dict): return {k: _nob(v) for k, v in o.items()}
+    return 'ei vielä ketään' if o == 'nobody yet' else o
+D['feat'] = _nob(D['feat'])
 # 4) assemble like assemble.py
 css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
 data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
+GV = D.get('feat', {}).get('version', {}).get('v') or '0.5.19'
+T = T.replace('0.5.19', GV)   # game version from the data (FI quest text stays English)
 open(os.path.join(ROOT, 'obenseuer-dashboard-fi.html'), 'w', encoding='utf-8').write(T.replace('<!--CREDITS-->', json.load(open(os.path.join(HERE, 'credits.json'), encoding='utf-8'))['fi']).replace('/*CSS*/', css).replace('/*DATA*/', data))
 used = sorted({s['text'] for s in SEG if fi_of(s['text'])})
 print('missing ui', len(missing), missing[:8]); print('ok; game Finnish pairs', len(FI), '| page texts in Finnish', len(used), 'of', len(SEG), '|', used[:40])
