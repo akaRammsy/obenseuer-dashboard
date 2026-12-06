@@ -22,6 +22,7 @@
    <a href="#/crime" data-tab="crime" role="tab" id="t-crime" aria-controls="tab-crime" aria-selected="false" tabindex="-1">Crime</a>
    <a href="#/sourcing" data-tab="sourcing" role="tab" id="t-sourcing" aria-controls="tab-sourcing" aria-selected="false" tabindex="-1">Resources</a>
    <a href="#/traders" data-tab="traders" role="tab" id="t-traders" aria-controls="tab-traders" aria-selected="false" tabindex="-1">Traders</a>
+   <a href="#/hours" data-tab="hours" role="tab" id="t-hours" aria-controls="tab-hours" aria-selected="false" tabindex="-1">Hours</a>
    <a href="#/about" data-tab="about" role="tab" id="t-about" aria-controls="tab-about" aria-selected="false" tabindex="-1">About &amp; sources</a>
   </nav>
   <div class="tb-r">
@@ -162,6 +163,22 @@
   <div class="panel"><div class="tablewrap"><table class="sortable cards" style="min-width:900px"><thead><tr><th>Trader</th><th>Where</th><th class="n">Sells at</th><th class="n">Buys at</th><th>Buys categories</th><th class="n">Cash on hand</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
  </div></section>
 
+ <!-- ===== Opening hours ===== -->
+ <section class="page band" id="tab-hours" role="tabpanel" aria-labelledby="t-hours" hidden><div class="in">
+  <p class="eyebrow">Market</p>
+  <h2 id="h-hours">Opening hours</h2>
+  <p class="tagline">When each shop and trader is open, by in-game day. Pick the day and time you have in the game.</p>
+  <div class="toolbar">
+    <input type="search" id="hq" placeholder="Search shop, trader or place…" aria-label="Search shops and traders">
+    <label class="inl">In-game day <select id="hDay"></select></label>
+    <label class="inl">Time <select id="hHour"></select></label>
+    <label class="toggle"><input type="checkbox" id="hOpen"> Open now only</label>
+  </div>
+  <div class="status" id="hstatus" role="status"></div>
+  <div class="panel"><div class="tablewrap"><table class="sortable cards hours" id="htbl"><thead><tr><th>Shop / trader</th><th>Where</th><th>Now</th><th class="hd" data-d="0"></th><th class="hd" data-d="1"></th><th class="hd" data-d="2"></th><th class="hd" data-d="3"></th><th class="hd" data-d="4"></th><th class="hd" data-d="5"></th><th class="hd" data-d="6"></th></tr></thead><tbody id="hbody"></tbody></table></div></div>
+  <p class="note">Hours are the game’s own (0.5.19), Monday first. Vending machines and O-Market have no hours in the game files.</p>
+ </div></section>
+
  <!-- ===== About ===== -->
  <section class="page band" id="tab-about" role="tabpanel" aria-labelledby="t-about" hidden><div class="in about" id="gaps">
   <p class="eyebrow">About</p>
@@ -276,7 +293,7 @@
  <span data-k="notes">Recipe note for exactly this recipe:</span><span data-k="books">Recipe book, teaches {0} random recipe(s) from a pool of {1}:</span>
  <span data-k="nosrc">Must be learned, but no source was found in the game files (maybe a quest or a person).</span><span data-k="mustlearn">must learn</span>
  <span data-k="note1">Recipe note</span><span data-k="book1">Recipe book</span><span data-k="learnmap">learn the recipe</span><span data-k="nrec">{0} recipes</span><span data-k="nreno">{0} upgrades</span><span data-k="ntr">{0} traders</span><span data-k="offline">Works offline</span>
- <span data-k="tplan">Tenement plan</span><span data-k="ndone">{0} of {1} done</span><span data-k="bestnow">Best profit now</span><span data-k="avail">Available now</span><span data-k="planned">Planned</span><span data-k="locked">Locked</span><span data-k="onfail">On fail</span><span data-k="chipgo">Open the recipe: {0}</span><span data-k="chipuse">Use it in: {0}</span><span data-k="failx">Fail {0}%</span><span data-k="failbase">(base {0}%)</span><span data-k="machh">Machine</span><span data-k="machnote">Pick the machine you use for this recipe; the choice is saved for this recipe until you change it. Fail chance also uses your skill levels from ⚙ Settings. Shop stock changes from day to day.</span><span data-k="machc">Machine</span><span data-k="qualc">Machine quality</span><span data-k="failc">Fail chance</span><span data-k="buyc">Buy</span><span data-k="worldc">In the world</span><span data-k="notsold">not sold</span><span data-k="machmap">machine: shop or in the world</span><span data-k="andmore">+{0} more</span><span data-k="qspread">Item quality and price count in the game’s random spread of quality (±0.2 around the expected value, then kept between 0.05 and 2) as an average.</span><span data-k="iqual">Item quality {0} on average (price ×{1})</span><span data-k="iqualc">Item quality</span><span data-k="timec">Craft time</span><span data-k="machbarnote">Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.</span><span data-k="machnone">This workstation has only one machine.</span><span data-k="machown">{0} recipes have their own machine</span><span data-k="chipna">No recipe page for this item</span><span data-k="nomatch">No recipes match.</span>
+ <span data-k="tplan">Tenement plan</span><span data-k="ndone">{0} of {1} done</span><span data-k="bestnow">Best profit now</span><span data-k="avail">Available now</span><span data-k="planned">Planned</span><span data-k="locked">Locked</span><span data-k="onfail">On fail</span><span data-k="chipgo">Open the recipe: {0}</span><span data-k="chipuse">Use it in: {0}</span><span data-k="failx">Fail {0}%</span><span data-k="failbase">(base {0}%)</span><span data-k="machh">Machine</span><span data-k="machnote">Pick the machine you use for this recipe; the choice is saved for this recipe until you change it. Fail chance also uses your skill levels from ⚙ Settings. Shop stock changes from day to day.</span><span data-k="machc">Machine</span><span data-k="qualc">Machine quality</span><span data-k="failc">Fail chance</span><span data-k="buyc">Buy</span><span data-k="worldc">In the world</span><span data-k="notsold">not sold</span><span data-k="machmap">machine: shop or in the world</span><span data-k="andmore">+{0} more</span><span data-k="qspread">Item quality and price count in the game’s random spread of quality (±0.2 around the expected value, then kept between 0.05 and 2) as an average.</span><span data-k="iqual">Item quality {0} on average (price ×{1})</span><span data-k="iqualc">Item quality</span><span data-k="timec">Craft time</span><span data-k="machbarnote">Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.</span><span data-k="machnone">This workstation has only one machine.</span><span data-k="machown">{0} recipes have their own machine</span><span data-k="hclosed">day off</span><span data-k="h24">open 24 h</span><span data-k="hnone">no hours in the game files</span><span data-k="hcloses">closes at {0}</span><span data-k="hopens">opens at {0}</span><span data-k="hopensd">opens {0} at {1}</span><span data-k="hnever">never open</span><span data-k="hopen">Open</span><span data-k="hshut">Closed</span><span data-k="hcount">{0} of {1} open on {2} at {3}</span><span data-k="hnomatch">No shop or trader matches.</span><span data-k="hhead">Opening hours</span><span data-k="chipna">No recipe page for this item</span><span data-k="nomatch">No recipes match.</span>
 </div>
 <script>
 const D = /*DATA*/;
@@ -610,7 +627,7 @@ const riskHtml = r => (r.risk||[]).map(k=>`<span class="rk s${RISK[k].s}" title=
 const tfmt = m => m==null ? "—" : m<60 ? Math.round(m)+" min" : m<48*60 ? (Math.round(m/6)/10)+" h" : (Math.round(m/144)/10)+" d";
 function val(o,k){ switch(k){ case "name": return o.r.n; case "y": return o.y; case "f": return o.r.f; default: return o[k]; } }
 let ALL=null, LIMIT=120, stKey="";
-const TABR={recipes:()=>renderTable(), tenement:()=>renderReno(), sourcing:()=>renderSources(), crime:()=>renderCrime(), animals:()=>renderFarm()};
+const TABR={hours:()=>renderHours(), recipes:()=>renderTable(), tenement:()=>renderReno(), sourcing:()=>renderSources(), crime:()=>renderCrime(), animals:()=>renderFarm()};
 const dirtyTabs=new Set();
 function flushTab(){ if(dirtyTabs.has(curTab)){ dirtyTabs.delete(curTab); TABR[curTab](); } }
 function render(recalc=true){   // recalc=false: only filters or sort changed, numbers stay
@@ -735,14 +752,14 @@ function loadOL(cb){
     document.head.appendChild(s); }
   loadOL.q.push(cb);
 }
-let olMap=null, mapData=null, mapSel=null;
+let olMap=null, mapData=null, mapSel=null, lastPop=null, popRender=()=>{};
 let offmap={};
 function mapPoints(raw, outIds, extra){
   offmap={};
-  const pts={}, add=(m,xy,label,kind,line)=>{ const key=m+":"+xy.join(","); const p=(pts[key] ||= {m,xy,label,buy:[],sell:[],gather:[],learn:[],mach:[]}); p[kind].push(line); };
+  const pts={}, add=(m,xy,label,kind,line,tk)=>{ const key=m+":"+xy.join(","); const p=(pts[key] ||= {m,xy,label,buy:[],sell:[],gather:[],learn:[],mach:[],tr:[]}); p[kind].push(line); if(tk!=null && !p.tr.includes(tk)) p.tr.push(tk); };
   const addTrader=(k,kind,line)=>{ const locs=MAPLOC[TR[k].n]||(TR[k].scenes||[]).map(s=>SCENELOC[s]).filter(Boolean);
     if(!locs.length){ (offmap[TR[k].n] ||= {where:TR[k].loc,lines:[]}).lines.push((kind==="buy"?L("buyw"):L("sellw")).toLowerCase()+" "+line); return; }
-    for(const [m,x,y,lab] of locs) add(m,[x,y],`${TR[k].n} — ${lab}`,kind,line); };
+    for(const [m,x,y,lab] of locs) add(m,[x,y],`${TR[k].n} — ${lab}`,kind,line,k); };
   for(const [id,q] of Object.entries(raw)){ const it=IT[id]; if(!it) continue;
     const shops=(it.b||[]).map(([k,p])=>[k,rmTo(p,TR[k].bc)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
     for(const [k,v] of shops) addTrader(k,"buy",`${qtxt(+id,q)} ${it.nd||it.n} — ${fmt(v)} OC each`);
@@ -787,9 +804,11 @@ function showMap(){
     if(src.getFeatures().length) olMap.getView().fit(ol.extent.buffer(ext, Math.max(ol.extent.getWidth(ext),ol.extent.getHeight(ext),20)*0.35),{maxZoom:4});
     else olMap.getView().fit(M.extent);
     olMap.on("click",e=>{ const f=olMap.forEachFeatureAtPixel(e.pixel,x=>x); const d=$("mpop");
-      if(!f){ d.hidden=true; return; } const p=f.get("p");
-      d.innerHTML=`<b>${esc(p.label)}</b>`+(p.buy.length?`<div><span style="color:#2f9e44">Buy:</span> ${p.buy.map(esc).join("<br>")}</div>`:"")+
-        (p.sell.length?`<div><span style="color:#e8590c">Sell:</span> ${p.sell.map(esc).join("<br>")}</div>`:"")+(p.gather.length?`<div><span style="color:#a0712b">Gather:</span> ${[...new Set(p.gather)].map(esc).join(", ")}</div>`:"")+(p.learn.length?`<div><b>${esc(L("learnh"))}:</b> ${[...new Set(p.learn)].map(esc).join(", ")}</div>`:"")+(p.mach.length?`<div><span style="color:#d6336c">${esc(L("machc"))}:</span> ${[...new Set(p.mach)].map(esc).join("<br>")}</div>`:"");
+      if(!f){ d.hidden=true; lastPop=null; return; } const p=f.get("p"); lastPop=p;
+      popRender=()=>{ d.innerHTML=`<b>${esc(p.label)}</b>`+(p.buy.length?`<div><span style="color:#2f9e44">Buy:</span> ${p.buy.map(esc).join("<br>")}</div>`:"")+
+        (p.sell.length?`<div><span style="color:#e8590c">Sell:</span> ${p.sell.map(esc).join("<br>")}</div>`:"")+(p.gather.length?`<div><span style="color:#a0712b">Gather:</span> ${[...new Set(p.gather)].map(esc).join(", ")}</div>`:"")+(p.learn.length?`<div><b>${esc(L("learnh"))}:</b> ${[...new Set(p.learn)].map(esc).join(", ")}</div>`:"")+(p.mach.length?`<div><span style="color:#d6336c">${esc(L("machc"))}:</span> ${[...new Set(p.mach)].map(esc).join("<br>")}</div>`:"")+
+        (p.tr||[]).map(k=>{ const t=TR[k], s=hstate(t); return `<div class="phours"><div><b>${esc(L("hhead"))}</b>${p.tr.length>1?" · "+esc(t.n):""} — <span class="hst ${s.open?"on":s.open===false?"off":"na"}">${esc(s.open?L("hopen"):s.open===false?L("hshut"):"—")}</span> <span class="note">${esc(DAYSL[hnow.d])} ${hh(hnow.h)}: ${esc(s.txt)}</span></div>${t.hours?`<div class="hweek">${weekRow(t,hnow.d,true)}</div>`:""}</div>`; }).join(""); };
+      popRender();
       d.hidden=false; pop.setPosition(f.getGeometry().getCoordinates()); });
     olMap.on("pointermove",e=>{ el.style.cursor=olMap.hasFeatureAtPixel(e.pixel)?"pointer":""; });
   });
@@ -936,8 +955,8 @@ function renderDetail(rid){
   const raw2=Object.assign({},raw); for(const id of lp.mags) if(!(id in raw2)) raw2[id]=1;
   drawMap(raw2,outIds,extra);
 }
-const TABS=["recipes","tenement","animals","crime","sourcing","traders","about"];
-const LEGACY={tbl:"recipes",gaps:"about",tenement:"tenement",animals:"animals",crime:"crime",sourcing:"sourcing",traders:"traders"};
+const TABS=["recipes","tenement","animals","crime","sourcing","traders","hours","about"];
+const LEGACY={hours:"hours",tbl:"recipes",gaps:"about",tenement:"tenement",animals:"animals",crime:"crime",sourcing:"sourcing",traders:"traders"};
 let curTab=load("tab","recipes"), opener=null, curRid=null, pushedPanel=false, prevHash=location.hash, booted=false;
 if(!TABS.includes(curTab)) curTab="recipes";
 function showTab(t){
@@ -1072,6 +1091,40 @@ function renderTraders(){
     <td class="small">${t.cats.length?esc(t.cats.map(c=>c.replace(/^_item_/i,"")).join(", ")):"<b>anything</b>"}</td><td class="n">${t.money&&t.money[1]?t.money[0]+"–"+t.money[1]+" OC":"—"}</td></tr>`).join("");
 }
 
+// ---------- opening hours (game data: hours[weekday] = [open, close], Monday first; [0,0] = closed) ----------
+const DAYS = [0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(LOC,{weekday:"short"}).format(new Date(2024,0,1+i)));   // 1 Jan 2024 is a Monday
+const DAYSL = [0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(LOC,{weekday:"long"}).format(new Date(2024,0,1+i)));
+const hnow = load("hnow", {d:0, h:12});      // the in-game day and hour you picked
+const hh = h => String(h).padStart(2,"0")+":00";
+const hspan = x => !x || x[0]===x[1] ? L("hclosed") : x[0]===0 && x[1]===24 ? L("h24") : `${x[0]}–${x[1]}`;
+const isOpen = (t,d,h) => { const x=t.hours && t.hours[d]; return !!x && x[0]!==x[1] && h>=x[0] && h<x[1]; };
+function hstate(t, d=hnow.d, h=hnow.h){   // {open, txt, key}: key sorts open first, then by how soon it opens
+  if(!t.hours) return {open:null, txt:L("hnone"), key:9999};
+  if(isOpen(t,d,h)){ const x=t.hours[d]; return {open:true, txt:x[0]===0&&x[1]===24&&t.hours.every(y=>y[0]===0&&y[1]===24) ? L("h24") : L("hcloses",hh(x[1])), key:0}; }
+  for(let k=0;k<8;k++){ const dd=(d+k)%7, x=t.hours[dd]; if(!x || x[0]===x[1]) continue;
+    const st0 = k===0 ? (h<x[0] ? x[0] : null) : x[0]; if(st0==null) continue;
+    return {open:false, txt:k===0 ? L("hopens",hh(st0)) : L("hopensd",DAYS[dd],hh(st0)), key:k*24+st0-h}; }
+  return {open:false, txt:L("hnever"), key:9998};
+}
+function weekRow(t, d=hnow.d, buttons){   // 7 day cells; the picked day is highlighted
+  return DAYS.map((nmD,i)=>{ const x=t.hours&&t.hours[i], on=i===d, cls=`hcell${on?" today":""}${!x||x[0]===x[1]?" shut":""}`;
+    return buttons ? `<button type="button" class="${cls}" data-hday="${i}" aria-pressed="${on}" title="${esc(DAYSL[i])}"><b>${esc(nmD)}</b> ${esc(t.hours?hspan(x):"—")}</button>`
+                   : `<td class="${cls} n" data-sort="${x&&x[0]!==x[1]?x[0]:99}">${esc(t.hours?hspan(x):"—")}</td>`; }).join("");
+}
+function renderHours(){
+  const q=($("hq").value||"").trim().toLowerCase(), only=$("hOpen").checked;
+  $("hDay").value=hnow.d; $("hHour").value=hnow.h;
+  document.querySelectorAll("#htbl th.hd").forEach(th=>{ const i=+th.dataset.d; th.classList.toggle("today", i===hnow.d); const b=th.querySelector(".thb"); (b||th).textContent=DAYS[i]; });
+  const rows=TR.map(t=>({t,s:hstate(t)})).filter(({t,s})=>(!q || (t.n+" "+t.loc).toLowerCase().includes(q)) && (!only || s.open));
+  rows.sort((a,b)=>a.s.key-b.s.key || a.t.n.localeCompare(b.t.n));
+  const nOpen=TR.filter(t=>hstate(t).open).length;
+  $("hstatus").innerHTML = `<span>${L("hcount",`<b>${nOpen}</b>`,`<b>${TR.filter(t=>t.hours).length}</b>`,esc(DAYSL[hnow.d]),hh(hnow.h))}</span>`;
+  $("hbody").innerHTML = rows.map(({t,s})=>`<tr><td><b>${esc(t.n)}</b></td><td class="small">${esc(t.loc)}</td><td data-sort="${s.key}"><span class="hst ${s.open?"on":s.open===false?"off":"na"}">${esc(s.open?L("hopen"):s.open===false?L("hshut"):"—")}</span> <span class="note">${esc(s.txt)}</span></td>${weekRow(t)}</tr>`).join("")
+    || `<tr><td colspan="10" class="muted" data-l="">${esc(L("hnomatch"))}</td></tr>`;
+  document.querySelectorAll("#htbl th").forEach(h=>h.setAttribute("aria-sort","none"));
+}
+function setHnow(d, h){ if(d!=null) hnow.d=d; if(h!=null) hnow.h=h; store("hnow",hnow); dirtyTabs.add("hours"); if(curTab==="hours") renderHours(); if(lastPop) popRender(); }
+
 // ---------- animal farm ----------
 const FURN = D.furn || {};
 const fp = (n,d) => FURN[n] ? FURN[n][0] || FURN[n][1]*10 : d;
@@ -1191,6 +1244,7 @@ function renderCrime(){
 
 // ---------- events ----------
 function cellKey(td){
+  if(td && td.dataset.sort!=null){ const v=td.dataset.sort; return v==="" ? null : isNaN(+v) ? v.toLowerCase() : +v; }
   const s=(td?td.innerText:"").trim();
   if(!s || s==="—") return null;
   let t=s.replace(/\u2212/g,"-").replace(/[\u00a0\u202f ]/g,""); t = DEC===","? t.replace(/\./g,"").replace(",","."): t.replace(/,/g,"");
@@ -1227,6 +1281,7 @@ document.addEventListener("click", e=>{
     if(k==="risk"||k==="all"){ st.risk=""; $("riskSel").value=""; } if(k==="grp"||k==="all") st.grp="All"; if(k==="stn"||k==="all") st.stn="";
     saveSt(); render(false); const s=$("rstatus").querySelector("button"); (s||$("q")).focus(); return; }
   const mb=e.target.closest("[data-map]"); if(mb){ mapSel=mb.dataset.map; showMap(); return; }
+  const hd=e.target.closest("#mpop [data-hday]"); if(hd){ setHnow(+hd.dataset.hday, null); return; }
   if(e.target.closest("#machBtn")){ store("machbar", !load("machbar",false)); renderMachBar(); return; }
   if(e.target.closest("#moreBtn")){ LIMIT+=200; renderTable(); return; }
   const row=e.target.closest("#body tr"); if(row && !e.target.closest("a,button,input,select,label,.tipw")){ const a=row.querySelector("a.nm"); if(a){ a.focus({preventScroll:true}); location.hash=a.getAttribute("href"); } return; }
@@ -1248,6 +1303,9 @@ document.addEventListener("change", e=>{
   else if(d.rdone!=null){ if(t.checked) rDone[d.rdone]=true; else delete rDone[d.rdone]; store("rdone",rDone); renderReno(); }
   else if(d.rplan!=null){ if(t.checked) rPlan[d.rplan]=true; else delete rPlan[d.rplan]; store("rplan",rPlan); renderReno(); }
   else if(d.step){ const [rid,i]=d.step.split(":"); (stepsDone[rid] ||= [])[i]=t.checked; store("steps",stepsDone); renderDetail(rid); }
+  else if(t.id==="hDay") setHnow(+t.value, null);
+  else if(t.id==="hHour") setHnow(null, +t.value);
+  else if(t.id==="hOpen") renderHours();
   else if(t.id==="stSel"){ st.stn=t.value; saveSt(); render(false); renderMachBar(); }
   else if(d.mach){ const m=MACH.find(x=>x[0]===d.mach); if(m && t.value===mkey(m[2][defMach(m[2])])) delete mch[d.mach]; else mch[d.mach]=t.value;
     if(m){ for(const r of R) if(r.st===m[1]) delete rmach[r.id]; store("rmach",rmach); }   // a station pick applies to all its recipes
@@ -1281,6 +1339,7 @@ document.addEventListener("input", e=>{
   const t=e.target;
   if(t.id==="q"){ clearTimeout(qT); qT=setTimeout(()=>{ st.q=t.value; render(false); }, 120); }
   else if(t.id==="cq"){ cq=t.value; renderCraft(); }
+  else if(t.id==="hq") renderHours();
   else if(t.id==="pq"){ pq=t.value; renderPrices(); }
   else if(t.id==="sq"){ sq=t.value; renderSources(); }
   else if(t.id.startsWith("sc_")) renderCrime();
@@ -1304,6 +1363,7 @@ setTheme(document.documentElement.dataset.theme||"dark");
 document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("inputmode","decimal"));
 try{ if(sessionStorage.getItem("ob-undo")){ const t=$("toast"); t.innerHTML=`${esc(L("cleared"))} <button type="button" class="btn primary" id="undoBtn">${esc(L("undo"))}</button>`; t.hidden=false;
   setTimeout(()=>{ t.hidden=true; try{ sessionStorage.removeItem("ob-undo"); }catch(e){} }, 15000); } }catch(e){}
+$("hDay").innerHTML=DAYSL.map((d,i)=>`<option value="${i}">${esc(d)}</option>`).join(""); $("hHour").innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hh(h)}</option>`).join("");
 pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); booted=true; restoreLangPos();
 </script>
 </body>

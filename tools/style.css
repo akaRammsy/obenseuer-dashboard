@@ -430,3 +430,17 @@ a.fchip.go::after{content:"›";color:var(--accent);margin-left:4px;font-weight:
 #machBtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 .machbar .skgrid.mach{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:4px}
 .machbar .skgrid select{max-width:66%;flex:0 1 66%}
+/* opening hours */
+table.hours td.hcell{white-space:nowrap;font-family:var(--f-data);font-size:var(--fs-0)}
+table.hours td.hcell.shut{color:var(--ink3)}
+table.hours td.hcell.today,table.hours th.today{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+table.hours th.today .thb{color:var(--accent)}
+.hst{display:inline-block;padding:1px 7px;border-radius:2px;font-weight:700;font-size:var(--fs-0)}
+.hst.on{background:var(--pos);color:#0b1a08}
+.hst.off{background:transparent;color:var(--neg);border:1px solid var(--neg)}
+.hst.na{color:var(--ink3)}
+.phours{margin-top:6px;border-top:1px solid var(--line-s);padding-top:6px}
+.hweek{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.hweek .hcell{border:1px solid var(--line-s);background:var(--surface);color:var(--ink);border-radius:2px;padding:2px 5px;font:var(--fs-0)/1.2 var(--f-data);cursor:pointer}
+.hweek .hcell.shut{color:var(--ink3)}
+.hweek .hcell.today{border-color:var(--accent);background:color-mix(in srgb,var(--acc) 22%,transparent)}

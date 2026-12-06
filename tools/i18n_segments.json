@@ -43,8 +43,8 @@
 881
 ],
 [
-2448,
-2455
+2582,
+2589
 ]
 ]
 },
@@ -56,8 +56,8 @@
 1030
 ],
 [
-3932,
-3940
+4066,
+4074
 ]
 ]
 },
@@ -69,8 +69,8 @@
 1174
 ],
 [
-5920,
-5927
+6054,
+6061
 ]
 ]
 },
@@ -82,8 +82,8 @@
 1308
 ],
 [
-8121,
-8126
+8255,
+8260
 ]
 ]
 },
@@ -95,8 +95,8 @@
 1458
 ],
 [
-11995,
-12004
+12129,
+12138
 ]
 ]
 },
@@ -108,8 +108,17 @@
 1602
 ],
 [
-12879,
-12886
+13013,
+13020
+]
+]
+},
+{
+"text": "Hours",
+"spans": [
+[
+1731,
+1736
 ]
 ]
 },
@@ -117,8 +126,8 @@
 "text": "About &amp; sources",
 "spans": [
 [
-1731,
-1750
+1865,
+1884
 ]
 ]
 },
@@ -126,12 +135,12 @@
 "text": "Suomeksi",
 "spans": [
 [
-1947,
-1955
+2081,
+2089
 ],
 [
-24330,
-24338
+25802,
+25810
 ]
 ]
 },
@@ -139,8 +148,8 @@
 "text": "Obenseuer — crafting, tenement upgrades &amp; sourcing",
 "spans": [
 [
-2125,
-2179
+2259,
+2313
 ]
 ]
 },
@@ -148,8 +157,8 @@
 "text": "Field guide · game data 0.5.19",
 "spans": [
 [
-2392,
-2422
+2526,
+2556
 ]
 ]
 },
@@ -157,8 +166,8 @@
 "text": "Find what’s worth crafting, plan your tenement, see where to get everything.",
 "spans": [
 [
-2482,
-2558
+2616,
+2692
 ]
 ]
 },
@@ -166,8 +175,8 @@
 "text": "Search recipe, ingredient or station…",
 "spans": [
 [
-2632,
-2669
+2766,
+2803
 ]
 ]
 },
@@ -175,8 +184,8 @@
 "text": "Search",
 "spans": [
 [
-2683,
-2689
+2817,
+2823
 ]
 ]
 },
@@ -184,8 +193,8 @@
 "text": "Workstation",
 "spans": [
 [
-2727,
-2738
+2861,
+2872
 ]
 ]
 },
@@ -193,8 +202,8 @@
 "text": "Show only what I can make",
 "spans": [
 [
-2814,
-2839
+2948,
+2973
 ]
 ]
 },
@@ -202,8 +211,8 @@
 "text": "🛠 Machines",
 "spans": [
 [
-2945,
-2955
+3079,
+3089
 ]
 ]
 },
@@ -211,12 +220,12 @@
 "text": "⚙ Settings",
 "spans": [
 [
-3063,
-3073
+3197,
+3207
 ],
 [
-20027,
-20037
+21499,
+21509
 ]
 ]
 },
@@ -224,8 +233,8 @@
 "text": "Sort by",
 "spans": [
 [
-3165,
-3172
+3299,
+3306
 ]
 ]
 },
@@ -233,8 +242,8 @@
 "text": "Category",
 "spans": [
 [
-3298,
-3306
+3432,
+3440
 ]
 ]
 },
@@ -242,16 +251,16 @@
 "text": "est.",
 "spans": [
 [
-3591,
-3595
+3725,
+3729
 ],
 [
-51389,
-51393
+53378,
+53382
 ],
 [
-57889,
-57893
+59903,
+59907
 ]
 ]
 },
@@ -259,8 +268,8 @@
 "text": "= the chain needs something no shop sells (loot, gather or byproduct), costed at item value — hover it to see what.",
 "spans": [
 [
-3603,
-3718
+3737,
+3852
 ]
 ]
 },
@@ -268,8 +277,8 @@
 "text": "Tenement upgrades",
 "spans": [
 [
-3967,
-3984
+4101,
+4118
 ]
 ]
 },
@@ -277,8 +286,8 @@
 "text": "Area",
 "spans": [
 [
-4113,
-4117
+4247,
+4251
 ]
 ]
 },
@@ -286,8 +295,8 @@
 "text": "Apartments in plan",
 "spans": [
 [
-4183,
-4201
+4317,
+4335
 ]
 ]
 },
@@ -295,8 +304,8 @@
 "text": "Plan everything available now",
 "spans": [
 [
-4310,
-4339
+4444,
+4473
 ]
 ]
 },
@@ -304,8 +313,8 @@
 "text": "Clear plan",
 "spans": [
 [
-4390,
-4400
+4524,
+4534
 ]
 ]
 },
@@ -313,16 +322,16 @@
 "text": "Available now",
 "spans": [
 [
-4479,
-4492
+4613,
+4626
 ],
 [
-27220,
-27233
+28692,
+28705
 ],
 [
-96616,
-96629
+99251,
+99264
 ]
 ]
 },
@@ -330,24 +339,24 @@
 "text": "Done",
 "spans": [
 [
-4534,
-4538
+4668,
+4672
 ],
 [
-4742,
-4746
+4876,
+4880
 ],
 [
-23968,
-23972
+25440,
+25444
 ],
 [
-24942,
-24946
+26414,
+26418
 ],
 [
-96557,
-96561
+99192,
+99196
 ]
 ]
 },
@@ -355,16 +364,16 @@
 "text": "Planned",
 "spans": [
 [
-4580,
-4587
+4714,
+4721
 ],
 [
-27263,
-27270
+28735,
+28742
 ],
 [
-96671,
-96678
+99306,
+99313
 ]
 ]
 },
@@ -372,12 +381,12 @@
 "text": "Locked",
 "spans": [
 [
-4624,
-4630
+4758,
+4764
 ],
 [
-27299,
-27305
+28771,
+28777
 ]
 ]
 },
@@ -385,12 +394,12 @@
 "text": "Plan",
 "spans": [
 [
-4755,
-4759
+4889,
+4893
 ],
 [
-24973,
-24977
+26445,
+26449
 ]
 ]
 },
@@ -398,8 +407,8 @@
 "text": "Upgrade",
 "spans": [
 [
-4768,
-4775
+4902,
+4909
 ]
 ]
 },
@@ -407,8 +416,8 @@
 "text": "Contractor",
 "spans": [
 [
-4784,
-4794
+4918,
+4928
 ]
 ]
 },
@@ -416,8 +425,8 @@
 "text": "Needs first",
 "spans": [
 [
-4803,
-4814
+4937,
+4948
 ]
 ]
 },
@@ -425,8 +434,8 @@
 "text": "Materials (OC)",
 "spans": [
 [
-4858,
-4872
+4992,
+5006
 ]
 ]
 },
@@ -434,8 +443,8 @@
 "text": "Advance (OC)",
 "spans": [
 [
-4891,
-4903
+5025,
+5037
 ]
 ]
 },
@@ -443,8 +452,8 @@
 "text": "Final (RM)",
 "spans": [
 [
-4922,
-4932
+5056,
+5066
 ]
 ]
 },
@@ -452,16 +461,16 @@
 "text": "Total (OC)",
 "spans": [
 [
-4951,
-4961
+5085,
+5095
 ],
 [
-7752,
-7762
+7886,
+7896
 ],
 [
-97385,
-97395
+100020,
+100030
 ]
 ]
 },
@@ -469,8 +478,8 @@
 "text": "Value added",
 "spans": [
 [
-4980,
-4991
+5114,
+5125
 ]
 ]
 },
@@ -478,8 +487,8 @@
 "text": "Takes",
 "spans": [
 [
-5010,
-5015
+5144,
+5149
 ]
 ]
 },
@@ -487,12 +496,12 @@
 "text": "Unlock step",
 "spans": [
 [
-5034,
-5045
+5168,
+5179
 ],
 [
-15078,
-15089
+16550,
+16561
 ]
 ]
 },
@@ -500,8 +509,8 @@
 "text": "Shopping list for planned upgrades",
 "spans": [
 [
-5130,
-5164
+5264,
+5298
 ]
 ]
 },
@@ -509,8 +518,8 @@
 "text": "Tenants and the rent they pay (game file CharactersRent.json)",
 "spans": [
 [
-5211,
-5272
+5345,
+5406
 ]
 ]
 },
@@ -518,8 +527,8 @@
 "text": "Rent per week by the apartment's condition level (1 = lowest the tenant accepts … 6 = luxurious), and what the tenant needs before moving in.",
 "spans": [
 [
-5296,
-5437
+5430,
+5571
 ]
 ]
 },
@@ -527,8 +536,8 @@
 "text": "Tenant",
 "spans": [
 [
-5558,
-5564
+5692,
+5698
 ]
 ]
 },
@@ -536,8 +545,8 @@
 "text": "Rent by level 1 → 6",
 "spans": [
 [
-5583,
-5602
+5717,
+5736
 ]
 ]
 },
@@ -545,8 +554,8 @@
 "text": "Currency",
 "spans": [
 [
-5611,
-5619
+5745,
+5753
 ]
 ]
 },
@@ -554,8 +563,8 @@
 "text": "Condition",
 "spans": [
 [
-5628,
-5637
+5762,
+5771
 ]
 ]
 },
@@ -563,8 +572,8 @@
 "text": "Flat size",
 "spans": [
 [
-5646,
-5655
+5780,
+5789
 ]
 ]
 },
@@ -572,8 +581,8 @@
 "text": "Needs",
 "spans": [
 [
-5664,
-5669
+5798,
+5803
 ]
 ]
 },
@@ -581,8 +590,8 @@
 "text": "Animal farm — cats for leather and meat",
 "spans": [
 [
-5953,
-5992
+6087,
+6126
 ]
 ]
 },
@@ -590,8 +599,8 @@
 "text": "Growth time and slots per cage are",
 "spans": [
 [
-6024,
-6058
+6158,
+6192
 ]
 ]
 },
@@ -599,8 +608,8 @@
 "text": "not published",
 "spans": [
 [
-6077,
-6090
+6211,
+6224
 ]
 ]
 },
@@ -608,8 +617,8 @@
 "text": ": count the brown slots in your cage and time one litter, then type them in.",
 "spans": [
 [
-6097,
-6173
+6231,
+6307
 ]
 ]
 },
@@ -617,8 +626,8 @@
 "text": "Animal",
 "spans": [
 [
-6282,
-6288
+6416,
+6422
 ]
 ]
 },
@@ -626,8 +635,8 @@
 "text": "Small cages",
 "spans": [
 [
-6429,
-6440
+6563,
+6574
 ]
 ]
 },
@@ -635,8 +644,8 @@
 "text": "Medium",
 "spans": [
 [
-6533,
-6539
+6667,
+6673
 ]
 ]
 },
@@ -644,8 +653,8 @@
 "text": "Large",
 "spans": [
 [
-6632,
-6637
+6766,
+6771
 ]
 ]
 },
@@ -653,8 +662,8 @@
 "text": "Slots S / M / L",
 "spans": [
 [
-6730,
-6745
+6864,
+6879
 ]
 ]
 },
@@ -662,8 +671,8 @@
 "text": "Slots S",
 "spans": [
 [
-6836,
-6843
+6970,
+6977
 ]
 ]
 },
@@ -671,8 +680,8 @@
 "text": "Slots M",
 "spans": [
 [
-6935,
-6942
+7069,
+7076
 ]
 ]
 },
@@ -680,8 +689,8 @@
 "text": "Slots L",
 "spans": [
 [
-7034,
-7041
+7168,
+7175
 ]
 ]
 },
@@ -689,8 +698,8 @@
 "text": "Days to grow one",
 "spans": [
 [
-7110,
-7126
+7244,
+7260
 ]
 ]
 },
@@ -698,8 +707,8 @@
 "text": "Upkeep per animal",
 "spans": [
 [
-7275,
-7292
+7409,
+7426
 ]
 ]
 },
@@ -707,8 +716,8 @@
 "text": "Buy the starting pair",
 "spans": [
 [
-7451,
-7472
+7585,
+7606
 ]
 ]
 },
@@ -716,8 +725,8 @@
 "text": "From one animal",
 "spans": [
 [
-7668,
-7683
+7802,
+7817
 ]
 ]
 },
@@ -725,12 +734,12 @@
 "text": "Qty",
 "spans": [
 [
-7702,
-7705
+7836,
+7839
 ],
 [
-97335,
-97338
+99970,
+99973
 ]
 ]
 },
@@ -738,8 +747,8 @@
 "text": "Each (OC)",
 "spans": [
 [
-7724,
-7733
+7858,
+7867
 ]
 ]
 },
@@ -747,8 +756,8 @@
 "text": "How it is valued",
 "spans": [
 [
-7771,
-7787
+7905,
+7921
 ]
 ]
 },
@@ -756,16 +765,16 @@
 "text": "Notes",
 "spans": [
 [
-7884,
-7889
+8018,
+8023
 ],
 [
-9671,
-9676
+9805,
+9810
 ],
 [
-10931,
-10936
+11065,
+11070
 ]
 ]
 },
@@ -773,8 +782,8 @@
 "text": "Crime, scams &amp; consequences",
 "spans": [
 [
-8150,
-8181
+8284,
+8315
 ]
 ]
 },
@@ -782,8 +791,8 @@
 "text": "Scam invoices — profit vs. getting caught",
 "spans": [
 [
-8254,
-8295
+8388,
+8429
 ]
 ]
 },
@@ -791,8 +800,8 @@
 "text": "Letters / day",
 "spans": [
 [
-8366,
-8379
+8500,
+8513
 ]
 ]
 },
@@ -800,8 +809,8 @@
 "text": "RM paid per letter sent",
 "spans": [
 [
-8473,
-8496
+8607,
+8630
 ]
 ]
 },
@@ -809,20 +818,20 @@
 "text": "player test",
 "spans": [
 [
-8577,
-8588
+8711,
+8722
 ],
 [
-8732,
-8743
+8866,
+8877
 ],
 [
-9005,
-9016
+9139,
+9150
 ],
 [
-15387,
-15398
+16859,
+16870
 ]
 ]
 },
@@ -830,8 +839,8 @@
 "text": "Crime points per letter",
 "spans": [
 [
-8629,
-8652
+8763,
+8786
 ]
 ]
 },
@@ -839,8 +848,8 @@
 "text": "Fine RM per point",
 "spans": [
 [
-8784,
-8801
+8918,
+8935
 ]
 ]
 },
@@ -848,8 +857,8 @@
 "text": "Bribe OC per point",
 "spans": [
 [
-8901,
-8919
+9035,
+9053
 ]
 ]
 },
@@ -857,8 +866,8 @@
 "text": "Bank freeze chance / letter",
 "spans": [
 [
-9057,
-9084
+9191,
+9218
 ]
 ]
 },
@@ -866,8 +875,8 @@
 "text": "game file",
 "spans": [
 [
-9187,
-9196
+9321,
+9330
 ]
 ]
 },
@@ -875,8 +884,8 @@
 "text": "Max bounty I carry",
 "spans": [
 [
-9237,
-9255
+9371,
+9389
 ]
 ]
 },
@@ -884,8 +893,8 @@
 "text": "Settle",
 "spans": [
 [
-9376,
-9382
+9510,
+9516
 ]
 ]
 },
@@ -893,8 +902,8 @@
 "text": "Settle each day: pay fine (RM)",
 "spans": [
 [
-9405,
-9435
+9539,
+9569
 ]
 ]
 },
@@ -902,8 +911,8 @@
 "text": "Settle each day: bribe (OC, can fail)",
 "spans": [
 [
-9466,
-9503
+9600,
+9637
 ]
 ]
 },
@@ -911,8 +920,8 @@
 "text": "Don't settle",
 "spans": [
 [
-9533,
-9545
+9667,
+9679
 ]
 ]
 },
@@ -920,8 +929,8 @@
 "text": "Expensive goods — make or find, certify, sell to the Gold Jewellery Store (Bazaar, 0.5.x)",
 "spans": [
 [
-9741,
-9830
+9875,
+9964
 ]
 ]
 },
@@ -929,8 +938,8 @@
 "text": "Quality of your item",
 "spans": [
 [
-9881,
-9901
+10015,
+10035
 ]
 ]
 },
@@ -938,8 +947,8 @@
 "text": "Crap ×0.3",
 "spans": [
 [
-9945,
-9954
+10079,
+10088
 ]
 ]
 },
@@ -947,8 +956,8 @@
 "text": "Poor ×0.41",
 "spans": [
 [
-9984,
-9994
+10118,
+10128
 ]
 ]
 },
@@ -956,8 +965,8 @@
 "text": "Bad ×0.6",
 "spans": [
 [
-10023,
-10031
+10157,
+10165
 ]
 ]
 },
@@ -965,8 +974,8 @@
 "text": "Okay ×1",
 "spans": [
 [
-10067,
-10074
+10201,
+10208
 ]
 ]
 },
@@ -974,8 +983,8 @@
 "text": "Good ×1.89",
 "spans": [
 [
-10111,
-10121
+10245,
+10255
 ]
 ]
 },
@@ -983,8 +992,8 @@
 "text": "Fine ×2.64",
 "spans": [
 [
-10151,
-10161
+10285,
+10295
 ]
 ]
 },
@@ -992,8 +1001,8 @@
 "text": "Excellent ×3.51",
 "spans": [
 [
-10191,
-10206
+10325,
+10340
 ]
 ]
 },
@@ -1001,8 +1010,8 @@
 "text": "Perfect ×4",
 "spans": [
 [
-10233,
-10243
+10367,
+10377
 ]
 ]
 },
@@ -1010,8 +1019,8 @@
 "text": "Certificate",
 "spans": [
 [
-10307,
-10318
+10441,
+10452
 ]
 ]
 },
@@ -1019,8 +1028,8 @@
 "text": "Certificate: forge it (expected cost)",
 "spans": [
 [
-10342,
-10379
+10476,
+10513
 ]
 ]
 },
@@ -1028,8 +1037,8 @@
 "text": "Certificate: found in a safe (free)",
 "spans": [
 [
-10410,
-10445
+10544,
+10579
 ]
 ]
 },
@@ -1037,8 +1046,8 @@
 "text": "No certificate: sell to other shops",
 "spans": [
 [
-10475,
-10510
+10609,
+10644
 ]
 ]
 },
@@ -1046,12 +1055,12 @@
 "text": "Item",
 "spans": [
 [
-10634,
-10638
+10768,
+10772
 ],
 [
-12492,
-12496
+12626,
+12630
 ]
 ]
 },
@@ -1059,8 +1068,8 @@
 "text": "How you get it",
 "spans": [
 [
-10647,
-10661
+10781,
+10795
 ]
 ]
 },
@@ -1068,8 +1077,8 @@
 "text": "Cost per item (OC)",
 "spans": [
 [
-10680,
-10698
+10814,
+10832
 ]
 ]
 },
@@ -1077,8 +1086,8 @@
 "text": "Certificate (OC)",
 "spans": [
 [
-10717,
-10733
+10851,
+10867
 ]
 ]
 },
@@ -1086,8 +1095,8 @@
 "text": "Sells for (OC)",
 "spans": [
 [
-10752,
-10766
+10886,
+10900
 ]
 ]
 },
@@ -1095,8 +1104,8 @@
 "text": "Profit per item",
 "spans": [
 [
-10785,
-10800
+10919,
+10934
 ]
 ]
 },
@@ -1104,12 +1113,12 @@
 "text": "Profit / batch",
 "spans": [
 [
-10819,
-10833
+10953,
+10967
 ],
 [
-81460,
-81474
+84073,
+84087
 ]
 ]
 },
@@ -1117,8 +1126,8 @@
 "text": "Torsten pays base value × quality × 0.9 in RM and keeps the certificate. Smithed gold and silver come without one. Bars are priced at Torsten's 110% unless you craft them (see “Ingredients I craft myself”).",
 "spans": [
 [
-10956,
-11162
+11090,
+11296
 ]
 ]
 },
@@ -1126,8 +1135,8 @@
 "text": "Compare with “No certificate”: in the game data (0.5.19) the One Stop Shop also pays 90% of value without a certificate; whether it still does in 0.5.x is unverified. Quality changes the price only of items that come in random quality (tableware, ducks, mechanical watches); bars, nuggets and digital watches have one fixed price. Smithed quality depends on your Smithing skill. Silver items lose money at Okay quality and start paying from Good (pots, urns, vases, teapots) or Fine (bars, trays, ducks).",
 "spans": [
 [
-11176,
-11680
+11310,
+11814
 ]
 ]
 },
@@ -1135,8 +1144,8 @@
 "text": "Long-term consequences — reference",
 "spans": [
 [
-11726,
-11760
+11860,
+11894
 ]
 ]
 },
@@ -1144,8 +1153,8 @@
 "text": "Where to get resources",
 "spans": [
 [
-12031,
-12053
+12165,
+12187
 ]
 ]
 },
@@ -1153,8 +1162,8 @@
 "text": "Search item…",
 "spans": [
 [
-12129,
-12141
+12263,
+12275
 ]
 ]
 },
@@ -1162,8 +1171,8 @@
 "text": "Search item",
 "spans": [
 [
-12155,
-12166
+12289,
+12300
 ]
 ]
 },
@@ -1171,8 +1180,8 @@
 "text": "Renovation materials only",
 "spans": [
 [
-12234,
-12259
+12368,
+12393
 ]
 ]
 },
@@ -1180,8 +1189,8 @@
 "text": "Not sold in any shop",
 "spans": [
 [
-12331,
-12351
+12465,
+12485
 ]
 ]
 },
@@ -1189,8 +1198,8 @@
 "text": "Value",
 "spans": [
 [
-12515,
-12520
+12649,
+12654
 ]
 ]
 },
@@ -1198,8 +1207,8 @@
 "text": "Buy from",
 "spans": [
 [
-12529,
-12537
+12663,
+12671
 ]
 ]
 },
@@ -1207,8 +1216,8 @@
 "text": "Sell to (best)",
 "spans": [
 [
-12546,
-12560
+12680,
+12694
 ]
 ]
 },
@@ -1216,8 +1225,8 @@
 "text": "Make it",
 "spans": [
 [
-12569,
-12576
+12703,
+12710
 ]
 ]
 },
@@ -1225,8 +1234,8 @@
 "text": "Gather / other",
 "spans": [
 [
-12585,
-12599
+12719,
+12733
 ]
 ]
 },
@@ -1234,8 +1243,12 @@
 "text": "Market",
 "spans": [
 [
-12847,
-12853
+12981,
+12987
+],
+[
+13517,
+13523
 ]
 ]
 },
@@ -1243,8 +1256,8 @@
 "text": "Trader",
 "spans": [
 [
-13005,
-13011
+13139,
+13145
 ]
 ]
 },
@@ -1252,8 +1265,12 @@
 "text": "Where",
 "spans": [
 [
-13020,
-13025
+13154,
+13159
+],
+[
+14237,
+14242
 ]
 ]
 },
@@ -1261,8 +1278,8 @@
 "text": "Sells at",
 "spans": [
 [
-13044,
-13052
+13178,
+13186
 ]
 ]
 },
@@ -1270,8 +1287,8 @@
 "text": "Buys at",
 "spans": [
 [
-13071,
-13078
+13205,
+13212
 ]
 ]
 },
@@ -1279,8 +1296,8 @@
 "text": "Buys categories",
 "spans": [
 [
-13087,
-13102
+13221,
+13236
 ]
 ]
 },
@@ -1288,125 +1305,57 @@
 "text": "Cash on hand",
 "spans": [
 [
-13121,
-13133
+13255,
+13267
 ]
 ]
 },
 {
-"text": "About",
+"text": "Opening hours",
 "spans": [
 [
-13391,
-13396
+13547,
+13560
+],
+[
+30713,
+30726
 ]
 ]
 },
 {
-"text": "Sources &amp; gaps",
+"text": "When each shop and trader is open, by in-game day. Pick the day and time you have in the game.",
 "spans": [
 [
-13420,
-13438
+13587,
+13681
 ]
 ]
 },
 {
-"text": "Game data: version 0.5.19",
+"text": "Search shop, trader or place…",
 "spans": [
 [
-13468,
-13493
+13756,
+13785
 ]
 ]
 },
 {
-"text": "Item values, recipes, traders, renovations, bottles, rent and icons are read straight from the installed game files.",
+"text": "Search shops and traders",
 "spans": [
 [
-13503,
-13619
+13799,
+13823
 ]
 ]
 },
 {
-"text": "How to read this",
+"text": "In-game day",
 "spans": [
 [
-13630,
-13646
-]
-]
-},
-{
-"text": "Cost",
-"spans": [
-[
-13670,
-13674
-]
-]
-},
-{
-"text": "counts consumed ingredients. Containers and tools a recipe gives back (jars, canisters, syringes) are netted out. Machines, fuel and power are not costed.",
-"spans": [
-[
-13679,
-13833
-]
-]
-},
-{
-"text": "Expected output",
-"spans": [
-[
-13850,
-13865
-]
-]
-},
-{
-"text": ": with “Count fail chance” on, output = (1 − fail) × normal output + fail × failure output. Fail chance comes from the recipe’s base value, your skill levels and your machines (⚙ Settings), by the game’s own rule.",
-"spans": [
-[
-13869,
-14082
-]
-]
-},
-{
-"text": "Sell each",
-"spans": [
-[
-14099,
-14108
-]
-]
-},
-{
-"text": "is the best price any trader in the game pays for that item (Colton at the Gatehouse buys anything at 70% of value). Item quality (Crap … Excellent) and bottle choice change real prices: the game’s container multipliers go from 0.65 (8 L bucket) to 2.0 (wineglass, fancy glass bottle).",
-"spans": [
-[
-14113,
-14398
-]
-]
-},
-{
-"text": "Liquids",
-"spans": [
-[
-14415,
-14422
-]
-]
-},
-{
-"text": "are per litre. Fermenter recipes are scaled from the game's 0.1 L ratio to 1 L.",
-"spans": [
-[
-14427,
-14506
+13849,
+13860
 ]
 ]
 },
@@ -1414,12 +1363,169 @@
 "text": "Time",
 "spans": [
 [
-14523,
-14527
+13920,
+13924
 ],
 [
-80957,
-80961
+15995,
+15999
+],
+[
+83570,
+83574
+]
+]
+},
+{
+"text": "Open now only",
+"spans": [
+[
+14023,
+14036
+]
+]
+},
+{
+"text": "Shop / trader",
+"spans": [
+[
+14215,
+14228
+]
+]
+},
+{
+"text": "Now",
+"spans": [
+[
+14251,
+14254
+]
+]
+},
+{
+"text": "Hours are the game’s own (0.5.19), Monday first. Vending machines and O-Market have no hours in the game files.",
+"spans": [
+[
+14554,
+14665
+]
+]
+},
+{
+"text": "About",
+"spans": [
+[
+14863,
+14868
+]
+]
+},
+{
+"text": "Sources &amp; gaps",
+"spans": [
+[
+14892,
+14910
+]
+]
+},
+{
+"text": "Game data: version 0.5.19",
+"spans": [
+[
+14940,
+14965
+]
+]
+},
+{
+"text": "Item values, recipes, traders, renovations, bottles, rent and icons are read straight from the installed game files.",
+"spans": [
+[
+14975,
+15091
+]
+]
+},
+{
+"text": "How to read this",
+"spans": [
+[
+15102,
+15118
+]
+]
+},
+{
+"text": "Cost",
+"spans": [
+[
+15142,
+15146
+]
+]
+},
+{
+"text": "counts consumed ingredients. Containers and tools a recipe gives back (jars, canisters, syringes) are netted out. Machines, fuel and power are not costed.",
+"spans": [
+[
+15151,
+15305
+]
+]
+},
+{
+"text": "Expected output",
+"spans": [
+[
+15322,
+15337
+]
+]
+},
+{
+"text": ": with “Count fail chance” on, output = (1 − fail) × normal output + fail × failure output. Fail chance comes from the recipe’s base value, your skill levels and your machines (⚙ Settings), by the game’s own rule.",
+"spans": [
+[
+15341,
+15554
+]
+]
+},
+{
+"text": "Sell each",
+"spans": [
+[
+15571,
+15580
+]
+]
+},
+{
+"text": "is the best price any trader in the game pays for that item (Colton at the Gatehouse buys anything at 70% of value). Item quality (Crap … Excellent) and bottle choice change real prices: the game’s container multipliers go from 0.65 (8 L bucket) to 2.0 (wineglass, fancy glass bottle).",
+"spans": [
+[
+15585,
+15870
+]
+]
+},
+{
+"text": "Liquids",
+"spans": [
+[
+15887,
+15894
+]
+]
+},
+{
+"text": "are per litre. Fermenter recipes are scaled from the game's 0.1 L ratio to 1 L.",
+"spans": [
+[
+15899,
+15978
 ]
 ]
 },
@@ -1427,8 +1533,8 @@
 "text": "is the base process time in game minutes from the game's recipe data; farm plots use the plant’s own grow time. Recipes without a time show no profit per hour.",
 "spans": [
 [
-14532,
-14691
+16004,
+16163
 ]
 ]
 },
@@ -1436,8 +1542,8 @@
 "text": "Shop price = item value × markup; what they pay = item value × buy rate. RM traders' prices are a tenth in RM (about 10 OC per RM).",
 "spans": [
 [
-14705,
-14836
+16177,
+16308
 ]
 ]
 },
@@ -1445,8 +1551,8 @@
 "text": "Tenement-wide upgrades (stairwell, basement, sauna …) are assumed to need the previous level when the game files list no prerequisite; these show as “(assumed)”. Apartment upgrades follow the game files exactly.",
 "spans": [
 [
-14850,
-15061
+16322,
+16533
 ]
 ]
 },
@@ -1454,8 +1560,8 @@
 "text": "in the tenement table is how many prerequisite upgrades sit in the longest chain before it: do lower steps first.",
 "spans": [
 [
-15094,
-15207
+16566,
+16679
 ]
 ]
 },
@@ -1463,8 +1569,8 @@
 "text": "Material cost uses your prices and crafting choices from ⚙ Settings; the RM final payment is converted at your RM rate.",
 "spans": [
 [
-15221,
-15340
+16693,
+16812
 ]
 ]
 },
@@ -1472,8 +1578,8 @@
 "text": "Numbers marked",
 "spans": [
 [
-15354,
-15368
+16826,
+16840
 ]
 ]
 },
@@ -1481,8 +1587,8 @@
 "text": "come from one player's report (Steam, Feb 2025), not from game rules, and the game has changed since.",
 "spans": [
 [
-15406,
-15507
+16878,
+16979
 ]
 ]
 },
@@ -1490,8 +1596,8 @@
 "text": "Known gaps and conflicts",
 "spans": [
 [
-15527,
-15551
+16999,
+17023
 ]
 ]
 },
@@ -1499,8 +1605,8 @@
 "text": "Game files (0.5.19):",
 "spans": [
 [
-15575,
-15595
+17047,
+17067
 ]
 ]
 },
@@ -1508,8 +1614,8 @@
 "text": "Items.json, Recipes.json, CharactersRent.json and StorageSpawnCategory.json from StreamingAssets; from the scene and resource files (read with UnityPy): traders, renovations and contractors, furniture prices, vending machines, each plant’s harvest, where recipe notes and recipe books lie, O-Market’s shelves, slaughter outputs, the scam freeze chance (3.5% per letter), the fine multiplier (1.5) and jail time (1 h per 250 crime points); item icons from the game’s sprites. The game folder was only read.",
 "spans": [
 [
-15600,
-16105
+17072,
+17577
 ]
 ]
 },
@@ -1517,8 +1623,8 @@
 "text": "Not in the game's data files:",
 "spans": [
 [
-16122,
-16151
+17594,
+17623
 ]
 ]
 },
@@ -1526,8 +1632,8 @@
 "text": "the scam payout and crime points per letter (one player's test on Steam). Farm yields and grow times come from each plant's own harvest data; O-Market's stock is what its shop scene places on the shelves, so goods the game stocks at run time (flour, oil, eggs …) show as est.",
 "spans": [
 [
-16156,
-16431
+17628,
+17903
 ]
 ]
 },
@@ -1535,8 +1641,8 @@
 "text": "Renovations: all levels including V (Luxurious) and the shop bathroom are in the game files; level V has no price yet, so it cannot be bought in 0.5.19. “Value added” is the game's own value field. Costs scale with custom difficulty (0.25×–4×).",
 "spans": [
 [
-16445,
-16689
+17917,
+18161
 ]
 ]
 },
@@ -1544,8 +1650,8 @@
 "text": "Process times are the game's ProcessTime (game time).",
 "spans": [
 [
-16703,
-16756
+18175,
+18228
 ]
 ]
 },
@@ -1553,8 +1659,8 @@
 "text": "Some recipe outputs have no value in the data (e.g. plants before harvest, Shit, Ruined Mash), so profit shows as a loss of the input cost.",
 "spans": [
 [
-16770,
-16909
+18242,
+18381
 ]
 ]
 },
@@ -1562,8 +1668,8 @@
 "text": "Scams: payout per letter, crime points per letter and the bribe rate come from one player's 55-letter test (Feb 2025); bank-freeze odds, the lawyer's price, the bounty that triggers arrest and jail length per point are not published. “Letters / day within limit” is your own bounty limit ÷ points per letter, not a game rule.",
 "spans": [
 [
-16923,
-17248
+18395,
+18720
 ]
 ]
 },
@@ -1571,8 +1677,8 @@
 "text": "Forgery: Bottle of Ink and Fancy Paper are bought at the game's shop prices (edit them in ⚙ Settings). No detection or penalty for forged certificates is documented.",
 "spans": [
 [
-17262,
-17427
+18734,
+18899
 ]
 ]
 },
@@ -1580,8 +1686,8 @@
 "text": "Bottling: capacity and value multiplier per bottle are the game's own liquid-container data (liquidMaxAmount, liquidValueFactor); bottled value = drink value × multiplier + bottle value is our assumption. In 0.5.x own brews are bottled at a Bottle Corker with Printed Labels (1 Paper + 1 Bottle of Ink); how many bottles a label covers is not documented, so the label cost per bottle is yours to set.",
 "spans": [
 [
-17441,
-17841
+18913,
+19313
 ]
 ]
 },
@@ -1589,8 +1695,8 @@
 "text": "Maps: the game’s own in-game maps (Residential + Bazaar, and the Mines), exported from the game files. Marker positions for building doors and Mines spots come from map.fistshake.net: Bazaar shops are pinned at their doors; Mines spots (Service Area, Shroom Farm, OS Mining Services, Saunaklonkku Island, mining claims) are that map’s labels, so the Mine Market sits at “Service Area”. The map images and the map library (OpenLayers 10.4.0) come with the page, so nothing needs the internet.",
 "spans": [
 [
-17855,
-18346
+19327,
+19818
 ]
 ]
 },
@@ -1598,8 +1704,8 @@
 "text": "Animal farm: what slaughtering gives comes from the game files; slots per cage, growth time, upkeep and chicken egg rate are not in them, so the calculator uses your numbers (defaults are placeholders).",
 "spans": [
 [
-18360,
-18562
+19832,
+20034
 ]
 ]
 },
@@ -1607,8 +1713,8 @@
 "text": "Machines and fail chance: the fail rule (Recipe.CurrentFailChance), each machine’s quality, the furniture shops that sell machines and the machines placed in the world come from the game files (0.5.19). Machines inside a building are shown at its door on the map.",
 "spans": [
 [
-18576,
-18839
+20048,
+20311
 ]
 ]
 },
@@ -1616,8 +1722,8 @@
 "text": "Where to learn: recipe notes and recipe books are placed in the game’s scenes, and magazines teach random recipes from a pool. Which pool a magazine or book draws from is our reading of the game’s rules; 16 recipes that must be learned have no source in the files (probably quests).",
 "spans": [
 [
-18853,
-19135
+20325,
+20607
 ]
 ]
 },
@@ -1625,8 +1731,8 @@
 "text": "Item icons are the game's own sprites (© Loiste Interactive) and come with the page. The whole page works offline.",
 "spans": [
 [
-19149,
-19263
+20621,
+20735
 ]
 ]
 },
@@ -1634,8 +1740,8 @@
 "text": "Sources",
 "spans": [
 [
-19283,
-19290
+20755,
+20762
 ]
 ]
 },
@@ -1643,8 +1749,8 @@
 "text": "The game files (0.5.19)",
 "spans": [
 [
-19309,
-19332
+20781,
+20804
 ]
 ]
 },
@@ -1652,8 +1758,8 @@
 "text": "Door and Mines positions (map.fistshake.net)",
 "spans": [
 [
-19349,
-19393
+20821,
+20865
 ]
 ]
 },
@@ -1661,8 +1767,8 @@
 "text": "Residential locations (obenseuer.stalburg.net)",
 "spans": [
 [
-19413,
-19459
+20885,
+20931
 ]
 ]
 },
@@ -1670,8 +1776,8 @@
 "text": "Steam: “How invoices work?” (Feb 2025)",
 "spans": [
 [
-19555,
-19593
+21027,
+21065
 ]
 ]
 },
@@ -1679,8 +1785,8 @@
 "text": "GitHub issue: account freeze (Oct 2026)",
 "spans": [
 [
-19681,
-19720
+21153,
+21192
 ]
 ]
 },
@@ -1688,8 +1794,8 @@
 "text": "Steam patch notes",
 "spans": [
 [
-19788,
-19805
+21260,
+21277
 ]
 ]
 },
@@ -1697,12 +1803,12 @@
 "text": "Close",
 "spans": [
 [
-20105,
-20110
+21577,
+21582
 ],
 [
-24413,
-24418
+25885,
+25890
 ]
 ]
 },
@@ -1710,8 +1816,8 @@
 "text": "Prices",
 "spans": [
 [
-20178,
-20184
+21650,
+21656
 ]
 ]
 },
@@ -1719,8 +1825,8 @@
 "text": "Sell price",
 "spans": [
 [
-20235,
-20245
+21707,
+21717
 ]
 ]
 },
@@ -1728,8 +1834,8 @@
 "text": "Buy cost",
 "spans": [
 [
-20342,
-20350
+21814,
+21822
 ]
 ]
 },
@@ -1737,8 +1843,8 @@
 "text": "1 RM =",
 "spans": [
 [
-20446,
-20452
+21918,
+21924
 ]
 ]
 },
@@ -1746,8 +1852,8 @@
 "text": "Count fail chance",
 "spans": [
 [
-20593,
-20610
+22065,
+22082
 ]
 ]
 },
@@ -1755,12 +1861,12 @@
 "text": "Hide rows without a sell price",
 "spans": [
 [
-20684,
-20714
+22156,
+22186
 ],
 [
-25196,
-25226
+26668,
+26698
 ]
 ]
 },
@@ -1768,12 +1874,12 @@
 "text": "Bottling",
 "spans": [
 [
-20764,
-20772
+22236,
+22244
 ],
 [
-82544,
-82552
+85157,
+85165
 ]
 ]
 },
@@ -1781,8 +1887,8 @@
 "text": "Alcohol packaging",
 "spans": [
 [
-20837,
-20854
+22309,
+22326
 ]
 ]
 },
@@ -1790,8 +1896,8 @@
 "text": "Where bottles come from",
 "spans": [
 [
-20903,
-20926
+22375,
+22398
 ]
 ]
 },
@@ -1799,8 +1905,8 @@
 "text": "Bottles: bought",
 "spans": [
 [
-20948,
-20963
+22420,
+22435
 ]
 ]
 },
@@ -1808,8 +1914,8 @@
 "text": "Bottles: made yourself",
 "spans": [
 [
-20994,
-21016
+22466,
+22488
 ]
 ]
 },
@@ -1817,8 +1923,8 @@
 "text": "Bottles: collected empties (free)",
 "spans": [
 [
-21046,
-21079
+22518,
+22551
 ]
 ]
 },
@@ -1826,8 +1932,8 @@
 "text": "Label / bottle",
 "spans": [
 [
-21121,
-21135
+22593,
+22607
 ]
 ]
 },
@@ -1835,16 +1941,16 @@
 "text": "Consequences",
 "spans": [
 [
-21271,
-21283
+22743,
+22755
 ],
 [
-21348,
-21360
+22820,
+22832
 ],
 [
-81930,
-81942
+84543,
+84555
 ]
 ]
 },
@@ -1852,8 +1958,8 @@
 "text": "Any consequences",
 "spans": [
 [
-21379,
-21395
+22851,
+22867
 ]
 ]
 },
@@ -1861,8 +1967,8 @@
 "text": "No consequence tags",
 "spans": [
 [
-21425,
-21444
+22897,
+22916
 ]
 ]
 },
@@ -1870,8 +1976,8 @@
 "text": "Only with consequences",
 "spans": [
 [
-21473,
-21495
+22945,
+22967
 ]
 ]
 },
@@ -1879,8 +1985,8 @@
 "text": "My workstations",
 "spans": [
 [
-21555,
-21570
+23027,
+23042
 ]
 ]
 },
@@ -1888,8 +1994,8 @@
 "text": "Tick the workstations you have. “Show only what I can make” then hides recipes whose chain needs another one. With nothing ticked it shows recipes whose chain starts from shop-bought items.",
 "spans": [
 [
-21596,
-21785
+23068,
+23257
 ]
 ]
 },
@@ -1897,8 +2003,8 @@
 "text": "My skills and machines",
 "spans": [
 [
-21870,
-21892
+23342,
+23364
 ]
 ]
 },
@@ -1906,8 +2012,8 @@
 "text": "Fail chance follows the game’s own rule. Each skill level above a recipe’s minimum lowers it by 3 points × the recipe’s skill factor; below the minimum it rises fast. A better machine lowers it too. An empty skill means exactly the recipe’s minimum. Assumes you are sober. A machine picked in a recipe’s panel overrides the one here for that recipe. Once you enter a skill, the quality of what you make is counted too: it changes the sell price of food and other items that come in quality (quality 1 = normal price, 2 = four times).",
 "spans": [
 [
-21918,
-22451
+23390,
+23923
 ]
 ]
 },
@@ -1915,12 +2021,12 @@
 "text": "Item quality and price count in the game’s random spread of quality (±0.2 around the expected value, then kept between 0.05 and 2) as an average.",
 "spans": [
 [
-22476,
-22621
+23948,
+24093
 ],
 [
-28124,
-28269
+29596,
+29741
 ]
 ]
 },
@@ -1928,8 +2034,8 @@
 "text": "Ingredients I craft myself",
 "spans": [
 [
-22773,
-22799
+24245,
+24271
 ]
 ]
 },
@@ -1937,8 +2043,8 @@
 "text": "Items no shop sells start as",
 "spans": [
 [
-22862,
-22890
+24334,
+24362
 ]
 ]
 },
@@ -1946,8 +2052,8 @@
 "text": "(badge “no shop”); untick to cost them at your own price instead. Pick the recipe for each step from the menu.",
 "spans": [
 [
-22911,
-23021
+24383,
+24493
 ]
 ]
 },
@@ -1955,8 +2061,8 @@
 "text": "Craft everything (full vertical integration)",
 "spans": [
 [
-23136,
-23180
+24608,
+24652
 ]
 ]
 },
@@ -1964,8 +2070,8 @@
 "text": "Buy everything a shop sells",
 "spans": [
 [
-23226,
-23253
+24698,
+24725
 ]
 ]
 },
@@ -1973,8 +2079,8 @@
 "text": "Filter ingredients…",
 "spans": [
 [
-23309,
-23328
+24781,
+24800
 ]
 ]
 },
@@ -1982,8 +2088,8 @@
 "text": "Filter ingredients",
 "spans": [
 [
-23342,
-23360
+24814,
+24832
 ]
 ]
 },
@@ -1991,8 +2097,8 @@
 "text": "Ingredient &amp; material prices",
 "spans": [
 [
-23475,
-23507
+24947,
+24979
 ]
 ]
 },
@@ -2000,8 +2106,8 @@
 "text": "— OC each (litre for liquids). Defaults: cheapest shop price; items no shop sells use the game's item value (marked est.)",
 "spans": [
 [
-23514,
-23635
+24986,
+25107
 ]
 ]
 },
@@ -2009,8 +2115,8 @@
 "text": "Filter…",
 "spans": [
 [
-23720,
-23727
+25192,
+25199
 ]
 ]
 },
@@ -2018,8 +2124,8 @@
 "text": "Filter prices",
 "spans": [
 [
-23741,
-23754
+25213,
+25226
 ]
 ]
 },
@@ -2027,8 +2133,8 @@
 "text": "Reset everything",
 "spans": [
 [
-23890,
-23906
+25362,
+25378
 ]
 ]
 },
@@ -2036,8 +2142,8 @@
 "text": "How profit is calculated",
 "spans": [
 [
-24578,
-24602
+26050,
+26074
 ]
 ]
 },
@@ -2045,8 +2151,8 @@
 "text": "Profit per batch = expected output × best trader price − ingredient cost (bottles and labels included).",
 "spans": [
 [
-24714,
-24817
+26186,
+26289
 ]
 ]
 },
@@ -2054,8 +2160,8 @@
 "text": "{0} of {1} recipes shown",
 "spans": [
 [
-25007,
-25031
+26479,
+26503
 ]
 ]
 },
@@ -2063,8 +2169,8 @@
 "text": "{0} changed",
 "spans": [
 [
-25061,
-25072
+26533,
+26544
 ]
 ]
 },
@@ -2072,8 +2178,8 @@
 "text": "Clear filters",
 "spans": [
 [
-25102,
-25115
+26574,
+26587
 ]
 ]
 },
@@ -2081,8 +2187,8 @@
 "text": "Only what I can make",
 "spans": [
 [
-25145,
-25165
+26617,
+26637
 ]
 ]
 },
@@ -2090,8 +2196,8 @@
 "text": "Reset all ticks, plans, prices and settings saved in this browser?",
 "spans": [
 [
-25256,
-25322
+26728,
+26794
 ]
 ]
 },
@@ -2099,12 +2205,12 @@
 "text": "Light theme",
 "spans": [
 [
-25352,
-25363
+26824,
+26835
 ],
 [
-2037,
-2048
+2171,
+2182
 ]
 ]
 },
@@ -2112,8 +2218,8 @@
 "text": "Sort:",
 "spans": [
 [
-25392,
-25397
+26864,
+26869
 ]
 ]
 },
@@ -2121,8 +2227,8 @@
 "text": "Remove filter",
 "spans": [
 [
-25426,
-25439
+26898,
+26911
 ]
 ]
 },
@@ -2130,8 +2236,8 @@
 "text": "Show {0} more",
 "spans": [
 [
-25466,
-25479
+26938,
+26951
 ]
 ]
 },
@@ -2139,8 +2245,8 @@
 "text": "any of:",
 "spans": [
 [
-25507,
-25514
+26979,
+26986
 ]
 ]
 },
@@ -2148,8 +2254,8 @@
 "text": "Recipe for",
 "spans": [
 [
-25546,
-25556
+27018,
+27028
 ]
 ]
 },
@@ -2157,8 +2263,8 @@
 "text": "Cleared ticks, plans, step ticks, crafting choices, price edits and settings.",
 "spans": [
 [
-25588,
-25665
+27060,
+27137
 ]
 ]
 },
@@ -2166,8 +2272,8 @@
 "text": "Undo",
 "spans": [
 [
-25692,
-25696
+27164,
+27168
 ]
 ]
 },
@@ -2175,8 +2281,8 @@
 "text": "Result",
 "spans": [
 [
-25725,
-25731
+27197,
+27203
 ]
 ]
 },
@@ -2184,16 +2290,16 @@
 "text": "Buy",
 "spans": [
 [
-25758,
-25761
+27230,
+27233
 ],
 [
-27914,
-27917
+29386,
+29389
 ],
 [
-83051,
-83054
+85664,
+85667
 ]
 ]
 },
@@ -2201,8 +2307,8 @@
 "text": "Sell",
 "spans": [
 [
-25789,
-25793
+27261,
+27265
 ]
 ]
 },
@@ -2210,8 +2316,8 @@
 "text": "Harvest {0} per plant",
 "spans": [
 [
-25823,
-25844
+27295,
+27316
 ]
 ]
 },
@@ -2219,8 +2325,8 @@
 "text": "then fruits again every {0} h",
 "spans": [
 [
-25873,
-25902
+27345,
+27374
 ]
 ]
 },
@@ -2228,8 +2334,8 @@
 "text": "grows in daylight only",
 "spans": [
 [
-25932,
-25954
+27404,
+27426
 ]
 ]
 },
@@ -2237,8 +2343,8 @@
 "text": "Where to get one:",
 "spans": [
 [
-25988,
-26005
+27460,
+27477
 ]
 ]
 },
@@ -2246,8 +2352,8 @@
 "text": "not sold in shops; catch or breed one.",
 "spans": [
 [
-26034,
-26072
+27506,
+27544
 ]
 ]
 },
@@ -2255,8 +2361,8 @@
 "text": "Slaughtering needs an axe.",
 "spans": [
 [
-26098,
-26124
+27570,
+27596
 ]
 ]
 },
@@ -2264,8 +2370,8 @@
 "text": "sell to",
 "spans": [
 [
-26153,
-26160
+27625,
+27632
 ]
 ]
 },
@@ -2273,8 +2379,8 @@
 "text": "no buyer in the game data",
 "spans": [
 [
-26190,
-26215
+27662,
+27687
 ]
 ]
 },
@@ -2282,8 +2388,8 @@
 "text": "Where to learn it",
 "spans": [
 [
-26244,
-26261
+27716,
+27733
 ]
 ]
 },
@@ -2291,8 +2397,8 @@
 "text": "Known from the start.",
 "spans": [
 [
-26289,
-26310
+27761,
+27782
 ]
 ]
 },
@@ -2300,8 +2406,8 @@
 "text": "Read {0}: teaches {1} random recipes from a pool of {2}.",
 "spans": [
 [
-26340,
-26396
+27812,
+27868
 ]
 ]
 },
@@ -2309,8 +2415,8 @@
 "text": "Read {0}: always teaches this recipe.",
 "spans": [
 [
-26425,
-26462
+27897,
+27934
 ]
 ]
 },
@@ -2318,8 +2424,8 @@
 "text": "Recipe note for exactly this recipe:",
 "spans": [
 [
-26492,
-26528
+27964,
+28000
 ]
 ]
 },
@@ -2327,8 +2433,8 @@
 "text": "Recipe book, teaches {0} random recipe(s) from a pool of {1}:",
 "spans": [
 [
-26556,
-26617
+28028,
+28089
 ]
 ]
 },
@@ -2336,8 +2442,8 @@
 "text": "Must be learned, but no source was found in the game files (maybe a quest or a person).",
 "spans": [
 [
-26647,
-26734
+28119,
+28206
 ]
 ]
 },
@@ -2345,8 +2451,8 @@
 "text": "must learn",
 "spans": [
 [
-26766,
-26776
+28238,
+28248
 ]
 ]
 },
@@ -2354,8 +2460,8 @@
 "text": "Recipe note",
 "spans": [
 [
-26806,
-26817
+28278,
+28289
 ]
 ]
 },
@@ -2363,8 +2469,8 @@
 "text": "Recipe book",
 "spans": [
 [
-26845,
-26856
+28317,
+28328
 ]
 ]
 },
@@ -2372,8 +2478,8 @@
 "text": "learn the recipe",
 "spans": [
 [
-26887,
-26903
+28359,
+28375
 ]
 ]
 },
@@ -2381,8 +2487,8 @@
 "text": "{0} recipes",
 "spans": [
 [
-26930,
-26941
+28402,
+28413
 ]
 ]
 },
@@ -2390,8 +2496,8 @@
 "text": "{0} upgrades",
 "spans": [
 [
-26969,
-26981
+28441,
+28453
 ]
 ]
 },
@@ -2399,8 +2505,8 @@
 "text": "{0} traders",
 "spans": [
 [
-27007,
-27018
+28479,
+28490
 ]
 ]
 },
@@ -2408,8 +2514,8 @@
 "text": "Works offline",
 "spans": [
 [
-27048,
-27061
+28520,
+28533
 ]
 ]
 },
@@ -2417,8 +2523,8 @@
 "text": "Tenement plan",
 "spans": [
 [
-27091,
-27104
+28563,
+28576
 ]
 ]
 },
@@ -2426,8 +2532,8 @@
 "text": "{0} of {1} done",
 "spans": [
 [
-27132,
-27147
+28604,
+28619
 ]
 ]
 },
@@ -2435,8 +2541,8 @@
 "text": "Best profit now",
 "spans": [
 [
-27177,
-27192
+28649,
+28664
 ]
 ]
 },
@@ -2444,8 +2550,8 @@
 "text": "On fail",
 "spans": [
 [
-27334,
-27341
+28806,
+28813
 ]
 ]
 },
@@ -2453,8 +2559,8 @@
 "text": "Open the recipe: {0}",
 "spans": [
 [
-27370,
-27390
+28842,
+28862
 ]
 ]
 },
@@ -2462,8 +2568,8 @@
 "text": "Use it in: {0}",
 "spans": [
 [
-27420,
-27434
+28892,
+28906
 ]
 ]
 },
@@ -2471,8 +2577,8 @@
 "text": "Fail {0}%",
 "spans": [
 [
-27462,
-27471
+28934,
+28943
 ]
 ]
 },
@@ -2480,8 +2586,8 @@
 "text": "(base {0}%)",
 "spans": [
 [
-27502,
-27513
+28974,
+28985
 ]
 ]
 },
@@ -2489,12 +2595,12 @@
 "text": "Machine",
 "spans": [
 [
-27541,
-27548
+29013,
+29020
 ],
 [
-27798,
-27805
+29270,
+29277
 ]
 ]
 },
@@ -2502,8 +2608,8 @@
 "text": "Pick the machine you use for this recipe; the choice is saved for this recipe until you change it. Fail chance also uses your skill levels from ⚙ Settings. Shop stock changes from day to day.",
 "spans": [
 [
-27579,
-27770
+29051,
+29242
 ]
 ]
 },
@@ -2511,8 +2617,8 @@
 "text": "Machine quality",
 "spans": [
 [
-27833,
-27848
+29305,
+29320
 ]
 ]
 },
@@ -2520,8 +2626,8 @@
 "text": "Fail chance",
 "spans": [
 [
-27876,
-27887
+29348,
+29359
 ]
 ]
 },
@@ -2529,8 +2635,8 @@
 "text": "In the world",
 "spans": [
 [
-27946,
-27958
+29418,
+29430
 ]
 ]
 },
@@ -2538,8 +2644,8 @@
 "text": "not sold",
 "spans": [
 [
-27988,
-27996
+29460,
+29468
 ]
 ]
 },
@@ -2547,8 +2653,8 @@
 "text": "machine: shop or in the world",
 "spans": [
 [
-28026,
-28055
+29498,
+29527
 ]
 ]
 },
@@ -2556,8 +2662,8 @@
 "text": "+{0} more",
 "spans": [
 [
-28085,
-28094
+29557,
+29566
 ]
 ]
 },
@@ -2565,8 +2671,8 @@
 "text": "Item quality {0} on average (price ×{1})",
 "spans": [
 [
-28297,
-28337
+29769,
+29809
 ]
 ]
 },
@@ -2574,8 +2680,8 @@
 "text": "Item quality",
 "spans": [
 [
-28366,
-28378
+29838,
+29850
 ]
 ]
 },
@@ -2583,8 +2689,8 @@
 "text": "Craft time",
 "spans": [
 [
-28406,
-28416
+29878,
+29888
 ]
 ]
 },
@@ -2592,8 +2698,8 @@
 "text": "Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.",
 "spans": [
 [
-28450,
-28604
+29922,
+30076
 ]
 ]
 },
@@ -2601,8 +2707,8 @@
 "text": "This workstation has only one machine.",
 "spans": [
 [
-28635,
-28673
+30107,
+30145
 ]
 ]
 },
@@ -2610,8 +2716,107 @@
 "text": "{0} recipes have their own machine",
 "spans": [
 [
-28703,
-28737
+30175,
+30209
+]
+]
+},
+{
+"text": "day off",
+"spans": [
+[
+30239,
+30246
+]
+]
+},
+{
+"text": "open 24 h",
+"spans": [
+[
+30272,
+30281
+]
+]
+},
+{
+"text": "no hours in the game files",
+"spans": [
+[
+30309,
+30335
+]
+]
+},
+{
+"text": "closes at {0}",
+"spans": [
+[
+30365,
+30378
+]
+]
+},
+{
+"text": "opens at {0}",
+"spans": [
+[
+30407,
+30419
+]
+]
+},
+{
+"text": "opens {0} at {1}",
+"spans": [
+[
+30449,
+30465
+]
+]
+},
+{
+"text": "never open",
+"spans": [
+[
+30494,
+30504
+]
+]
+},
+{
+"text": "Open",
+"spans": [
+[
+30532,
+30536
+]
+]
+},
+{
+"text": "Closed",
+"spans": [
+[
+30564,
+30570
+]
+]
+},
+{
+"text": "{0} of {1} open on {2} at {3}",
+"spans": [
+[
+30599,
+30628
+]
+]
+},
+{
+"text": "No shop or trader matches.",
+"spans": [
+[
+30659,
+30685
 ]
 ]
 },
@@ -2619,8 +2824,8 @@
 "text": "No recipe page for this item",
 "spans": [
 [
-28766,
-28794
+30755,
+30783
 ]
 ]
 },
@@ -2628,8 +2833,8 @@
 "text": "No recipes match.",
 "spans": [
 [
-28824,
-28841
+30813,
+30830
 ]
 ]
 },
@@ -2637,8 +2842,8 @@
 "text": "OC per game hour of machine time",
 "spans": [
 [
-37725,
-37757
+39714,
+39746
 ]
 ]
 },
@@ -2646,8 +2851,8 @@
 "text": "no value data",
 "spans": [
 [
-37821,
-37834
+39810,
+39823
 ]
 ]
 },
@@ -2655,8 +2860,8 @@
 "text": "worth it:",
 "spans": [
 [
-37895,
-37904
+39884,
+39893
 ]
 ]
 },
@@ -2664,16 +2869,16 @@
 "text": "OC per",
 "spans": [
 [
-37918,
-37924
+39907,
+39913
 ],
 [
-85120,
-85126
+87733,
+87739
 ],
 [
-85292,
-85298
+87905,
+87911
 ]
 ]
 },
@@ -2681,8 +2886,8 @@
 "text": "vs selling now",
 "spans": [
 [
-37952,
-37966
+39941,
+39955
 ]
 ]
 },
@@ -2690,8 +2895,8 @@
 "text": "barely:",
 "spans": [
 [
-38010,
-38017
+39999,
+40006
 ]
 ]
 },
@@ -2699,8 +2904,8 @@
 "text": "OC per unit",
 "spans": [
 [
-38031,
-38042
+40020,
+40031
 ]
 ]
 },
@@ -2708,8 +2913,8 @@
 "text": "sell instead (",
 "spans": [
 [
-38071,
-38085
+40060,
+40074
 ]
 ]
 },
@@ -2717,8 +2922,8 @@
 "text": "OC per unit)",
 "spans": [
 [
-38098,
-38110
+40087,
+40099
 ]
 ]
 },
@@ -2726,8 +2931,8 @@
 "text": "— uses",
 "spans": [
 [
-38265,
-38271
+40254,
+40260
 ]
 ]
 },
@@ -2735,8 +2940,8 @@
 "text": "(as “",
 "spans": [
 [
-38297,
-38302
+40286,
+40291
 ]
 ]
 },
@@ -2744,8 +2949,8 @@
 "text": "10 L Bottle",
 "spans": [
 [
-40178,
-40189
+42167,
+42178
 ]
 ]
 },
@@ -2753,8 +2958,8 @@
 "text": "collected empty (counted at what the empty sells for)",
 "spans": [
 [
-41786,
-41839
+43775,
+43828
 ]
 ]
 },
@@ -2762,8 +2967,8 @@
 "text": "bought from",
 "spans": [
 [
-41931,
-41942
+43920,
+43931
 ]
 ]
 },
@@ -2771,8 +2976,8 @@
 "text": "cash (face value)",
 "spans": [
 [
-45443,
-45460
+47432,
+47449
 ]
 ]
 },
@@ -2780,8 +2985,8 @@
 "text": "nothing consumed",
 "spans": [
 [
-51452,
-51468
+53441,
+53457
 ]
 ]
 },
@@ -2789,8 +2994,8 @@
 "text": "Scam invoice: fraud crime points (about 29 per letter sent in one player test), fine 1.5 RM per point, and now and then the bank freezes your account (unfrozen through a lawyer). Money is paid into your bank account.",
 "spans": [
 [
-51572,
-51788
+53561,
+53777
 ]
 ]
 },
@@ -2798,8 +3003,8 @@
 "text": "Forged certificates let Torsten (Gold Jewellery Store) buy a valuable at 90% of value in RM. No detection rule is documented. A failed attempt destroys the certificate and the ink. Counterfeit Money fails 99% of the time and gives worthless Fake Money.",
 "spans": [
 [
-51821,
-52073
+53810,
+54062
 ]
 ]
 },
@@ -2807,8 +3012,8 @@
 "text": "Uses Polonium-210 / Cobalt-60. Cased Polonium about 9 mSv/h, smashed 20 Sv/h; 1 Sv is lethal, get out at 700 mSv. Torsten does not buy radioactive items.",
 "spans": [
 [
-52110,
-52263
+54099,
+54252
 ]
 ]
 },
@@ -2816,8 +3021,8 @@
 "text": "Green mushrooms",
 "spans": [
 [
-52279,
-52294
+54268,
+54283
 ]
 ]
 },
@@ -2825,8 +3030,8 @@
 "text": "Eating or drinking it builds mushroom addiction and can give Fungal Disease (S.M.V.), which can kill if untreated (Fungicide or Dr. Pena's surgery). Selling it has no consequence.",
 "spans": [
 [
-52303,
-52482
+54292,
+54471
 ]
 ]
 },
@@ -2834,8 +3039,8 @@
 "text": "Drinking builds alcohol addiction (above 100% it drains mental health); light alcohol and sauna help. Torsten won't serve you while Drunk is 35 or more. Selling has no consequence.",
 "spans": [
 [
-52515,
-52695
+54504,
+54684
 ]
 ]
 },
@@ -2843,8 +3048,8 @@
 "text": "Smoking builds smoking addiction and lowers hygiene (−2% per cigarette, −4% per shroom rollie).",
 "spans": [
 [
-52726,
-52821
+54715,
+54810
 ]
 ]
 },
@@ -2852,8 +3057,8 @@
 "text": "Distilling also gives methanol, a sellable chemical used to purify green mushrooms. No effect of drinking it is known.",
 "spans": [
 [
-52856,
-52974
+54845,
+54963
 ]
 ]
 },
@@ -2861,8 +3066,8 @@
 "text": "Needs certificate",
 "spans": [
 [
-52992,
-53009
+54981,
+54998
 ]
 ]
 },
@@ -2870,8 +3075,8 @@
 "text": "Smithed or smelted valuables have no certificate; Torsten buys only with one (found in safes or forged). Carrying stolen valuables makes militiamen stop you.",
 "spans": [
 [
-53018,
-53175
+55007,
+55164
 ]
 ]
 },
@@ -2879,8 +3084,8 @@
 "text": "Grinding meat, smelting metal and crushing ore remove stolen/owned status. Crafting with owned items while someone sees you counts as theft.",
 "spans": [
 [
-53209,
-53349
+55198,
+55338
 ]
 ]
 },
@@ -2888,8 +3093,8 @@
 "text": "All workstations",
 "spans": [
 [
-54812,
-54828
+56826,
+56842
 ]
 ]
 },
@@ -2897,8 +3102,8 @@
 "text": "next step",
 "spans": [
 [
-57433,
-57442
+59447,
+59456
 ]
 ]
 },
@@ -2906,8 +3111,8 @@
 "text": "— no shop sells it; costed at item value. Edit its price or gather it.\"",
 "spans": [
 [
-57817,
-57888
+59831,
+59902
 ]
 ]
 },
@@ -2915,8 +3120,8 @@
 "text": "· make",
 "spans": [
 [
-60255,
-60261
+62269,
+62275
 ]
 ]
 },
@@ -2924,8 +3129,8 @@
 "text": "Sold in shops",
 "spans": [
 [
-60745,
-60758
+62759,
+62772
 ]
 ]
 },
@@ -2933,8 +3138,8 @@
 "text": "Residential + Bazaar",
 "spans": [
 [
-61562,
-61582
+63576,
+63596
 ]
 ]
 },
@@ -2942,8 +3147,8 @@
 "text": "Interior Tenement A",
 "spans": [
 [
-63898,
-63917
+65912,
+65931
 ]
 ]
 },
@@ -2951,8 +3156,8 @@
 "text": "The map library is missing: keep the obenseuer folder next to this page.",
 "spans": [
 [
-67169,
-67241
+69183,
+69255
 ]
 ]
 },
@@ -2960,16 +3165,16 @@
 "text": "OC each",
 "spans": [
 [
-68222,
-68229
+70329,
+70336
 ],
 [
-68508,
-68515
+70615,
+70622
 ],
 [
-79821,
-79828
+82434,
+82441
 ]
 ]
 },
@@ -2977,8 +3182,8 @@
 "text": "RM × quality",
 "spans": [
 [
-68684,
-68696
+70791,
+70803
 ]
 ]
 },
@@ -2986,8 +3191,8 @@
 "text": "No map position:",
 "spans": [
 [
-69049,
-69065
+71156,
+71172
 ]
 ]
 },
@@ -2995,8 +3200,8 @@
 "text": "Buy:",
 "spans": [
 [
-71702,
-71706
+73850,
+73854
 ]
 ]
 },
@@ -3004,8 +3209,8 @@
 "text": "Sell:",
 "spans": [
 [
-71814,
-71819
+73962,
+73967
 ]
 ]
 },
@@ -3013,8 +3218,8 @@
 "text": "Gather:",
 "spans": [
 [
-71921,
-71928
+74069,
+74076
 ]
 ]
 },
@@ -3022,8 +3227,8 @@
 "text": "no shop — loot or gather",
 "spans": [
 [
-73484,
-73508
+76097,
+76121
 ]
 ]
 },
@@ -3031,12 +3236,12 @@
 "text": "Make",
 "spans": [
 [
-79376,
-79380
+81989,
+81993
 ],
 [
-83073,
-83077
+85686,
+85690
 ]
 ]
 },
@@ -3044,12 +3249,12 @@
 "text": "— about",
 "spans": [
 [
-79411,
-79418
+82024,
+82031
 ],
 [
-85100,
-85107
+87713,
+87720
 ]
 ]
 },
@@ -3057,8 +3262,8 @@
 "text": "per batch)",
 "spans": [
 [
-79536,
-79546
+82149,
+82159
 ]
 ]
 },
@@ -3066,8 +3271,8 @@
 "text": "Final step:",
 "spans": [
 [
-79603,
-79614
+82216,
+82227
 ]
 ]
 },
@@ -3075,8 +3280,8 @@
 "text": "Best buyer:",
 "spans": [
 [
-79776,
-79787
+82389,
+82400
 ]
 ]
 },
@@ -3084,8 +3289,8 @@
 "text": ", about",
 "spans": [
 [
-79798,
-79805
+82411,
+82418
 ]
 ]
 },
@@ -3093,8 +3298,8 @@
 "text": "per litre",
 "spans": [
 [
-79845,
-79854
+82458,
+82467
 ]
 ]
 },
@@ -3102,8 +3307,8 @@
 "text": ". Bottle it first: wine bottles and fancy glass bottles pay the most.",
 "spans": [
 [
-79876,
-79945
+82489,
+82558
 ]
 ]
 },
@@ -3111,8 +3316,8 @@
 "text": "OC ·",
 "spans": [
 [
-80408,
-80412
+83021,
+83025
 ]
 ]
 },
@@ -3120,8 +3325,8 @@
 "text": "Skill:",
 "spans": [
 [
-80701,
-80707
+83314,
+83320
 ]
 ]
 },
@@ -3129,8 +3334,8 @@
 "text": "Min. skill",
 "spans": [
 [
-80995,
-81005
+83608,
+83618
 ]
 ]
 },
@@ -3138,8 +3343,8 @@
 "text": "Recipe must be learned",
 "spans": [
 [
-81040,
-81062
+83653,
+83675
 ]
 ]
 },
@@ -3147,8 +3352,8 @@
 "text": "Scaled ×",
 "spans": [
 [
-81088,
-81096
+83701,
+83709
 ]
 ]
 },
@@ -3156,8 +3361,8 @@
 "text": "from game ratio",
 "spans": [
 [
-81104,
-81119
+83717,
+83732
 ]
 ]
 },
@@ -3165,8 +3370,8 @@
 "text": "Ingredient cost",
 "spans": [
 [
-81276,
-81291
+83889,
+83904
 ]
 ]
 },
@@ -3174,8 +3379,8 @@
 "text": "Expected revenue",
 "spans": [
 [
-81368,
-81384
+83981,
+83997
 ]
 ]
 },
@@ -3183,8 +3388,8 @@
 "text": "Raw resources (full chain)",
 "spans": [
 [
-81591,
-81617
+84204,
+84230
 ]
 ]
 },
@@ -3192,12 +3397,12 @@
 "text": "Steps",
 "spans": [
 [
-81695,
-81700
+84308,
+84313
 ],
 [
-86612,
-86617
+89225,
+89230
 ]
 ]
 },
@@ -3205,8 +3410,8 @@
 "text": "Scam and forgery calculators →",
 "spans": [
 [
-82127,
-82157
+84740,
+84770
 ]
 ]
 },
@@ -3214,8 +3419,8 @@
 "text": "Value per litre = trader rate × (drink value × bottle multiplier + bottle value ÷ capacity). “Drink part” leaves out the bottle's own value, so a big gap to “Sell / L” means you are mostly selling glassware. Bottle cost uses your choice above (",
 "spans": [
 [
-82588,
-82832
+85201,
+85445
 ]
 ]
 },
@@ -3223,8 +3428,8 @@
 "text": "); a label adds",
 "spans": [
 [
-82850,
-82865
+85463,
+85478
 ]
 ]
 },
@@ -3232,8 +3437,8 @@
 "text": "OC per bottle.",
 "spans": [
 [
-82887,
-82901
+85500,
+85514
 ]
 ]
 },
@@ -3241,8 +3446,8 @@
 "text": "Container",
 "spans": [
 [
-82979,
-82988
+85592,
+85601
 ]
 ]
 },
@@ -3250,8 +3455,8 @@
 "text": "Holds",
 "spans": [
 [
-83007,
-83012
+85620,
+85625
 ]
 ]
 },
@@ -3259,8 +3464,8 @@
 "text": "Drink part / L",
 "spans": [
 [
-83096,
-83110
+85709,
+85723
 ]
 ]
 },
@@ -3268,8 +3473,8 @@
 "text": "Sell / L",
 "spans": [
 [
-83129,
-83137
+85742,
+85750
 ]
 ]
 },
@@ -3277,8 +3482,8 @@
 "text": "Bottles / L cost",
 "spans": [
 [
-83156,
-83172
+85769,
+85785
 ]
 ]
 },
@@ -3286,8 +3491,8 @@
 "text": "Net / L",
 "spans": [
 [
-83191,
-83198
+85804,
+85811
 ]
 ]
 },
@@ -3295,8 +3500,8 @@
 "text": "Per bottle",
 "spans": [
 [
-83217,
-83227
+85830,
+85840
 ]
 ]
 },
@@ -3304,8 +3509,8 @@
 "text": "The chain follows your “Ingredients I craft myself” choices; ticking or unticking an ingredient there changes the steps below.",
 "spans": [
 [
-84147,
-84273
+86760,
+86886
 ]
 ]
 },
@@ -3313,8 +3518,8 @@
 "text": "Raw resources for one batch",
 "spans": [
 [
-84309,
-84336
+86922,
+86949
 ]
 ]
 },
@@ -3322,8 +3527,8 @@
 "text": "Nothing consumed.",
 "spans": [
 [
-84375,
-84392
+86988,
+87005
 ]
 ]
 },
@@ -3331,8 +3536,8 @@
 "text": "Intermediate items you make",
 "spans": [
 [
-84426,
-84453
+87039,
+87066
 ]
 ]
 },
@@ -3340,8 +3545,8 @@
 "text": "Best route for",
 "spans": [
 [
-85027,
-85041
+87640,
+87654
 ]
 ]
 },
@@ -3349,8 +3554,8 @@
 "text": ": process further via",
 "spans": [
 [
-85055,
-85076
+87668,
+87689
 ]
 ]
 },
@@ -3358,8 +3563,8 @@
 "text": "instead of",
 "spans": [
 [
-85153,
-85163
+87766,
+87776
 ]
 ]
 },
@@ -3367,8 +3572,8 @@
 "text": "OC if sold now (",
 "spans": [
 [
-85176,
-85192
+87789,
+87805
 ]
 ]
 },
@@ -3376,8 +3581,8 @@
 "text": "selling now",
 "spans": [
 [
-85263,
-85274
+87876,
+87887
 ]
 ]
 },
@@ -3385,8 +3590,8 @@
 "text": ") is as good as or better than any next step at your current prices.",
 "spans": [
 [
-85324,
-85392
+87937,
+88005
 ]
 ]
 },
@@ -3394,8 +3599,8 @@
 "text": "What you can make from",
 "spans": [
 [
-85432,
-85454
+88045,
+88067
 ]
 ]
 },
@@ -3403,8 +3608,8 @@
 "text": "Each step is valued at what its products are worth if you then take their best route (up to 3 steps deep), minus the other ingredients it needs. Machine time, fuel and your own time are not costed — the per-hour figure helps judge that.",
 "spans": [
 [
-85512,
-85748
+88125,
+88361
 ]
 ]
 },
@@ -3412,8 +3617,8 @@
 "text": "Map — where to buy and sell",
 "spans": [
 [
-85809,
-85836
+88422,
+88449
 ]
 ]
 },
@@ -3421,8 +3626,8 @@
 "text": "buy ingredients",
 "spans": [
 [
-85907,
-85922
+88520,
+88535
 ]
 ]
 },
@@ -3430,8 +3635,8 @@
 "text": "sell the product",
 "spans": [
 [
-85969,
-85985
+88582,
+88598
 ]
 ]
 },
@@ -3439,8 +3644,8 @@
 "text": "gather for free",
 "spans": [
 [
-86083,
-86098
+88696,
+88711
 ]
 ]
 },
@@ -3448,8 +3653,8 @@
 "text": "Click a dot for items and prices. Cheapest 3 shops per ingredient, best 3 buyers per product. Switch between the Residential + Bazaar map and the Mines map; the count shows how many places are on each.",
 "spans": [
 [
-86246,
-86447
+88859,
+89060
 ]
 ]
 },
@@ -3457,8 +3662,8 @@
 "text": "Mailbox — send the letters",
 "spans": [
 [
-87314,
-87340
+89927,
+89953
 ]
 ]
 },
@@ -3466,8 +3671,8 @@
 "text": "ATM booth — payouts arrive in your bank",
 "spans": [
 [
-87416,
-87455
+90029,
+90068
 ]
 ]
 },
@@ -3475,8 +3680,8 @@
 "text": "Gatehouse — militia, jail, fines",
 "spans": [
 [
-87606,
-87638
+90219,
+90251
 ]
 ]
 },
@@ -3484,8 +3689,8 @@
 "text": "Bazaar Security — police and jail",
 "spans": [
 [
-87722,
-87755
+90335,
+90368
 ]
 ]
 },
@@ -3493,8 +3698,8 @@
 "text": "· per apartment",
 "spans": [
 [
-93568,
-93583
+96203,
+96218
 ]
 ]
 },
@@ -3502,8 +3707,8 @@
 "text": "(assumed)",
 "spans": [
 [
-93890,
-93899
+96525,
+96534
 ]
 ]
 },
@@ -3511,8 +3716,8 @@
 "text": "· floors",
 "spans": [
 [
-95578,
-95586
+98213,
+98221
 ]
 ]
 },
@@ -3520,8 +3725,8 @@
 "text": "contractor days in total",
 "spans": [
 [
-96711,
-96735
+99346,
+99370
 ]
 ]
 },
@@ -3529,8 +3734,8 @@
 "text": "Plan total",
 "spans": [
 [
-96744,
-96754
+99379,
+99389
 ]
 ]
 },
@@ -3538,8 +3743,8 @@
 "text": "materials +",
 "spans": [
 [
-96796,
-96807
+99431,
+99442
 ]
 ]
 },
@@ -3547,8 +3752,8 @@
 "text": "OC +",
 "spans": [
 [
-96821,
-96825
+99456,
+99460
 ]
 ]
 },
@@ -3556,8 +3761,8 @@
 "text": "Tick Plan on upgrades to get a combined shopping list.",
 "spans": [
 [
-96978,
-97032
+99613,
+99667
 ]
 ]
 },
@@ -3565,8 +3770,8 @@
 "text": "Planned but missing a prerequisite that is neither done nor planned:",
 "spans": [
 [
-97079,
-97147
+99714,
+99782
 ]
 ]
 },
@@ -3574,8 +3779,8 @@
 "text": "Material",
 "spans": [
 [
-97308,
-97316
+99943,
+99951
 ]
 ]
 },
@@ -3583,8 +3788,8 @@
 "text": "Unit (OC)",
 "spans": [
 [
-97357,
-97366
+99992,
+100001
 ]
 ]
 },
@@ -3592,8 +3797,8 @@
 "text": "Cheapest source",
 "spans": [
 [
-97404,
-97419
+100039,
+100054
 ]
 ]
 },
@@ -3601,8 +3806,8 @@
 "text": "Or make it",
 "spans": [
 [
-97428,
-97438
+100063,
+100073
 ]
 ]
 },
@@ -3610,8 +3815,8 @@
 "text": "Not matched to an item",
 "spans": [
 [
-97748,
-97770
+100383,
+100405
 ]
 ]
 },
@@ -3619,8 +3824,8 @@
 "text": "Loot:",
 "spans": [
 [
-101250,
-101255
+103885,
+103890
 ]
 ]
 },
@@ -3628,8 +3833,8 @@
 "text": "more — narrow the search.",
 "spans": [
 [
-101395,
-101420
+104030,
+104055
 ]
 ]
 },
@@ -3637,8 +3842,8 @@
 "text": "Sell raw meat",
 "spans": [
 [
-102735,
-102748
+108708,
+108721
 ]
 ]
 },
@@ -3646,8 +3851,8 @@
 "text": "Meat:",
 "spans": [
 [
-103701,
-103706
+109674,
+109679
 ]
 ]
 },
@@ -3655,8 +3860,8 @@
 "text": "OC/meat",
 "spans": [
 [
-103733,
-103740
+109706,
+109713
 ]
 ]
 },
@@ -3664,8 +3869,8 @@
 "text": "Value per",
 "spans": [
 [
-104664,
-104673
+110637,
+110646
 ]
 ]
 },
@@ -3673,8 +3878,8 @@
 "text": "OC upkeep",
 "spans": [
 [
-104731,
-104740
+110704,
+110713
 ]
 ]
 },
@@ -3682,8 +3887,8 @@
 "text": "Growing slots",
 "spans": [
 [
-104757,
-104770
+110730,
+110743
 ]
 ]
 },
@@ -3691,8 +3896,8 @@
 "text": "slots − 2 per cage for the breeding pair",
 "spans": [
 [
-104797,
-104837
+110770,
+110810
 ]
 ]
 },
@@ -3700,8 +3905,8 @@
 "text": "s per day",
 "spans": [
 [
-104855,
-104864
+110828,
+110837
 ]
 ]
 },
@@ -3709,8 +3914,8 @@
 "text": "one every",
 "spans": [
 [
-104879,
-104888
+110852,
+110861
 ]
 ]
 },
@@ -3718,8 +3923,8 @@
 "text": "days per slot",
 "spans": [
 [
-104902,
-104915
+110875,
+110888
 ]
 ]
 },
@@ -3727,8 +3932,8 @@
 "text": "Income per day",
 "spans": [
 [
-104929,
-104943
+110902,
+110916
 ]
 ]
 },
@@ -3736,8 +3941,8 @@
 "text": "Setup",
 "spans": [
 [
-105027,
-105032
+111000,
+111005
 ]
 ]
 },
@@ -3745,8 +3950,8 @@
 "text": "+ bought pairs",
 "spans": [
 [
-105097,
-105111
+111070,
+111084
 ]
 ]
 },
@@ -3754,8 +3959,8 @@
 "text": "Pays back in",
 "spans": [
 [
-105130,
-105142
+111103,
+111115
 ]
 ]
 },
@@ -3763,8 +3968,8 @@
 "text": "For comparison: sell it alive",
 "spans": [
 [
-105564,
-105593
+111537,
+111566
 ]
 ]
 },
@@ -3772,8 +3977,8 @@
 "text": "Materials / letter",
 "spans": [
 [
-106718,
-106736
+112691,
+112709
 ]
 ]
 },
@@ -3781,8 +3986,8 @@
 "text": "stamps + paper + envelope,",
 "spans": [
 [
-106754,
-106780
+112727,
+112753
 ]
 ]
 },
@@ -3790,8 +3995,8 @@
 "text": "% craft fail",
 "spans": [
 [
-106811,
-106823
+112784,
+112796
 ]
 ]
 },
@@ -3799,8 +4004,8 @@
 "text": "Income / day",
 "spans": [
 [
-106837,
-106849
+112810,
+112822
 ]
 ]
 },
@@ -3808,8 +4013,8 @@
 "text": "OC, into your bank",
 "spans": [
 [
-106888,
-106906
+112861,
+112879
 ]
 ]
 },
@@ -3817,8 +4022,8 @@
 "text": "Crime points / day",
 "spans": [
 [
-106920,
-106938
+112893,
+112911
 ]
 ]
 },
@@ -3826,8 +4031,8 @@
 "text": "over your limit",
 "spans": [
 [
-106975,
-106990
+112948,
+112963
 ]
 ]
 },
@@ -3835,8 +4040,8 @@
 "text": "Fine / day",
 "spans": [
 [
-107068,
-107078
+113041,
+113051
 ]
 ]
 },
@@ -3844,8 +4049,8 @@
 "text": "Bribe / day",
 "spans": [
 [
-107095,
-107106
+113068,
+113079
 ]
 ]
 },
@@ -3853,8 +4058,8 @@
 "text": "Net / day",
 "spans": [
 [
-107223,
-107232
+113196,
+113205
 ]
 ]
 },
@@ -3862,8 +4067,8 @@
 "text": "before any fine or jail",
 "spans": [
 [
-107306,
-107329
+113279,
+113302
 ]
 ]
 },
@@ -3871,8 +4076,8 @@
 "text": "Letters / day within limit",
 "spans": [
 [
-107360,
-107386
+113333,
+113359
 ]
 ]
 },
@@ -3880,8 +4085,8 @@
 "text": "points ÷",
 "spans": [
 [
-107402,
-107410
+113375,
+113383
 ]
 ]
 },
@@ -3889,8 +4094,8 @@
 "text": "per letter",
 "spans": [
 [
-107417,
-107427
+113390,
+113400
 ]
 ]
 },
@@ -3898,8 +4103,8 @@
 "text": "Account frozen today",
 "spans": [
 [
-107441,
-107461
+113414,
+113434
 ]
 ]
 },
@@ -3907,8 +4112,8 @@
 "text": "chance with",
 "spans": [
 [
-107518,
-107529
+113491,
+113502
 ]
 ]
 },
@@ -3916,8 +4121,8 @@
 "text": "letters (",
 "spans": [
 [
-107535,
-107544
+113508,
+113517
 ]
 ]
 },
@@ -3925,8 +4130,8 @@
 "text": "% each, game file)",
 "spans": [
 [
-107558,
-107576
+113531,
+113549
 ]
 ]
 },
@@ -3934,8 +4139,8 @@
 "text": "Letters until a freeze",
 "spans": [
 [
-107590,
-107612
+113563,
+113585
 ]
 ]
 },
@@ -3943,8 +4148,8 @@
 "text": "Jail if caught",
 "spans": [
 [
-107675,
-107689
+113648,
+113662
 ]
 ]
 },
@@ -3952,8 +4157,8 @@
 "text": "crime points ÷",
 "spans": [
 [
-107751,
-107765
+113724,
+113738
 ]
 ]
 },
@@ -3961,8 +4166,8 @@
 "text": "per jail hour (game file)",
 "spans": [
 [
-107812,
-107837
+113785,
+113810
 ]
 ]
 },
@@ -3970,8 +4175,8 @@
 "text": "Per letter:",
 "spans": [
 [
-107870,
-107881
+113843,
+113854
 ]
 ]
 },
@@ -3979,8 +4184,8 @@
 "text": "OC in,",
 "spans": [
 [
-107900,
-107906
+113873,
+113879
 ]
 ]
 },
@@ -3988,8 +4193,8 @@
 "text": "OC materials,",
 "spans": [
 [
-107919,
-107932
+113892,
+113905
 ]
 ]
 },
@@ -3997,8 +4202,8 @@
 "text": "OC fine →",
 "spans": [
 [
-107955,
-107964
+113928,
+113937
 ]
 ]
 },
@@ -4006,8 +4211,8 @@
 "text": "if you always pay the fine.\n    Militiamen chase you once the bounty is high enough (threshold not documented) and you are likely to be arrested if you sleep with a bounty, so settle before sleeping.\n    Turning yourself in cuts jail time by 30%; a failed bribe adds 25%; paying the fine also takes any stolen items you carry. The game freezes your bank account with a",
 "spans": [
 [
-108011,
-108379
+113984,
+114352
 ]
 ]
 },
@@ -4015,8 +4220,8 @@
 "text": "% chance per paid letter and jails you 1 hour per",
 "spans": [
 [
-108394,
-108443
+114367,
+114416
 ]
 ]
 },
@@ -4024,8 +4229,8 @@
 "text": "crime points (both from the game files); the lawyer's price is not in the data files.",
 "spans": [
 [
-108490,
-108575
+114463,
+114548
 ]
 ]
 },
@@ -4033,8 +4238,8 @@
 "text": "found / looted",
 "spans": [
 [
-109496,
-109510
+115469,
+115483
 ]
 ]
 },
@@ -4042,8 +4247,8 @@
 "text": "% fail)",
 "spans": [
 [
-109896,
-109903
+115869,
+115876
 ]
 ]
 },
@@ -4051,8 +4256,8 @@
 "text": "% fail",
 "spans": [
 [
-110272,
-110278
+116245,
+116251
 ]
 ]
 },
@@ -4060,8 +4265,8 @@
 "text": "Crime, bounty and jail",
 "spans": [
 [
-110788,
-110810
+116761,
+116783
 ]
 ]
 },
@@ -4069,8 +4274,8 @@
 "text": "Bank and scam invoices",
 "spans": [
 [
-111357,
-111379
+117330,
+117352
 ]
 ]
 },
@@ -4078,8 +4283,8 @@
 "text": "Addictions",
 "spans": [
 [
-111900,
-111910
+117873,
+117883
 ]
 ]
 },
@@ -4087,8 +4292,8 @@
 "text": "Fungal Disease (S.M.V.)",
 "spans": [
 [
-112209,
-112232
+118182,
+118205
 ]
 ]
 },
@@ -4096,8 +4301,8 @@
 "text": "Radiation",
 "spans": [
 [
-112592,
-112601
+118565,
+118574
 ]
 ]
 },
@@ -4105,8 +4310,8 @@
 "text": "Stolen goods and laundering",
 "spans": [
 [
-112858,
-112885
+118831,
+118858
 ]
 ]
 },
@@ -4114,8 +4319,8 @@
 "text": "Alcohol: per litre, no bottle",
 "spans": [
 [
-123005,
-123034
+129378,
+129407
 ]
 ]
 },
@@ -4123,8 +4328,8 @@
 "text": "Alcohol: best bottle for each drink",
 "spans": [
 [
-123064,
-123099
+129437,
+129472
 ]
 ]
 },
@@ -4132,8 +4337,8 @@
 "text": "Alcohol in",
 "spans": [
 [
-123151,
-123161
+129524,
+129534
 ]
 ]
 }
