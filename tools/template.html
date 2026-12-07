@@ -1843,7 +1843,7 @@ function renderCL(){
   const D=clData();
   if(!D.rows.length){ $("clBody").innerHTML=`<p class="muted">${esc(L("cl_empty"))}</p>`; return; }
   const B=n=>Math.ceil(n-1e-9);
-  $("clBody").innerHTML = `<div class="tablewrap"><table class="qt cards cltbl"><thead><tr><th>${esc(L("cl_recipe"))}</th><th class="n">${esc(L("cl_batches"))}</th><th class="n">${esc(L("cl_cost"))}</th><th class="n">${esc(L("cl_profit"))}</th><th></th></tr></thead><tbody>${
+  $("clBody").innerHTML = `<div class="tablewrap"><table class="qt cltbl"><thead><tr><th>${esc(L("cl_recipe"))}</th><th class="n">${esc(L("cl_batches"))}</th><th class="n">${esc(L("cl_cost"))}</th><th class="n">${esc(L("cl_profit"))}</th><th></th></tr></thead><tbody>${
     D.rows.map(({id,r,n,o})=>`<tr><td data-l="${esc(L("cl_recipe"))}">${ico(o.main,20)}<a class="lnk" href="#/r/${id}">${esc(rn(r))}</a> <span class="muted small">${esc(r.st)}</span></td><td class="n" data-l="${esc(L("cl_batches"))}"><input type="number" min="1" step="1" value="${n}" data-cln="${id}" aria-label="${esc(L("cl_batches"))}: ${esc(rn(r))}"></td><td class="n" data-l="${esc(L("cl_cost"))}">${fmt(o.cost*n)}</td><td class="n" data-l="${esc(L("cl_profit"))}">${o.profit==null?"—":sgn(o.profit*n)}</td><td data-l=""><button type="button" class="plain" data-cldel="${id}" aria-label="${esc(L("remove"))}: ${esc(rn(r))}">✕</button></td></tr>`).join("")}</tbody></table></div>
   <div class="calc">
     <div><div class="k">${esc(L("cl_tcost"))}</div><div class="v">${fmt(D.cost)} OC</div></div>
@@ -3791,7 +3791,7 @@ function gsIndex(){
   document.querySelectorAll("#nav a[data-tab]").forEach(a=>add("pg",a.textContent.trim(),"",{h:a.getAttribute("href")}));
   add("pg",L("gs_help"),"",{h:"#/help"});
   for(const id of Object.keys(IT)) if(IT[id].n) add("it",nm(id),"",{h:"#/i/"+id},IT[id].n);
-  R.forEach(r=>add("rc",rn(r),r.st,{h:"#/r/"+r.id},r.n));
+  R.forEach(r=>add("rc",rn(r),r.st+" · "+r.i.slice(0,2).map(([k])=>nm(k)).join(" + ")+(r.i.length>2?" …":""),{h:"#/r/"+r.id},r.n));
   MI.forEach((m,i)=>add("st",m.n,L("gs_station"),{h:"#/m/"+i}));
   if(MLD) try{ for(const x of gmIndex()) add("pl",x.label,"",{map:x.label}); }catch(e){}
   document.querySelectorAll("#tab-help .hcard").forEach(c=>{ const h=c.querySelector("h3"); if(h) add("hp",h.textContent.trim(),L("gs_guide"),{h:"#/help/"+c.id.slice(2)}); });

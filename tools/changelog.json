@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.5.1",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Search shows the station and main ingredients next to each recipe, so recipes with the same name are easy to tell apart. The craft list is compact on phones."
+  ],
+  "uk": [
+   "Пошук показує станцію та основні інгредієнти біля кожного рецепта, тож рецепти з однаковою назвою легко розрізнити. Список крафту компактний на телефонах."
+  ],
+  "fi": [
+   "Haku näyttää työpisteen ja pääainekset jokaisen reseptin vieressä, joten samannimiset reseptit erottaa helposti. Valmistuslista on puhelimella tiivis."
+  ]
+ },
+ {
   "version": "2.5.0",
   "date": "2026-12-07",
   "game": "0.5.19",
