@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.0.3",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "New note at the bottom of every tab and in About: this is an unofficial fan guide, and everything on it is about the game only, not real life."
+  ],
+  "uk": [
+   "Нова примітка внизу кожної вкладки та на вкладці «Про сайт і джерела»: це неофіційний фанатський довідник, і все в ньому стосується лише гри, а не реального життя."
+  ],
+  "fi": [
+   "Uusi huomautus jokaisen välilehden alalaidassa ja Tietoja & lähteet -välilehdellä: tämä on epävirallinen fanien opas, ja kaikki siinä koskee vain peliä, ei oikeaa elämää."
+  ]
+ },
+ {
   "version": "2.0.2",
   "date": "2026-12-07",
   "game": "0.5.19",
