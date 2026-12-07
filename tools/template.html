@@ -33,12 +33,13 @@
   <div class="navmore" id="navMore" hidden><button type="button" class="navmore-b" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">More <span aria-hidden="true">▾</span></button><div class="navmenu" id="navMenu" role="menu" aria-label="More sections" hidden></div></div>
   <div class="tb-r">
    <div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
-   <button type="button" class="iconbtn wide" id="liveBtn" aria-haspopup="dialog" aria-controls="liveDlg" data-st="off" title="Live: sync with the running game"><span class="ldot" aria-hidden="true"></span><span class="lbl">Live</span></button>
+   <button type="button" class="iconbtn wide" id="liveBtn" aria-haspopup="dialog" aria-controls="liveDlg" data-st="off" title="Live: sync with the running game"><span class="ldot" aria-hidden="true"></span><span class="lbl">Live</span><span class="lnew" id="liveNew" hidden>New</span></button>
    <button type="button" class="iconbtn" id="setBtnTop" aria-haspopup="dialog" aria-controls="settings" aria-label="Settings: prices, RM rate, workstations, skills, reset" title="Settings: prices, RM rate, workstations, skills, reset">⚙</button>
    <button type="button" class="iconbtn" id="themeBtn" aria-label="Light theme" aria-pressed="false">☀</button>
   </div>
  </div>
 </header>
+<div class="livepromo" id="livePromo" hidden><span class="lnew">New</span><span class="lptxt"><b>Live mode:</b> see yourself on the map, the game clock, and if each shop is still open when you get there.</span><button type="button" class="btn primary" data-livego>Try Live mode</button><button type="button" class="iconbtn" id="livePromoX" aria-label="Hide this note">×</button></div>
 
 <h1 class="vh">Obenseuer — crafting, tenement upgrades &amp; sourcing</h1>
 
@@ -728,23 +729,39 @@
  <span data-k="lvinside">inside</span>
  <span data-k="lvnear">Nearest shops</span>
  <span data-k="lvme">You are here</span>
+ <span data-k="lvpromoh">Where am I?</span>
+ <span data-k="lvpromo">Live mode shows you on this map and the walking time to every shop.</span>
+ <span data-k="lvpromob">Set up Live (2 min)</span>
+ <span data-k="lvitem">Turn on Live mode for walking times and “open when you arrive”.</span>
  <span data-k="lvfollow">Follow me</span>
  <span data-k="tipnext">Next tip</span>
  <span data-k="tipok">Got it</span>
- <span data-k="tipskip">Skip all tips</span>
+ <span data-k="tipskip">No more tips</span>
+ <span data-k="tiph">Tip</span>
+ <span data-k="tipback">Back</span>
+ <span data-k="tipend">End tour</span>
  <span data-k="tip_nav">The sections of the guide. The most useful come first; drag a tab to put your favourites first.</span>
  <span data-k="tip_rq">Search a recipe, an ingredient or a workstation. The table shows profit per batch at your prices.</span>
  <span data-k="tip_ronly">Tick this, then tick your workstations in ⚙ Settings, to see only what you can make right now.</span>
  <span data-k="tip_rname">Click a recipe name for a step-by-step guide: what to buy, where, and a map.</span>
  <span data-k="tip_set">Settings: your prices, the RM rate, your workstations and skills. Reset everything is in here too.</span>
- <span data-k="tip_live">Optional: connect the dashboard to your running game for a “you are here” map and walking times to shops.</span>
+ <span data-k="tip_live">New: connect the dashboard to your running game for a “you are here” map and walking times to shops.</span>
  <span data-k="tip_lang">Switch language: English, Ukrainian or Finnish.</span>
  <span data-k="tip_sq">Type any item to see every way to get it. Click an underlined item name for its own page; 📍 shows a shop on the map.</span>
  <span data-k="tip_map">Tick layers to show shops, loot, people, ore or door codes. Click a dot for details.</span>
  <span data-k="tip_mapf">Type a trader, shop or person to jump straight to them.</span>
  <span data-k="tip_tr">Every trader with prices, what they buy and sell, and opening hours.</span>
  <span data-k="tip_cur">OC and RM are the two currencies. The converter uses your own RM rate.</span>
- <span data-k="tip_ten">Plan your apartment upgrades. The cheapest one you can do next is marked.</span>
+ <span data-k="tip_ten">This page plans the renovation of your tenement, step by step. A few quick tips follow; “End tour” stops them for this page.</span>
+ <span data-k="tip_ten_tiles">Your progress at a glance: upgrades done, what you can start right now, and what your plan costs.</span>
+ <span data-k="tip_ten_df">First set the difficulty of your save. It changes renovation costs, materials, time and rent.</span>
+ <span data-k="tip_ten_apt">Rows marked “per apartment” are counted this many times. Set how many apartments you want to do.</span>
+ <span data-k="tip_ten_done">Tick Done for every upgrade you already have in your save. The list then shows what you can start next.</span>
+ <span data-k="tip_ten_plan">Tick Plan for the upgrades you want next. The totals at the top and the shopping list below add them up.</span>
+ <span data-k="tip_ten_avail">Or put everything you can start right now into the plan in one click. The cheapest next step is marked “cheapest next”.</span>
+ <span data-k="tip_ten_need">Needs first: what must be finished before this upgrade. A red ✗ means it is not done yet.</span>
+ <span data-k="tip_ten_cat">Show only one part of the building: apartments, basement, yard, stairwell or roof.</span>
+ <span data-k="tip_ten_shop">Your shopping list: every material for the plan, how many, and where to buy it.</span>
  <span data-k="tip_hrs">Pick the in-game day and hour to see who is open. With Live on, it follows the game clock.</span>
  <span data-k="curtip">OC = Obenseuer Coin, RM = Real Money. Click for the converter.</span>
  <span data-k="cleared">Everything is back to the defaults: filters, settings, ticks, plans and price edits.</span><span data-k="resetq">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.</span><span data-k="undo">Undo</span><span data-k="result">Result</span><span data-k="buyw">Buy</span><span data-k="sellw">Sell</span><span data-k="harvest">Harvest {0} per plant</span><span data-k="regrow">then fruits again every {0} h</span><span data-k="dayonly">grows in daylight only</span>
@@ -1020,7 +1037,7 @@ function canMake(o){ // ticked workstations if any; otherwise: whole chain start
   const have=ownSt(); return have.has(o.r.st0) && (o.steps||[]).every(s=>have.has(s.r.st0));
 }
 const isChg = k => (st[k]==null?DEF[k]:st[k])!==DEF[k];
-const DEF = {sellMod:1, buyMod:1, rm:10, fail:true, hide:false, pack:"", packSrc:"buy", label:0, risk:""};
+const DEF = {sellMod:1, buyMod:1, rm:10, fail:true, hide:false, pack:"", packSrc:"buy", label:0, risk:"nocert"};
 function changedCount(){
   let n=0; for(const k in DEF) if(isChg(k)) n++;
   if(Object.keys(priceOv).length) n++;
@@ -2556,7 +2573,7 @@ function gmPopup(all){
 function renderMapTab(){
   if(!MLD) return;
   if(!gmLegend){ gmBuildLegend(); gmLegend=true; }
-  gmTabs(); gmSyncLegend(); gmStatus();
+  gmTabs(); gmSyncLegend(); gmStatus(); if(typeof lvHud==="function") lvHud();
   const o=MLD.off||{}, offs=Object.entries(o).map(([k,n])=>`${n} ${({loot:"loot spawners",locks:"locks",mail:"mailboxes",banks:"banks"})[k]||k}`);
   $("gmNote").innerHTML = `Buildings are drawn at their door, so a spot can list many entries; click it to read them. ${offs.length?`Not drawn (inside buildings the files do not place on the map): ${esc(offs.join(", "))}. `:""}Respawn times are in game hours as the game files set them. The respawn-time difficulty setting multiplies the wait (game code: wait × setting), so a higher setting means a longer wait: ×2 makes loot come back half as fast, ×0.5 twice as fast. Locks open by script, keypad or task have no key in the files; keypad and rotary codes are left out. Chance per try uses the Skills tab formula.`;
   renderKeyDoors();
@@ -3125,7 +3142,7 @@ function renderItem(id){
     <div class="refgrid">${sellBox}${effBox}${qBox}</div>${card}
     ${(it.b||it.s||GATHERLOC[it.n]) ? `<h3 class="sh">Map — where to buy and sell it</h3>
     <div class="mlegend"><span><i style="background:#2f9e44"></i>buy it</span><span><i style="background:#e8590c"></i>sell it</span><span><i style="background:#7048e8"></i>both</span><span><i style="background:#a0712b"></i>gather for free</span></div>
-    <div class="tabs" id="mapTabs" style="margin-top:8px"></div><div id="rmap"></div><div class="note" id="mapOff"></div>` : ""}`;
+    <div class="tabs" id="mapTabs" style="margin-top:8px"></div><div id="rmap"></div><div class="note" id="mapOff"></div>${LIV.on?"":`<p class="note lvitem">⏱ ${esc(L("lvitem"))} <button type="button" class="lnk" data-livego>Live →</button></p>`}` : ""}`;
   if(it.b||it.s||GATHERLOC[it.n]) drawMap({[id]:1},[+id],[],true);
 }
 // "go to" links: fill the search box of the target tab, then let the hash change show it
@@ -3385,7 +3402,8 @@ function lvDot(map, key){   // "you are here" on an OpenLayers map that shows ma
 }
 function lvHud(){
   const box=$("liveHud"); if(!box) return; const w=LIV.where;
-  if(!LIV.on){ box.hidden=true; return; } box.hidden=false;
+  box.hidden=false; box.classList.toggle("promo",!LIV.on);
+  if(!LIV.on){ box.innerHTML=`<b>📍 ${esc(L("lvpromoh"))}</b><div class="small">${esc(L("lvpromo"))}</div><button type="button" class="btn primary small" data-livego>${esc(L("lvpromob"))}</button>`; return; }
   if(!LIV.ok){ box.innerHTML=`<b>📡 ${esc(L("lvwait"))}</b>`; return; }
   const time=`${DAYSL[hnow.d]} ${String(Math.floor(LIV.clk?LIV.clk.h:hnow.h)).padStart(2,"0")}:${String(Math.floor(((LIV.clk?LIV.clk.h:0)%1)*60)).padStart(2,"0")}`;
   const near=[]; if(w&&w.m) TR.forEach((t,k)=>{ const e=lvEta(k); if(e&&e.min!=null) near.push({k,t,e}); });
@@ -3416,7 +3434,8 @@ async function lvTick(){
 }
 setInterval(lvTick, 1000);
 document.addEventListener("click", e=>{
-  if(e.target.closest("#liveBtn, #gmLiveBtn")){ $("liveDlg").showModal(); lvApply(); }
+  if(e.target.closest("#liveBtn, #gmLiveBtn, [data-livego]")){ $("liveDlg").showModal(); lvSeen(); lvApply(); }
+  else if(e.target.closest("#livePromoX")){ store("livePromoX",true); lvPromo(); }
   else if(e.target.closest("#liveWin, #gmPopWin")) window.open(location.pathname+"?view=livemap#/map","obLiveMap","width=1280,height=860");
 });
 document.addEventListener("change", e=>{
@@ -3425,15 +3444,19 @@ document.addEventListener("change", e=>{
   else if(e.target.id==="lvFollow"){ LIV.follow=e.target.checked; if(!LIVFULL) store("liveFollow",LIV.follow); }
 });
 if($("liveOn")) $("liveOn").checked=LIV.on; if($("livePort")) $("livePort").value=LIV.port;
+function lvSeen(){ store("liveSeen",true); lvPromo(); }
+function lvPromo(){ const seen=load("liveSeen",false), x=load("livePromoX",false);
+  if($("liveNew")) $("liveNew").hidden=seen||LIVFULL; if($("livePromo")) $("livePromo").hidden=seen||x||LIVFULL||LIV.on; }
+lvPromo(); lvHud();
 if(LIVFULL){ document.body.classList.add("mapfull"); if(location.hash!=="#/map") location.hash="#/map"; }
 // ---------- tips for new visitors: a short tour on the first visit, then one tip per tab the first time it opens; "Skip all tips" ends them for good
 const TIPS = [
   {id:"nav", sel:"#nav", k:"tip_nav"},
+  {id:"live", sel:"#liveBtn", k:"tip_live"},
   {id:"rq", tab:"recipes", sel:"#q", k:"tip_rq"},
   {id:"ronly", tab:"recipes", sel:"#shopOnly", k:"tip_ronly"},
   {id:"rname", tab:"recipes", sel:"#body a.nm", k:"tip_rname"},
   {id:"set", sel:"#setBtnTop", k:"tip_set"},
-  {id:"live", sel:"#liveBtn", k:"tip_live"},
   {id:"lang", sel:".tb-r .langsw", k:"tip_lang"},
   {id:"sq", tab:"sourcing", sel:"#sq", k:"tip_sq"},
   {id:"map", tab:"map", sel:"#gmLayBtn", k:"tip_map"},
@@ -3441,9 +3464,18 @@ const TIPS = [
   {id:"tr", tab:"traders", sel:"#tbq", k:"tip_tr"},
   {id:"cur", tab:"money", sel:"#curBox", k:"tip_cur"},
   {id:"ten", tab:"tenement", sel:"#h-tenement", k:"tip_ten"},
+  {id:"ten_tiles", tab:"tenement", sel:"#rtiles", k:"tip_ten_tiles"},
+  {id:"ten_df", tab:"tenement", sel:"#dfSel", k:"tip_ten_df"},
+  {id:"ten_apt", tab:"tenement", sel:"#aptN", k:"tip_ten_apt"},
+  {id:"ten_done", tab:"tenement", sel:"#rbody input[data-rdone]", k:"tip_ten_done"},
+  {id:"ten_plan", tab:"tenement", sel:"#rbody input[data-rplan]", k:"tip_ten_plan"},
+  {id:"ten_avail", tab:"tenement", sel:"#planAvail", k:"tip_ten_avail"},
+  {id:"ten_need", tab:"tenement", sel:"#rtbl thead th:nth-child(5)", k:"tip_ten_need"},
+  {id:"ten_cat", tab:"tenement", sel:"#rtabs", k:"tip_ten_cat"},
+  {id:"ten_shop", tab:"tenement", sel:"#shop", k:"tip_ten_shop"},
   {id:"hrs", tab:"hours", sel:"#hDay", k:"tip_hrs"}];
 const tipDone = new Set(load("tipsdone",[]));
-let tipQ=[], tipCur=null, tipHl=null;
+let tipQ=[], tipCur=null, tipHl=null, tipAll=[], tipI=0;   // tipAll: this page's tips in this run, tipI: the one shown
 const tipVisible = el => { if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && !el.closest("[hidden]"); };
 function tipQueue(){   // tips due now: global ones, then the open tab's, skipping done and hidden ones
   if(load("tipsoff",false) || LIVFULL || document.querySelector("dialog[open]")) return [];
@@ -3451,28 +3483,31 @@ function tipQueue(){   // tips due now: global ones, then the open tab's, skippi
 }
 function tipShow(){
   const box=$("tipBox"); if(tipHl){ tipHl.classList.remove("tiphl"); tipHl=null; }
-  tipCur=tipQ.shift(); if(!tipCur){ box.hidden=true; return; }
-  const el=document.querySelector(tipCur.sel); if(!tipVisible(el)){ tipShow(); return; }
+  tipCur=tipAll[tipI]; if(!tipCur){ box.hidden=true; tipAll=[]; return; }
+  const el=document.querySelector(tipCur.sel); if(!tipVisible(el)){ tipAll.splice(tipI,1); tipShow(); return; }
   el.scrollIntoView({block:"nearest"}); el.classList.add("tiphl"); tipHl=el;
-  const left=tipQ.length;
-  box.innerHTML=`<p>${esc(L(tipCur.k))}</p><div class="tipbar"><button type="button" class="plain" id="tipSkip">${esc(L("tipskip"))}</button><button type="button" class="btn primary" id="tipNext">${esc(left?L("tipnext"):L("tipok"))}</button></div>`;
+  const last=tipI>=tipAll.length-1;
+  box.innerHTML=`<div class="tiphead"><b>${esc(L("tiph"))}</b><span>${tipI+1}/${tipAll.length}</span></div><p>${esc(L(tipCur.k))}</p>
+    <div class="tipbar"><button type="button" class="btn" id="tipBack" ${tipI?"":"disabled"}>${esc(L("tipback"))}</button><button type="button" class="btn primary" id="tipNext">${esc(last?L("tipok"):L("tipnext"))}</button>
+    <button type="button" class="plain" id="tipEnd">${esc(L("tipend"))}</button><button type="button" class="plain" id="tipSkip">${esc(L("tipskip"))}</button></div>`;
   box.hidden=false;
   const r=el.getBoundingClientRect(), bw=box.offsetWidth, bh=box.offsetHeight, vw=innerWidth, vh=innerHeight;
   let top=r.bottom+10; if(top+bh>vh-8) top=Math.max(8,r.top-bh-10);
   box.style.top=top+"px"; box.style.left=Math.min(Math.max(8,r.left+r.width/2-bw/2),vw-bw-8)+"px";
-  box.classList.toggle("up", top<r.top);
   $("tipNext").focus({preventScroll:true});
 }
-function tipMark(){ if(tipCur){ tipDone.add(tipCur.id); store("tipsdone",[...tipDone]); } }
-function tipRun(){ if(!$("tipBox").hidden) return; tipQ=tipQueue(); if(tipQ.length) tipShow(); }
+function tipMark(t){ t=t||tipCur; if(t){ tipDone.add(t.id); store("tipsdone",[...tipDone]); } }
+function tipRun(){ if(!$("tipBox").hidden) return; tipAll=tipQueue(); tipI=0; if(tipAll.length) tipShow(); }
 document.addEventListener("click", e=>{
-  if(e.target.closest("#tipNext")){ tipMark(); tipShow(); }
-  else if(e.target.closest("#tipSkip")){ store("tipsoff",true); tipQ=[]; tipCur=null; tipShow(); }
+  if(e.target.closest("#tipNext")){ tipMark(); tipI++; tipShow(); }
+  else if(e.target.closest("#tipBack")){ if(tipI>0){ tipI--; tipShow(); } }
+  else if(e.target.closest("#tipEnd")){ tipAll.forEach(t=>tipMark(t)); tipI=tipAll.length; tipShow(); }   // this page's tour only
+  else if(e.target.closest("#tipSkip")){ store("tipsoff",true); tipI=tipAll.length; tipShow(); }
   else if(e.target.closest("#tipsAgain")){ store("tipsoff",false); store("tipsdone",[]); tipDone.clear(); const d=e.target.closest("dialog"); if(d) d.close(); setTimeout(tipRun,300); }
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("tipBox").hidden){ tipMark(); tipShow(); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("tipBox").hidden){ tipAll.forEach(t=>tipMark(t)); tipI=tipAll.length; tipShow(); } });
 window.addEventListener("hashchange", ()=>{ if(!$("tipBox").hidden){ $("tipBox").hidden=true; if(tipHl){ tipHl.classList.remove("tiphl"); tipHl=null; } } setTimeout(tipRun,600); });
-window.addEventListener("resize", ()=>{ if(!$("tipBox").hidden && tipCur){ tipQ.unshift(tipCur); tipShow(); } });
+window.addEventListener("resize", ()=>{ if(!$("tipBox").hidden && tipCur) tipShow(); });
 setTimeout(tipRun, 900);
 cvFromOC(); loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; uimRestore(); restoreLangPos();
 </script>

@@ -1,5 +1,25 @@
 [
  {
+  "version": "2.1.1",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Tenement: a 10-step guided tour of the planner (difficulty, apartments, Done and Plan ticks, what is needed first, the shopping list).",
+   "Tips show “Tip 2/7”, with Back, End tour (this page only) and No more tips.",
+   "Live mode is easier to find: a NEW badge on the Live button, a one-time note at the top, a “Where am I?” card on the map and a hint on item pages."
+  ],
+  "uk": [
+   "Будинок: огляд планувальника в 10 кроків (складність, квартири, позначки «Зроблено» й «План», що потрібно спершу, список покупок).",
+   "Поради показують «Порада 2/7», мають кнопки «Назад», «Завершити огляд» (лише для цієї сторінки) і «Більше без порад».",
+   "Режим Live легше знайти: позначка НОВЕ на кнопці Live, одноразова примітка вгорі, картка «Де я?» на мапі й підказка на сторінках предметів."
+  ],
+  "fi": [
+   "Kerrostalo: 10 vaiheen esittely suunnittelijasta (vaikeustaso, asunnot, Valmis- ja Suunnitelma-merkinnät, mitä vaaditaan ensin, ostoslista).",
+   "Vinkit näyttävät ”Vinkki 2/7”, ja niissä on Takaisin, Lopeta esittely (vain tämä sivu) ja Ei enää vinkkejä.",
+   "Live-tila löytyy helpommin: UUSI-merkki Live-painikkeessa, kertaluonteinen huomautus ylhäällä, ”Missä olen?” -kortti kartalla ja vihje esinesivuilla."
+  ]
+ },
+ {
   "version": "2.1.0",
   "date": "2026-12-07",
   "game": "0.5.19",

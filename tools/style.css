@@ -607,3 +607,18 @@ body.tabdrag .nav a{cursor:grabbing}
 .tipbar .plain{color:var(--ink2);font-size:var(--fs-0)}
 .tiphl{outline:2px solid var(--acc)!important;outline-offset:3px;border-radius:var(--r)}
 @media (max-width:760px){#liveBtn[data-st=off]{display:none}.tb-r{border-left:0;padding-left:0}}
+.tiphead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;color:var(--ink2);font-size:var(--fs-0)}
+.tiphead b{color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.tipbar{flex-wrap:wrap;justify-content:flex-start}
+.tipbar .btn{min-height:30px;padding:4px 10px}
+.tipbar .btn[disabled]{opacity:.4;cursor:default}
+
+/* 2.1.2 Live promotion */
+.lnew{text-transform:uppercase;font-size:.68rem;font-weight:800;letter-spacing:.04em;background:var(--acc);color:var(--on-acc);border-radius:4px;padding:1px 4px;margin-left:5px;line-height:1.2}
+#liveBtn:has(.lnew:not([hidden])) .ldot{background:var(--acc);animation:lvp 1.6s infinite}
+.livepromo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px auto 0;width:calc(100% - 40px);max-width:1460px;box-sizing:border-box;padding:8px 12px;border:1px solid var(--acc);border-radius:8px;background:color-mix(in srgb,var(--acc) 10%,var(--surface))}
+.livepromo .lnew{margin-left:0}.livepromo .lptxt{flex:1;min-width:220px}
+.livepromo .iconbtn{border:0;background:none;font-size:1.2rem}
+.livehud.promo{max-width:240px;border-color:var(--acc)}.livehud.promo .btn{margin-top:6px}
+.note.lvitem button.lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+@media (max-width:760px){.livepromo{display:none}}
