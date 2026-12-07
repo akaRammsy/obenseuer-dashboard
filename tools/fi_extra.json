@@ -2949,5 +2949,7 @@
  "Basement": "Kellari",
  "Roof": "Katto",
  "Yard": "Piha",
- "The game’s blueprint of the building at the top: each floor is coloured by your progress. Open a floor and click an upgrade to jump to it.": "Pelin pohjapiirros rakennuksesta ylhäällä: jokainen kerros on väritetty edistymisesi mukaan. Avaa kerros ja napsauta parannusta siirtyäksesi siihen."
+ "The game’s blueprint of the building at the top: each floor is coloured by your progress. Open a floor and click an upgrade to jump to it.": "Pelin pohjapiirros rakennuksesta ylhäällä: jokainen kerros on väritetty edistymisesi mukaan. Avaa kerros ja napsauta parannusta siirtyäksesi siihen.",
+ "Top": "Ylös",
+ "Back to the top": "Takaisin ylös"
 }

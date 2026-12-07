@@ -1,6 +1,9 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Sections": "Розділи",
+"Top": "Вгору",
+"Back to the top": "На початок сторінки",
 "The game’s blueprint of the building at the top: each floor is coloured by your progress. Open a floor and click an upgrade to jump to it.": "Креслення будинку з гри вгорі: кожен поверх розфарбовано за вашим поступом. Відкрийте поверх і клацніть покращення, щоб перейти до нього.",
 "Tenement blueprint": "Креслення будинку",
 "Blueprint view": "Вигляд креслення",

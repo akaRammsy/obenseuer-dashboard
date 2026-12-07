@@ -670,3 +670,13 @@ body.tabdrag .nav a{cursor:grabbing}
 .bppips i.s-avail{color:var(--on-acc)}
 tr.cat.rflash td{outline:2px solid var(--acc);outline-offset:-2px}
 @media (max-width:900px){.bpwrap{grid-template-columns:1fr}}
+/* 2.3.1 floating sections + top */
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;display:flex;gap:8px;align-items:flex-end}
+.fabbtn{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line-s);background:var(--band);color:var(--ink);font:700 var(--fs-0)/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.fabbtn:hover,.fabbtn[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.fabmenu{position:absolute;right:0;bottom:50px;min-width:240px;max-width:min(360px,calc(100vw - 32px));max-height:min(60vh,520px);overflow:auto;background:var(--band);border:1px solid var(--line-s);border-radius:var(--r);padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.fabmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink2);padding:7px 10px 7px 20px;border-radius:6px;font:inherit;cursor:pointer}
+.fabmenu button.h2{color:var(--ink);font-weight:700;padding-left:10px}
+.fabmenu button:hover,.fabmenu button:focus{background:var(--surface2);color:var(--ink);outline:none}
+body.mapfull .fab{display:none}
+@media (max-width:760px){.fab{right:10px;bottom:10px}.fabbtn span{display:none}.fabbtn{min-width:44px;min-height:44px;padding:0 12px;font-size:1.1rem}}

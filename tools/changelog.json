@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.3.1",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Less scrolling: a “Top” button appears once you scroll down, and “Sections” lists the topics on the current page so you can jump straight to one."
+  ],
+  "uk": [
+   "Менше прокручування: кнопка «Вгору» з’являється, коли ви прокрутили вниз, а «Розділи» показує теми поточної сторінки, щоб одразу перейти до потрібної."
+  ],
+  "fi": [
+   "Vähemmän vierittämistä: ”Ylös”-painike tulee näkyviin, kun olet vierittänyt alas, ja ”Osiot” luettelee nykyisen sivun aiheet, joten voit hypätä suoraan haluamaasi."
+  ]
+ },
+ {
   "version": "2.3.0",
   "date": "2026-12-07",
   "game": "0.5.19",

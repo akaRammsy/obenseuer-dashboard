@@ -1118,6 +1118,11 @@
 </dialog>
 
 <div class="tipbox" id="tipBox" role="dialog" aria-live="polite" hidden></div>
+<div class="fab" id="fab">
+ <div class="fabmenu" id="fabMenu" role="menu" hidden></div>
+ <button type="button" class="fabbtn" id="fabSec" aria-haspopup="menu" aria-expanded="false" aria-controls="fabMenu" hidden>≡ <span>Sections</span></button>
+ <button type="button" class="fabbtn" id="fabTop" aria-label="Back to the top" title="Back to the top" hidden>↑ <span>Top</span></button>
+</div>
 <template id="tplProfit"><span class="tipw"><button type="button" class="tip" aria-label="How profit is calculated" aria-expanded="false" aria-describedby="tipProfit">ⓘ</button><span class="tipb" role="tooltip" id="tipProfit">Profit per batch = expected output × best trader price − ingredient cost (bottles and labels included).</span></span></template>
 <div class="toast" id="toast" role="status" hidden></div>
 <div hidden id="L">
@@ -3676,6 +3681,25 @@ function renderMach(i){
   dMapLift(".igo");
   drawMap({}, [], machAllPoints(i), true);
 }
+// ---------- floating "Sections" (jump to a topic on this page) and "Top"
+function fabHeads(){ const p=$("tab-"+curTab); if(!p) return [];
+  return [...p.querySelectorAll("h2, h3")].filter(h=>h.offsetParent && !h.closest(".ref,.bpside,.hpick,.tablewrap,.mpop,dialog") && h.textContent.trim()); }
+function fabSync(){ const top=$("fabTop"), sec=$("fabSec"); if(!top) return;
+  top.hidden = scrollY < 500 || LIVFULL; sec.hidden = LIVFULL || fabHeads().length < 3; if(sec.hidden) fabClose(); }
+function fabClose(){ const m=$("fabMenu"); if(m && !m.hidden){ m.hidden=true; $("fabSec").setAttribute("aria-expanded","false"); } }
+addEventListener("scroll", ()=>{ fabSync(); }, {passive:true});
+addEventListener("hashchange", ()=>setTimeout(fabSync,300));
+document.addEventListener("click", e=>{
+  if(e.target.closest("#fabTop")){ scrollTo({top:0,behavior:"smooth"}); fabClose(); return; }
+  if(e.target.closest("#fabSec")){ const m=$("fabMenu"); if(!m.hidden){ fabClose(); return; }
+    const hs=fabHeads(); hs.forEach((h,i)=>{ if(!h.id) h.id="sec-"+curTab+"-"+i; });
+    m.innerHTML=hs.map(h=>`<button type="button" role="menuitem" class="${h.tagName==="H2"?"h2":""}" data-fabgo="${h.id}">${esc(h.textContent.trim())}</button>`).join("");
+    m.hidden=false; $("fabSec").setAttribute("aria-expanded","true"); const f=m.querySelector("button"); if(f) f.focus(); return; }
+  const g=e.target.closest("[data-fabgo]"); if(g){ const h=$(g.dataset.fabgo); fabClose(); if(h){ const y=h.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h"))||56)-12; scrollTo({top:y,behavior:"smooth"}); } return; }
+  if(!e.target.closest("#fab")) fabClose();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") fabClose(); });
+setTimeout(fabSync,1200);
 function renderItem(id){
   const it=IT[id]; if(!it){ location.hash=""; return; }
   $("dTitle").textContent=nm(id);
