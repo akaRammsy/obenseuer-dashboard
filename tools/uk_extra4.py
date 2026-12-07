@@ -1,6 +1,9 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Reset everything to defaults": "Скинути все до стандартних налаштувань",
+"Everything is back to the defaults: filters, settings, ticks, plans and price edits.": "Усе повернуто до стандартних: фільтри, налаштування, позначки, плани та змінені ціни.",
+"Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.": "Скинути всі фільтри, налаштування, позначки, плани та змінені ціни на цій сторінці до стандартних? Колірна тема залишиться.",
 "Money": "Гроші",
 "Skills": "Навички",
 "Survival": "Виживання",
@@ -1394,6 +1397,7 @@ LITS = [
  ('<option value="Bandage">Bandage</option>', '<option value="Bandage">Бинти</option>'),
  ('?"yes":"no"}', '?"так":"ні"}'),
  ('?"once":"yes"}', '?"один раз":"так"}'),
+ (">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.<", ">Скинути всі фільтри, налаштування, позначки, плани та змінені ціни на цій сторінці до стандартних? Колірна тема залишиться.<"),
  ('>🛠 ${esc(e[0])} ×', '>🛠 ${esc(uN(e[0]))} ×'),
  ('>${esc(e[0])} · ×${', '>${esc(uN(e[0]))} · ×${'),
  ('> ${esc(e[0])}</label>', '> ${esc(uN(e[0]))}</label>'),

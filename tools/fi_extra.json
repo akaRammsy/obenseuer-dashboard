@@ -1133,6 +1133,10 @@
   [
    "?\"once\":\"yes\"}",
    "?\"kerran\":\"kyllä\"}"
+  ],
+  [
+   ">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.<",
+   ">Palautetaanko kaikki tämän sivun suodattimet, asetukset, rastit, suunnitelmat ja hintamuutokset oletuksiin? Väriteema säilyy.<"
   ]
  ],
  "__data__": {
@@ -2564,5 +2568,8 @@
   "Dishwasher (Bazaar: Restaurant)": "Astianpesu (Bazaar: Restaurant)",
   "Cook (Bazaar: Restaurant)": "Kokki (Bazaar: Restaurant)",
   "Work (Bazaar: Casino)": "Työ (Bazaar: Casino)"
- }
+ },
+ "Reset everything to defaults": "Palauta kaikki oletuksiin",
+ "Everything is back to the defaults: filters, settings, ticks, plans and price edits.": "Kaikki on palautettu oletuksiin: suodattimet, asetukset, rastit, suunnitelmat ja hintamuutokset.",
+ "Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.": "Palautetaanko kaikki tämän sivun suodattimet, asetukset, rastit, suunnitelmat ja hintamuutokset oletuksiin? Väriteema säilyy."
 }

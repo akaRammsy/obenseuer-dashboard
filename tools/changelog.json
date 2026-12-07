@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.0.2",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Every filter, search and settings field on every tab is now remembered in your browser, and it carries over between English, Ukrainian and Finnish.",
+   "New ↺ button at the top: puts everything back to the defaults in one click, after asking first. The colour theme stays, and Undo brings it all back."
+  ],
+  "uk": [
+   "Кожен фільтр, пошук і поле налаштувань на кожній вкладці тепер запам’ятовуються у вашому браузері й переходять між англійською, українською та фінською версіями.",
+   "Нова кнопка ↺ угорі: одним натиском повертає все до стандартного, але спершу питає. Колірна тема залишається, а «Скасувати» повертає все назад."
+  ],
+  "fi": [
+   "Jokainen suodatin, haku ja asetuskenttä jokaisella välilehdellä tallentuu nyt selaimeesi ja säilyy englannin-, ukrainan- ja suomenkielisen version välillä.",
+   "Uusi ↺-painike ylhäällä: palauttaa kaiken oletuksiin yhdellä napsautuksella, mutta kysyy ensin. Väriteema säilyy, ja Kumoa palauttaa kaiken."
+  ]
+ },
+ {
   "version": "2.0.1",
   "date": "2026-12-07",
   "game": "0.5.19",

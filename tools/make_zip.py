@@ -21,7 +21,7 @@ with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         tgt = os.path.join(ROOT, 'obenseuer', dst)
         os.makedirs(os.path.dirname(tgt), exist_ok=True); shutil.copy2(f'{ROOT}/{src}', tgt)
         if src.endswith('.py'):   # strip local paths from the shipped scripts
-            b = open(tgt, 'rb').read(); b = re.sub(rb'[A-Za-z]:[\\/]+Project' + b'AI', b'<project>', b); open(tgt, 'wb').write(b)
+            b = open(tgt, 'rb').read(); b = re.sub(rb'[A-Za-z]:[\\/]+Project' + b'AI', b'<project>', b); b = b.replace(b'F:\\Steam' + b'Library\\steamapps', b'C:\\Program Files (x86)\\Steam\\steamapps'); open(tgt, 'wb').write(b)
         z.write(tgt, dst)
 z = zipfile.ZipFile(OUT)
 print(OUT, len(z.namelist()), 'files', round(os.path.getsize(OUT) / 1e6, 1), 'MB', z.testzip() or 'zip OK')

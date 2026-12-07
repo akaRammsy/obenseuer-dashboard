@@ -33,6 +33,7 @@
   <div class="navmore" id="navMore" hidden><button type="button" class="navmore-b" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">More <span aria-hidden="true">▾</span></button><div class="navmenu" id="navMenu" role="menu" aria-label="More sections" hidden></div></div>
   <div class="tb-r">
    <div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
+   <button type="button" class="iconbtn" id="resetBtn" aria-label="Reset everything to defaults" title="Reset everything to defaults">↺</button>
    <button type="button" class="iconbtn" id="themeBtn" aria-label="Light theme" aria-pressed="false">☀</button>
   </div>
  </div>
@@ -653,7 +654,7 @@
  <span data-k="clear">Clear filters</span><span data-k="canmake">Only what I can make</span><span data-k="sellsrm">Sells for RM</span><span data-k="paysrm">pays RM</span><span data-k="unpriced">Hide rows without a sell price</span>
  <span data-k="reset">Reset all ticks, plans, prices and settings saved in this browser?</span>
  <span data-k="light">Light theme</span><span data-k="sortby">Sort:</span><span data-k="remove">Remove filter</span><span data-k="more">Show {0} more</span><span data-k="showall">Show all {0} rows</span><span data-k="showless">Show fewer rows</span><span data-k="anyof">any of:</span><span data-k="recipefor">Recipe for</span>
- <span data-k="cleared">Cleared ticks, plans, step ticks, crafting choices, price edits and settings.</span><span data-k="undo">Undo</span><span data-k="result">Result</span><span data-k="buyw">Buy</span><span data-k="sellw">Sell</span><span data-k="harvest">Harvest {0} per plant</span><span data-k="regrow">then fruits again every {0} h</span><span data-k="dayonly">grows in daylight only</span>
+ <span data-k="cleared">Everything is back to the defaults: filters, settings, ticks, plans and price edits.</span><span data-k="resetq">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.</span><span data-k="undo">Undo</span><span data-k="result">Result</span><span data-k="buyw">Buy</span><span data-k="sellw">Sell</span><span data-k="harvest">Harvest {0} per plant</span><span data-k="regrow">then fruits again every {0} h</span><span data-k="dayonly">grows in daylight only</span>
  <span data-k="getanimal">Where to get one:</span><span data-k="noshop">not sold in shops; catch or breed one.</span><span data-k="axe">Slaughtering needs an axe.</span><span data-k="sellto">sell to</span><span data-k="nobuyer">no buyer in the game data</span><span data-k="learnh">Where to learn it</span><span data-k="known">Known from the start.</span>
  <span data-k="readx">Read {0}: teaches {1} random recipes from a pool of {2}.</span><span data-k="always">Read {0}: always teaches this recipe.</span>
  <span data-k="notes">Recipe note for exactly this recipe:</span><span data-k="books">Recipe book, teaches {0} random recipe(s) from a pool of {1}:</span>
@@ -2165,7 +2166,9 @@ document.addEventListener("click", e=>{
   const sth=e.target.closest("table.sortable th"); if(sth){ sortTable(sth); return; }
   if(e.target.closest("#setBtn")){ $("settings").showModal(); return; }
   if(e.target.closest("#themeBtn")){ setTheme(document.documentElement.dataset.theme==="light"?"dark":"light"); return; }
-  if(e.target.closest("#resetAll")){ const keys=["st","prices","craft","rdone","rplan","steps","own","skills","machines","rmach"], snap={};
+  if(e.target.closest("#resetAll, #resetBtn")){ if(!confirm(L("resetq"))) return;
+    const keys=[], snap={}; uimOff=true;
+    try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith("ob-") && k!=="ob-theme" && k!=="ob-lang") keys.push(k.slice(3)); } }catch(err){}
     try{ keys.forEach(k=>{ const v=localStorage.getItem("ob-"+k); if(v!=null) snap[k]=v; localStorage.removeItem("ob-"+k); }); sessionStorage.setItem("ob-undo",JSON.stringify(snap)); }catch(err){}
     location.reload(); return; }
   if(e.target.closest("#undoBtn")){ try{ const s=JSON.parse(sessionStorage.getItem("ob-undo")||"{}"); for(const k in s) localStorage.setItem("ob-"+k,s[k]); sessionStorage.removeItem("ob-undo"); }catch(err){} location.reload(); return; }
@@ -3125,7 +3128,19 @@ document.querySelectorAll("input[type=number]").forEach(i=>i.setAttribute("input
 try{ if(sessionStorage.getItem("ob-undo")){ const t=$("toast"); t.innerHTML=`${esc(L("cleared"))} <button type="button" class="btn primary" id="undoBtn">${esc(L("undo"))}</button>`; t.hidden=false;
   setTimeout(()=>{ t.hidden=true; try{ sessionStorage.removeItem("ob-undo"); }catch(e){} }, 15000); } }catch(e){}
 $("hDay").innerHTML=DAYSL.map((d,i)=>`<option value="${i}">${esc(d)}</option>`).join(""); $("hHour").innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hh(h)}</option>`).join("");
-loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; restoreLangPos();
+// ---------- remember every filter and settings field in this browser (ob-ui: element id -> value), so nothing has to be set again ----------
+// Fields that already keep their own state still go through here; the values agree. Fields built later (when a tab first opens) are restored then.
+let uimOff=false; const UIM=load("ui",{}), uimPend=new Set(Object.keys(UIM));
+function uimSave(t){ if(uimOff || !t || !t.id || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || /^(button|submit|file|hidden)$/.test(t.type)) return;
+  UIM[t.id]=(t.type==="checkbox"||t.type==="radio") ? t.checked : t.value; uimPend.delete(t.id); store("ui",UIM); }
+document.addEventListener("input", e=>uimSave(e.target), true); document.addEventListener("change", e=>uimSave(e.target), true);
+function uimRestore(){
+  for(const id of [...uimPend]){ const el=document.getElementById(id), v=UIM[id]; if(!el) continue;
+    if(el.type==="checkbox"||el.type==="radio"){ uimPend.delete(id); if(el.checked!==!!v){ el.checked=!!v; el.dispatchEvent(new Event("change",{bubbles:true})); } continue; }
+    if(el.tagName==="SELECT" && ![...el.options].some(o=>o.value===String(v))) continue;   // options not built yet: try again when its tab opens
+    uimPend.delete(id); if(el.value!==String(v)){ el.value=String(v); el.dispatchEvent(new Event("input",{bubbles:true})); el.dispatchEvent(new Event("change",{bubbles:true})); } } }
+window.addEventListener("hashchange", ()=>setTimeout(uimRestore,0));
+loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; uimRestore(); restoreLangPos();
 </script>
 </body>
 </html>
