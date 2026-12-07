@@ -1,5 +1,25 @@
 [
  {
+  "version": "2.5.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Craft list: on any recipe pick how many batches and press “Add to craft list”. 🧺 Craft list on the Recipes tab adds everything up: one shopping list grouped by shop, what to make first, total cost, profit and crafting time. Copy it as text. Or press 🧺 on a recipe row to add one batch.",
+   "Recipes: “I can spend … OC” hides recipes whose ingredients for one batch cost more than you have.",
+   "Phones: no more sideways scrolling. Long menus on Survival and Tenement and the card lists on Sourcing, Survival and Quests now fit the screen."
+  ],
+  "uk": [
+   "Список крафту: на сторінці рецепта виберіть кількість партій і натисніть «Додати до списку крафту». 🧺 Список крафту на вкладці «Рецепти» все підсумовує: один список покупок за крамницями, що зробити спершу, загальна вартість, прибуток і час. Можна скопіювати текстом. Або натисніть 🧺 у рядку рецепта, щоб додати одну партію.",
+   "Рецепти: «Можу витратити … OC» ховає рецепти, інгредієнти яких на одну партію коштують більше, ніж у вас є.",
+   "Телефони: більше жодного прокручування вбік. Довгі меню на «Виживанні» й «Будинку» та картки на «Постачанні», «Виживанні» й «Квестах» тепер уміщаються на екрані."
+  ],
+  "fi": [
+   "Valmistuslista: valitse reseptin sivulla erien määrä ja paina ”Lisää valmistuslistaan”. 🧺 Valmistuslista Reseptit-välilehdellä laskee kaiken yhteen: yksi ostoslista kaupoittain, mitä valmistaa ensin, kokonaishinta, voitto ja aika. Kopioi tekstinä. Tai paina 🧺 reseptirivillä lisätäksesi yhden erän.",
+   "Reseptit: ”Voin käyttää … OC” piilottaa reseptit, joiden yhden erän ainekset maksavat enemmän kuin sinulla on.",
+   "Puhelimet: ei enää sivuttaisvieritystä. Pitkät valikot Selviytyminen- ja Vuokratalo-sivuilla sekä korttilistat Hankinta-, Selviytyminen- ja Tehtävät-sivuilla mahtuvat nyt näytölle."
+  ]
+ },
+ {
   "version": "2.4.0",
   "date": "2026-12-07",
   "game": "0.5.19",

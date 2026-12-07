@@ -698,3 +698,31 @@ body.mapfull .fab{display:none}
 .gschips .chip:hover{border-color:var(--acc)}
 .gsnone{padding:10px}
 @media (max-width:760px){.gsdlg{margin-top:8px;max-height:calc(100dvh - 16px)}}
+
+/* budget filter */
+.toggle.budget{cursor:default}
+.toggle.budget input{width:76px;padding:2px 6px}
+
+/* phone fit: long selects and card text */
+@media (max-width:760px){
+  .controls label.inl{flex-wrap:wrap;max-width:100%;min-width:0}
+  .controls select,.controls input:not([type=checkbox]):not([type=radio]),.toolbar select{max-width:100%;min-width:0}
+  table.cards .ingp,table.cards td{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* craft list */
+.cladd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:8px 12px;border:1px dashed var(--line-s);border-radius:var(--r)}
+.cladd input[type=number]{width:70px}
+.cltbl input[type=number]{width:64px}
+.clgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.clg{border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;background:var(--surface)}
+.clg h4{margin:0 0 6px;font-size:var(--fs-1)}
+.clg ul,.clmake{list-style:none;margin:0;padding:0}
+.clg li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.clg li:last-child{border-bottom:0}
+.clmake li{padding:3px 0}
+.clact{display:flex;align-items:center;gap:12px;margin-top:14px}
+.clact textarea{width:100%;min-height:120px}
+.cl1{margin-left:6px;border:1px solid var(--line-s);background:none;border-radius:var(--r);padding:0 5px;min-height:24px;cursor:pointer;opacity:.45;filter:grayscale(1)}
+.cl1:hover,.cl1:focus-visible{opacity:1;filter:none}
+.cl1.on{opacity:1;filter:none;border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}

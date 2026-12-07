@@ -58,8 +58,10 @@
     <select id="stSel" aria-label="Workstation"></select>
     <label class="toggle"><input type="checkbox" id="shopOnly"> Show only what I can make</label>
     <label class="toggle"><input type="checkbox" id="rmOnly"> Sells for RM</label>
+    <label class="toggle budget" title="Hide recipes whose ingredients for one batch cost more than this. Empty = no limit.">I can spend <input type="number" id="budget" min="0" step="10" placeholder="any" aria-label="Most OC I can spend per batch"> OC</label>
     <button type="button" class="btn" id="machBtn" aria-expanded="false" aria-controls="machBar">🛠 Machines</button>
     <button type="button" class="btn" id="setBtn" aria-haspopup="dialog" aria-controls="settings">⚙ Settings <span class="cnt" id="setCnt" hidden></span></button>
+    <button type="button" class="btn" id="clBtn" aria-haspopup="dialog" aria-controls="clDlg">🧺 Craft list <span class="cnt" id="clCnt" hidden></span></button>
     <select id="sortSel" aria-label="Sort by"></select>
   </div>
   <button type="button" class="hintbtn" id="ownHint" hidden>Tick your workstations in ⚙ Settings to make this exact</button>
@@ -1087,6 +1089,11 @@
  <div class="sh-body" id="dBody"></div>
 </dialog>
 
+<dialog id="clDlg" class="sheet" aria-labelledby="clH">
+ <div class="sh-head"><span class="t" aria-hidden="true">🧺 Craft list</span><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></div>
+ <div class="sh-body"><h2 id="clH" class="vh">Craft list</h2><div id="clBody"></div></div>
+</dialog>
+
 <dialog id="liveDlg" class="sheet" aria-labelledby="lvH">
  <div class="sh-head"><span class="t" aria-hidden="true">Live</span><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></div>
  <div class="sh-body">
@@ -1134,7 +1141,7 @@
 <div hidden id="L">
  <span data-k="done">Done</span><span data-k="plan">Plan</span>
  <span data-k="shown">{0} of {1} recipes shown</span><span data-k="changed">{0} changed</span>
- <span data-k="clear">Clear filters</span><span data-k="canmake">Only what I can make</span><span data-k="sellsrm">Sells for RM</span><span data-k="paysrm">pays RM</span><span data-k="unpriced">Hide rows without a sell price</span>
+ <span data-k="clear">Clear filters</span><span data-k="canmake">Only what I can make</span><span data-k="sellsrm">Sells for RM</span><span data-k="budchip">Costs up to {0} OC</span><span data-k="cl_empty">Your craft list is empty. Open a recipe and press “Add to craft list”.</span><span data-k="cl_recipe">Recipe</span><span data-k="cl_batches">Batches</span><span data-k="cl_cost">Cost (OC)</span><span data-k="cl_profit">Profit (OC)</span><span data-k="cl_add">Add to craft list</span><span data-k="cl_inlist">On the craft list: click to remove</span><span data-k="cl_upd">Update craft list</span><span data-k="cl_open">Open craft list</span><span data-k="cl_buy">Buy at {0}</span><span data-k="cl_nogo">No shop: loot, gather or make it</span><span data-k="cl_make">Make these first</span><span data-k="cl_tcost">Ingredients</span><span data-k="cl_trev">Expected revenue</span><span data-k="cl_tprof">Profit</span><span data-k="cl_time">Crafting time</span><span data-k="cl_copy">Copy as text</span><span data-k="cl_clear">Clear list</span><span data-k="cl_copied">Copied</span><span data-k="cl_shop">Shopping list</span><span data-k="cl_note">Raw resources for every recipe on the list, grouped by where to buy them. It follows your prices and your “Ingredients I craft myself” choices.</span><span data-k="cl_batchn">batches: {0}</span><span data-k="paysrm">pays RM</span><span data-k="unpriced">Hide rows without a sell price</span>
  <span data-k="reset">Reset all ticks, plans, prices and settings saved in this browser?</span>
  <span data-k="light">Light theme</span><span data-k="sortby">Sort:</span><span data-k="remove">Remove filter</span><span data-k="more">Show {0} more</span><span data-k="showall">Show all {0} rows</span><span data-k="showless">Show fewer rows</span><span data-k="anyof">any of:</span><span data-k="recipefor">Recipe for</span>
  <span data-k="nextb">cheapest next</span>
@@ -1294,7 +1301,7 @@ const rn = r => r.nd || r.n;   // display name of a recipe
 const st = Object.assign({grp:"All", stn:"", q:"", sort:"profit", dir:-1, sellMod:1, buyMod:1, rm:10, fail:true, hide:false, risk:"nocert"}, load("st",{}));   // new visitors: certificate-only valuables hidden (a chip shows it)
 st.q = "";
 const own = new Set(load("own", []));   // recipe ids standing for owned workstations (stable across languages)
-const saveSt = () => store("st", {grp:st.grp, stn:st.stn, sort:st.sort, dir:st.dir, sellMod:st.sellMod, buyMod:st.buyMod, rm:st.rm, fail:st.fail, hide:st.hide, shop:st.shop, rmo:st.rmo, risk:st.risk||"", pack:st.pack||"", packSrc:st.packSrc||"buy", label:st.label||0});
+const saveSt = () => store("st", {grp:st.grp, stn:st.stn, sort:st.sort, dir:st.dir, sellMod:st.sellMod, buyMod:st.buyMod, rm:st.rm, fail:st.fail, hide:st.hide, shop:st.shop, rmo:st.rmo, bud:st.bud||0, risk:st.risk||"", pack:st.pack||"", packSrc:st.packSrc||"buy", label:st.label||0});
 const priceOv = load("prices", {});          // user-edited buy prices, OC
 const craft = load("craft", {});            // id -> {on, opt}
 // fail chance: the game's Recipe.CurrentFailChance (0.5.19) with your skill levels and machines; sober, no mushroom effects
@@ -1536,6 +1543,7 @@ function changedCount(){
   return n;
 }
 function renderStatus(shown){
+  clCount();
   const n=changedCount(), c=$("setCnt"); c.hidden=!n; c.textContent=L("changed",n);
   $("ownHint").hidden = !!own.size || !$("shopOnly").checked;
   document.querySelectorAll("#settings label.inl").forEach(l=>{ const i=l.querySelector("input"); if(!i) return;
@@ -1544,6 +1552,7 @@ function renderStatus(shown){
   if(st.shop) chips.push(["shop",L("canmake")]);
   if(st.hide) chips.push(["hide",L("unpriced")]);
   if(st.rmo) chips.push(["rmo",L("sellsrm")]);
+  if(st.bud>0) chips.push(["bud",L("budchip",fmt(st.bud))]);
   if(st.risk) chips.push(["risk",$("riskSel").selectedOptions[0]?$("riskSel").selectedOptions[0].textContent:st.risk]);
   if(st.grp!=="All") chips.push(["grp",GL[st.grp]||st.grp]);
   if(st.stn) chips.push(["stn",STL[st.stn]||st.stn]);
@@ -1634,7 +1643,7 @@ function renderTable(){
   if(stKey!==stations.join("|")+st.stn){ stKey=stations.join("|")+st.stn; $("stSel").innerHTML = `<option value="">All workstations</option>`+stations.map(s=>`<option value="${esc(s)}" ${s===st.stn?"selected":""}>${esc(STL[s])}</option>`).join(""); }
   const q=st.q.trim().toLowerCase();
   let rows=all.filter(o=>(st.grp==="All"||o.r.g0===st.grp)&&(!st.stn||o.r.st0===st.stn)
-    &&(!q||(o.r.n+" "+rn(o.r)+" "+ingText(o.r)+" "+o.r.st+" "+o.r.o.map(x=>nm(x[0])).join(" ")).toLowerCase().includes(q))&&(!st.hide||o.profit!=null)&&(!st.shop||canMake(o))&&(!st.rmo||rmBuyerOf(o.main))&&(!st.risk||(st.risk==="none"?!o.r.risk:st.risk==="any"?!!o.r.risk:st.risk==="nocert"?!(o.r.risk||[]).includes("valuable"):(o.r.risk||[]).includes(st.risk))));
+    &&(!q||(o.r.n+" "+rn(o.r)+" "+ingText(o.r)+" "+o.r.st+" "+o.r.o.map(x=>nm(x[0])).join(" ")).toLowerCase().includes(q))&&(!st.hide||o.profit!=null)&&(!st.shop||canMake(o))&&(!st.rmo||rmBuyerOf(o.main))&&(!(st.bud>0)||o.cost<=st.bud)&&(!st.risk||(st.risk==="none"?!o.r.risk:st.risk==="any"?!!o.r.risk:st.risk==="nocert"?!(o.r.risk||[]).includes("valuable"):(o.r.risk||[]).includes(st.risk))));
   const cmp=(a,b)=>{ const x=val(a,st.sort), y=val(b,st.sort); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (typeof x==="string"?x.localeCompare(y):x-y)*st.dir; };
   $("head").innerHTML = COLS.map(([k,l,num,ns])=>`<th class="${num?"n":""}"${ns?"":` aria-sort="${st.sort===k?(st.dir>0?"ascending":"descending"):"none"}"`}>${ns?l:`<button type="button" class="thb" data-k="${k}">${l}<span class="ar" aria-hidden="true">${st.sort===k?(st.dir>0?"▲":"▼"):""}</span></button>`}${k==="profit"?" "+$("tplProfit").innerHTML:""}</th>`).join("");
   $("sortSel").innerHTML = COLS.filter(c=>!c[3]).map(([k,l])=>`<option value="${k}" ${st.sort===k?"selected":""}>${L("sortby")} ${l}</option>`).join("");
@@ -1645,7 +1654,7 @@ function renderTable(){
     const bar=p==null?"":`<div class="bar"><i class="${p>=0?"pos":"neg"}" style="width:${Math.max(2,Math.abs(p)/max*100)}%"></i></div>`;
     const extra=r.o.slice(1).filter(([id])=>!r.i.some(x=>x[0]===id)).map(([id,q])=>qtxt(id,q)+" "+nm(id)).join(", ");
     return `<tr${String(r.id)===String(curRid)?' class="sel"':""}>
-      <td class="rc">${ico(o.main,28)}<a class="nm" href="#/r/${r.id}" >${esc(rn(r))}</a><span class="stbadge">${esc(r.st)}</span>${(()=>{ const m=MA_ST[r.st0]; if(!m || m[2].length<2) return ""; const e=machOf(r.st0,r.id); return `<span class="mused${rmach[r.id]?" own":""}" title="${esc(L("machc"))}">🛠 ${esc(e[0])} ×${NF[2].format(e[1])}</span>`; })()}${r.req?`<span class="badge learn">${esc(L("mustlearn"))}</span>`:""}${rmBuyerOf(o.main)?`<span class="badge rmpay" title="${esc(rmTip(o))}">${esc(L("paysrm"))}</span>`:""}${r.risk?`<div>${riskHtml(r)}</div>`:""}${r.note?`<div class="note">${esc(r.note)}</div>`:""}${r.hv?`<div class="note">${esc(L("harvest",r.hv))}${r.day?" · "+esc(L("dayonly")):""}${r.rg?" · "+esc(L("regrow",NF[1].format(r.rg))):""}</div>`:""}</td>
+      <td class="rc">${ico(o.main,28)}<a class="nm" href="#/r/${r.id}" >${esc(rn(r))}</a><span class="stbadge">${esc(r.st)}</span>${cl1Html(r)}${(()=>{ const m=MA_ST[r.st0]; if(!m || m[2].length<2) return ""; const e=machOf(r.st0,r.id); return `<span class="mused${rmach[r.id]?" own":""}" title="${esc(L("machc"))}">🛠 ${esc(e[0])} ×${NF[2].format(e[1])}</span>`; })()}${r.req?`<span class="badge learn">${esc(L("mustlearn"))}</span>`:""}${rmBuyerOf(o.main)?`<span class="badge rmpay" title="${esc(rmTip(o))}">${esc(L("paysrm"))}</span>`:""}${r.risk?`<div>${riskHtml(r)}</div>`:""}${r.note?`<div class="note">${esc(r.note)}</div>`:""}${r.hv?`<div class="note">${esc(L("harvest",r.hv))}${r.day?" · "+esc(L("dayonly")):""}${r.rg?" · "+esc(L("regrow",NF[1].format(r.rg))):""}</div>`:""}</td>
       <td class="ing">${ingHtml(r)}</td>
       <td class="n">${qtxt(o.main,o.y)}${(USES[o.main]||[]).length?`<div><a class="lnk small" href="#/r/${r.id}" title="Open the guide to see the next steps and whether they pay">→ ${USES[o.main].length} next step${USES[o.main].length>1?"s":""}</a></div>`:""}${extra?`<div class="note" style="white-space:normal">+ ${esc(extra)}</div>`:""}</td>
       <td class="n" title="${esc(o.buyer)}">${fmt(o.sell)}${o.sell!=null?`<div class="note">${esc(o.buyer)}</div>`:""}</td>
@@ -1807,6 +1816,61 @@ function showMap(){
 
 // ---------- recipe detail page ----------
 const stepsDone = load("steps", {});
+// ---------- craft list: recipes × batches → one shopping list ----------
+const clist = load("clist", {});
+const clSave = () => { store("clist", clist); clCount(); };
+function clCount(){ const n=Object.keys(clist).length, c=$("clCnt"); if(c){ c.hidden=!n; c.textContent=n; } }
+function cl1Html(r){ const on=!!clist[r.id], t=L(on?"cl_inlist":"cl_add");
+  return `<button type="button" class="cl1${on?" on":""}" data-cl1="${r.id}" aria-pressed="${on}" title="${esc(t)}" aria-label="${esc(t)}: ${esc(rn(r))}">🧺</button>`; }
+function clAddHtml(r){ const n=clist[r.id];
+  return `<div class="cladd"><label class="inl">${esc(L("cl_batches"))} <input type="number" id="clN" min="1" step="1" value="${n||1}"></label><button type="button" class="btn" data-cladd="${r.id}">🧺 ${esc(L(n?"cl_upd":"cl_add"))}</button>${n?`<button type="button" class="plain" data-clopen>${esc(L("cl_open"))} (${Object.keys(clist).length})</button>`:""}</div>`; }
+function clData(){
+  cache={}; vcache={};
+  const ids=Object.keys(clist).filter(id=>R.some(x=>x.id==id)), raw={}, steps=[]; let cost=0, rev=0, revOk=true, mins=0;
+  const rows=ids.map(id=>{ const r=R.find(x=>x.id==id), n=clist[id], o=calc(r);
+    for(const [k,q] of netIns(r)) expand(k,q*n,steps,raw);
+    cost+=o.cost*n; if(o.rev==null) revOk=false; else rev+=o.rev*n; if(r.t) mins+=r.t*n;
+    return {id,r,n,o}; });
+  const groups={};
+  for(const [k,q] of Object.entries(raw)){ if(q<=1e-9) continue; const s=shopPrice(+k), key=s?s.k:"_"; (groups[key] ||= []).push([+k,q]); }
+  const gl=Object.entries(groups).map(([key,list])=>({key,list:list.sort((a,b)=>unitCost(b[0])*b[1]-unitCost(a[0])*a[1]),tot:list.reduce((a,[k,q])=>a+unitCost(k)*q,0)}))
+    .sort((a,b)=>(a.key==="_")-(b.key==="_")||b.tot-a.tot);
+  return {rows,steps:steps.sort((a,b)=>b.d-a.d),gl,cost,rev:revOk?rev:null,mins};
+}
+const clQ = (k,q) => qtxt(k, isLiq(k) ? q : Math.ceil(q-1e-9));   // whole items to buy
+const clHead = g => g.key==="_" ? L("cl_nogo") : L("cl_buy", TR[g.key].n+" ("+TR[g.key].loc+")");
+function renderCL(){
+  const D=clData();
+  if(!D.rows.length){ $("clBody").innerHTML=`<p class="muted">${esc(L("cl_empty"))}</p>`; return; }
+  const B=n=>Math.ceil(n-1e-9);
+  $("clBody").innerHTML = `<div class="tablewrap"><table class="qt cards cltbl"><thead><tr><th>${esc(L("cl_recipe"))}</th><th class="n">${esc(L("cl_batches"))}</th><th class="n">${esc(L("cl_cost"))}</th><th class="n">${esc(L("cl_profit"))}</th><th></th></tr></thead><tbody>${
+    D.rows.map(({id,r,n,o})=>`<tr><td data-l="${esc(L("cl_recipe"))}">${ico(o.main,20)}<a class="lnk" href="#/r/${id}">${esc(rn(r))}</a> <span class="muted small">${esc(r.st)}</span></td><td class="n" data-l="${esc(L("cl_batches"))}"><input type="number" min="1" step="1" value="${n}" data-cln="${id}" aria-label="${esc(L("cl_batches"))}: ${esc(rn(r))}"></td><td class="n" data-l="${esc(L("cl_cost"))}">${fmt(o.cost*n)}</td><td class="n" data-l="${esc(L("cl_profit"))}">${o.profit==null?"—":sgn(o.profit*n)}</td><td data-l=""><button type="button" class="plain" data-cldel="${id}" aria-label="${esc(L("remove"))}: ${esc(rn(r))}">✕</button></td></tr>`).join("")}</tbody></table></div>
+  <div class="calc">
+    <div><div class="k">${esc(L("cl_tcost"))}</div><div class="v">${fmt(D.cost)} OC</div></div>
+    <div><div class="k">${esc(L("cl_trev"))}</div><div class="v">${fmt(D.rev)} OC</div></div>
+    <div><div class="k">${esc(L("cl_tprof"))}</div><div class="v ${D.rev!=null&&D.rev-D.cost>0?"ok":D.rev!=null&&D.rev-D.cost<0?"no":""}">${D.rev==null?"—":sgn(D.rev-D.cost)} OC</div></div>
+    <div><div class="k">${esc(L("cl_time"))}</div><div class="v">${D.mins?tfmt(D.mins):"—"}</div></div>
+  </div>
+  <h3 class="sh">${esc(L("cl_shop"))}</h3><p class="note">${esc(L("cl_note"))}</p>
+  <div class="clgrid">${D.gl.map(g=>`<div class="clg"><h4>${esc(clHead(g))}${g.key==="_"?"":` <span class="muted">${fmt(g.tot)} OC</span>`}</h4><ul>${g.list.map(([k,q])=>`<li><span>${ico(k,20)}${clQ(k,q)} ${itemA(k)}</span><span class="note">${g.key==="_"?srcHtml(k):fmt(unitCost(k)*q)+" OC"}</span></li>`).join("")}</ul></div>`).join("")}</div>
+  ${D.steps.length?`<h3 class="sh">${esc(L("cl_make"))}</h3><ul class="clmake">${D.steps.map(s=>`<li>${ico(s.id,20)}${qtxt(s.id,s.q)} ${esc(nm(s.id))} <span class="muted">— ${esc(s.r.st)}, ${esc(L("cl_batchn",B(s.n)))}</span></li>`).join("")}</ul>`:""}
+  <div class="clact"><button type="button" class="btn" id="clCopy">${esc(L("cl_copy"))}</button><button type="button" class="plain" id="clClear">${esc(L("cl_clear"))}</button><span class="muted" id="clMsg" aria-live="polite"></span></div>`;
+}
+function clText(){ const D=clData(), out=[];
+  out.push(...D.rows.map(({r,n})=>`${rn(r)} × ${n}`), "");
+  for(const g of D.gl){ out.push(clHead(g)+":"); for(const [k,q] of g.list) out.push(`  ${clQ(k,q)} ${nm(k)}`); }
+  if(D.steps.length){ out.push("", L("cl_make")+":"); for(const s of D.steps) out.push(`  ${qtxt(s.id,s.q)} ${nm(s.id)} (${s.r.st}, ${L("cl_batchn",Math.ceil(s.n-1e-9))})`); }
+  return out.join("\n"); }
+document.addEventListener("click", e=>{
+  const one=e.target.closest("[data-cl1]"); if(one){ const id=one.dataset.cl1; if(clist[id]) delete clist[id]; else clist[id]=1; clSave(); one.outerHTML=cl1Html(R.find(x=>x.id==id)); return; }
+  const a=e.target.closest("[data-cladd]"); if(a){ const id=a.dataset.cladd; clist[id]=Math.max(1,Math.round(+($("clN")||{}).value||1)); clSave(); const r=R.find(x=>x.id==id); a.closest(".cladd").outerHTML=clAddHtml(r); return; }
+  if(e.target.closest("#clBtn, [data-clopen]")){ renderCL(); $("clDlg").showModal(); return; }
+  const d=e.target.closest("[data-cldel]"); if(d){ delete clist[d.dataset.cldel]; clSave(); renderCL(); return; }
+  if(e.target.closest("#clClear")){ for(const k in clist) delete clist[k]; clSave(); renderCL(); return; }
+  if(e.target.closest("#clCopy")){ const t=clText(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{ $("clMsg").textContent=L("cl_copied"); }).catch(()=>{ const ta=document.createElement("textarea"); ta.value=t; $("clMsg").replaceChildren(ta); ta.select(); }); return; }
+  if(e.target.closest("#clDlg a[href^='#/']")) $("clDlg").close();
+});
+document.addEventListener("change", e=>{ const c=e.target.closest("[data-cln]"); if(c){ clist[c.dataset.cln]=Math.max(1,Math.round(+c.value||1)); clSave(); renderCL(); } });
 function expand(id, qty, steps, raw, stack=[]){
   const it=IT[id];
   if(it && it.grp && it.grp.length && !(id in priceOv)){ // any-of group: cheapest member
@@ -1907,6 +1971,7 @@ function renderDetail(rid){
       <div><div class="k">Raw resources (full chain)</div><div class="v">${fmt(rawCost)} OC</div></div>
       <div><div class="k">Steps</div><div class="v">${allSteps.length}</div></div>
     </div>
+    ${clAddHtml(r)}
     ${machHtml(r)}
     ${learnHtml(r)}
     ${whyHtml(r)}
@@ -2049,7 +2114,7 @@ if(document.fonts) document.fonts.ready.then(fitNav);
 // language switch: keep the open recipe or tab, and the scroll position inside the tab
 // Filter and view state that is not already saved in "ob-st"/"ob-*" is handed over to the other language page under language-independent keys
 // (control id -> value; every option value in these controls is an id or an English key, never display text), and restored once the control exists.
-const LV_SKIP = new Set(["sellMod","buyMod","rmRate","failOn","hideUnpriced","labelCost","packSel","packSrc","riskSel","shopOnly","rmOnly","sortSel","stSel","hDay","hHour","kSkill","kLvl"]);
+const LV_SKIP = new Set(["sellMod","buyMod","rmRate","failOn","hideUnpriced","labelCost","packSel","packSrc","riskSel","shopOnly","rmOnly","budget","sortSel","stSel","hDay","hHour","kSkill","kLvl"]);
 let LV = null;
 function saveLangView(){
   const c={}; document.querySelectorAll("input[id],select[id]").forEach(el=>{ if(LV_SKIP.has(el.id)||el.closest("dialog#settings")) return;
@@ -2841,6 +2906,7 @@ document.addEventListener("click", e=>{
   const uf=e.target.closest("[data-unf]"); if(uf){ const k=uf.dataset.unf;
     if(k==="shop"||k==="all"){ st.shop=false; $("shopOnly").checked=false; } if(k==="hide"||k==="all"){ st.hide=false; $("hideUnpriced").checked=false; }
     if(k==="rmo"||k==="all"){ st.rmo=false; $("rmOnly").checked=false; }
+    if(k==="bud"||k==="all"){ st.bud=0; $("budget").value=""; }
     if(k==="risk"||k==="all"){ st.risk=""; $("riskSel").value=""; } if(k==="grp"||k==="all") st.grp="All"; if(k==="stn"||k==="all") st.stn="";
     saveSt(); render(false); const s=$("rstatus").querySelector("button"); (s||$("q")).focus(); return; }
   const mb=e.target.closest("[data-map]"); if(mb){ mapSel=mb.dataset.map; showMap(); return; }
@@ -2883,6 +2949,7 @@ document.addEventListener("change", e=>{
   else if(t.id==="riskSel"){ st.risk=t.value; saveSt(); render(false); }
   else if(t.id==="shopOnly"){ st.shop=t.checked; saveSt(); render(false); }
   else if(t.id==="rmOnly"){ st.rmo=t.checked; saveSt(); render(false); }
+  else if(t.id==="budget"){ st.bud=Math.max(0,+t.value||0); saveSt(); render(false); }
   else if(t.id==="sRenoOnly"||t.id==="sNoShop") renderSources();
   else if(t.id==="aptN") renderReno();
   else if(t.id==="fq"||t.id==="fcert"||t.id==="sc_settle") renderCrime();
@@ -3964,7 +4031,7 @@ document.addEventListener("input", e=>{ const t=e.target;
 
 // ---------- init ----------
 $("sellMod").value=Math.round(st.sellMod*100); $("buyMod").value=Math.round(st.buyMod*100); $("rmRate").value=st.rm;
-$("failOn").checked=st.fail; $("hideUnpriced").checked=st.hide; $("shopOnly").checked=!!st.shop; $("rmOnly").checked=!!st.rmo;
+$("failOn").checked=st.fail; $("hideUnpriced").checked=st.hide; $("shopOnly").checked=!!st.shop; $("rmOnly").checked=!!st.rmo; $("budget").value=st.bud>0?st.bud:"";
 st.packSrc=st.packSrc||"buy";
 $("packSel").innerHTML = `<option value="">Alcohol: per litre, no bottle</option><option value="best">Alcohol: best bottle for each drink</option>`+CONT.map(c=>`<option value="${esc(c.n)}">Alcohol in ${esc(c.n)} (${c.cap} L, ×${c.m})</option>`).join("");
 $("packSel").value=st.pack||""; $("packSrc").value=st.packSrc; $("labelCost").value=st.label||0;
