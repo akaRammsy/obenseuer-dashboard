@@ -1,5 +1,40 @@
 [
  {
+  "version": "2.7.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Fixed (player report): liquids that come in bottles and canisters were missing as loot and shop stock. Sulphuric Acid, Mercury, Methanol, wines, spirits and 90+ other liquids now show where they spawn and who sells them.",
+   "Item cards now list recipes whose failed runs give the item (e.g. Glowing Ruined Mash from 35 mushroom recipes), show liquid loot spots, and flag items the game uses but cannot make (a gap in game version 0.5.19).",
+   "🎒 Inventory: add what you have, then tick “From my inventory” on Recipes to see only what you can craft without buying anything, with how many batches.",
+   "📅 Plan my day (in the Craft list): enter your money and game hours and get the crafts with the best profit per hour, ready to use as your craft list.",
+   "🗺 Shopping route: the Craft list's shops in walking order with numbered stops on the map.",
+   "🔗 Share link: copy a link that gives a friend your craft list and recipe filters.",
+   "Crafting stations and machines now have Ukrainian and Finnish names.",
+   "First visit: the guide opens in English and asks for your language; the tour then starts in that language. A 🌐 marks the language switch."
+  ],
+  "uk": [
+   "Виправлено (повідомлення гравця): рідини, що бувають у пляшках і каністрах, не показувалися як здобич і товар у крамницях. Сірчана кислота, ртуть, метанол, вина, міцні напої та ще 90+ рідин тепер показують, де з’являються і хто їх продає.",
+   "Картки предметів тепер показують рецепти, невдалий запуск яких дає цей предмет (напр. сяйливий зіпсований затор із 35 грибних рецептів), місця луту рідин і позначають предмети, які гра використовує, але не вміє виготовити (прогалина у версії гри 0.5.19).",
+   "🎒 Інвентар: додайте те, що маєте, і позначте «З мого інвентарю» на вкладці «Рецепти» — побачите лише те, що можна скрафтити без покупок, і скільки партій.",
+   "📅 Сплануй мій день (у списку крафту): введіть гроші та ігрові години й отримайте крафт із найкращим прибутком за годину, готовий стати вашим списком крафту.",
+   "🗺 Маршрут покупок: крамниці зі списку крафту в порядку обходу, з номерами на мапі.",
+   "🔗 Посилання: скопіюйте посилання, яке передасть другові ваш список крафту й фільтри рецептів.",
+   "Станції для крафту й машини тепер мають українські та фінські назви.",
+   "Перший візит: довідник відкривається англійською й питає мову; тур потім починається обраною мовою. Перемикач мови позначено 🌐."
+  ],
+  "fi": [
+   "Korjattu (pelaajan ilmoitus): pulloissa ja kanistereissa tulevat nesteet puuttuivat saaliista ja kauppojen valikoimasta. Rikkihappo, elohopea, metanoli, viinit, väkevät ja yli 90 muuta nestettä näyttävät nyt, mistä niitä löytyy ja kuka myy.",
+   "Esinekortit näyttävät nyt reseptit, joiden epäonnistunut ajo antaa esineen (esim. hehkuva pilaantunut mäski 35 sienireseptistä), nesteiden saalispaikat ja merkitsevät esineet, joita peli käyttää mutta ei osaa tehdä (aukko peliversiossa 0.5.19).",
+   "🎒 Inventaario: lisää mitä sinulla on ja valitse Reseptit-välilehdellä ”Omasta inventaariosta”, niin näet vain sen, minkä voit valmistaa ostamatta mitään, ja montako erää.",
+   "📅 Suunnittele päiväni (valmistuslistassa): anna rahasi ja pelitunnit, niin saat valmistukset, joilla on paras voitto tunnissa, valmiina valmistuslistaksi.",
+   "🗺 Ostosreitti: valmistuslistan kaupat kävelyjärjestyksessä, numeroituina kartalla.",
+   "🔗 Jakolinkki: kopioi linkki, joka antaa ystävällesi valmistuslistasi ja reseptisuodattimesi.",
+   "Valmistuspisteillä ja koneilla on nyt ukrainan- ja suomenkieliset nimet.",
+   "Ensimmäinen käynti: opas avautuu englanniksi ja kysyy kielen; esittely alkaa sitten valitulla kielellä. Kielivalinnan kohdalla on 🌐."
+  ]
+ },
+ {
   "version": "2.6.0",
   "date": "2026-12-07",
   "game": "0.5.19",

@@ -111,11 +111,13 @@ def scene_label(s): return SCENE.get(s, re.sub(r'^Interior Bazaar ', 'Bazaar: ',
 NICK = {'Interior Tenement Speakeasy':'Pentti Penttilä','Interior Tenement Gatehouse':'Colton','Interior Mines Canteen':'Anna Markkanen (Canteen)',
  'Interior Bazaar Slum Shack 5':'Slum shack 5 (meat & flour buyer)','Interior Bazaar Metal Shop':'Metal Shop','Interior Bazaar Gold Shop':'Torsten (Gold Jewellery Store)',
  'Interior Bazaar Butchershop':'Butcher shop','Interior Bazaar Ratfighting Arena':'Rat fighting arena','Interior Bazaar Pawn':'Pawn Shop'}
+def liquids_of(s):   # liquids come inside bottles/canisters: MetaValues.liquid.liquidItems
+    return {l['ID'] for l in (((s.get('MetaValues') or {}).get('liquid') or {}).get('liquidItems') or []) if isinstance(l, dict) and l.get('ID') in ITEMS}
 def pool_of(stock):
     ids = set()
     if not stock: return ids
     if stock.get('spawnItemsFromCategory') and stock.get('itemSpawnCategory') in SPAWN:
-        s = SPAWN[stock['itemSpawnCategory']]; ids |= set(s['ItemCommon']) | set(s['ItemRare'])
+        s = SPAWN[stock['itemSpawnCategory']]; ids |= set(s['ItemCommon']) | set(s['ItemRare']) | liquids_of(s)
     for e in stock.get('customItemsToSpawn') or []:
         it = (e.get('itemReference') or e.get('item') or e.get('Item') or {}) if isinstance(e, dict) else {}
         if isinstance(it, dict) and it.get('ID') in ITEMS: ids.add(it['ID'])
@@ -232,6 +234,8 @@ for name, s in SPAWN.items():
     if name in TRADER_CATS: continue
     for i in s['ItemCommon']: LOOT[i].append(name)
     for i in s['ItemRare']: LOOT[i].append(name + ' (rare)')
+    for i in liquids_of(s):
+        if name not in LOOT[i]: LOOT[i].append(name + ' (in a container)')
 IT = {}
 for iid in sorted(used):
     it = ITEMS[iid]; cats = it['Categories'] or []

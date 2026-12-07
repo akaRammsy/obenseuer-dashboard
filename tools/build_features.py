@@ -554,10 +554,14 @@ def build_ask(A):
         if name not in cidx: cidx[name] = len(cats); cats.append([name.strip(), spc.get(name, 0)])
         return cidx[name]
     items = {}
-    for k, v in S['items'].items():
+    SUF = ' (in a container)'   # liquids inside bottles/canisters: build_data2 finds them, the scanned sources table does not
+    for k in sorted(set(S['items']) | {k for k, it in D['items'].items() if any(l.endswith(SUF) for l in it.get('loot', []))}, key=int):
+        v = S['items'].get(k, {})
         if int(k) not in ITEM_IDS: continue
         sh = [[ai2tr[i], r] for i, r in v.get('shops', []) if i < len(ai2tr) and ai2tr[i] is not None]
         lo = [[ci(c), r] for c, r in v.get('loot', [])]
+        have = {c.strip() for c, r in v.get('loot', [])}
+        lo += [[ci(l[:-len(SUF)]), 0] for l in D['items'][k].get('loot', []) if l.endswith(SUF) and l[:-len(SUF)].strip() not in have]
         row = [sh, v.get('markets', []), lo, v.get('dismantle', []), [[p, mn, mx] for p, mn, mx in v.get('farm', [])]]
         if any(row): items[k] = row
     mk = {}
@@ -754,6 +758,7 @@ if os.path.exists(_ln):
     while _i < len(_b): _l = _b[_i]; _n.append(_b[_i + 1:_i + 1 + _l].decode('utf8')); _i += 1 + _l
     feat['live'] = {'names': _n}
 feat['stations'] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'station_access.json'), encoding='utf-8'))   # find_stations.py summary: scene -> [access kind, note]
+feat['machnames'] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mach_names.json'), encoding='utf-8'))   # station names per language (uk, fi)
 D['feat'] = feat
 cl = os.path.join(HERE, 'changelog.json')   # dashboard versions, newest first; add an entry on every rebuild
 if os.path.exists(cl): D['changelog'] = json.load(open(cl, encoding='utf-8'))
