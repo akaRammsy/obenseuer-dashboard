@@ -2951,5 +2951,18 @@
  "Yard": "Piha",
  "The game’s blueprint of the building at the top: each floor is coloured by your progress. Open a floor and click an upgrade to jump to it.": "Pelin pohjapiirros rakennuksesta ylhäällä: jokainen kerros on väritetty edistymisesi mukaan. Avaa kerros ja napsauta parannusta siirtyäksesi siihen.",
  "Top": "Ylös",
- "Back to the top": "Takaisin ylös"
+ "Back to the top": "Takaisin ylös",
+ "Search everything (Ctrl+K)": "Hae kaikesta (Ctrl+K)",
+ "Search everything": "Hae kaikesta",
+ "Search items, recipes, stations, traders, people, pages…": "Hae esineitä, reseptejä, työpisteitä, kauppiaita, ihmisiä, sivuja…",
+ "Esc": "Esc",
+ "Results": "Tulokset",
+ "Try:": "Kokeile:",
+ "ball grill": "ball grill",
+ "Torsten": "Torsten",
+ "↑ ↓ to move, Enter to open, Esc to clear or close. Open this box from anywhere with Ctrl+K or /.": "↑ ↓ liikkuu, Enter avaa, Esc tyhjentää tai sulkee. Avaa haku mistä tahansa: Ctrl+K tai /.",
+ "crafting station": "valmistuspiste",
+ "Pages": "Sivut",
+ "Traders, shops and people on the map": "Kauppiaat, kaupat ja ihmiset kartalla",
+ "Nothing found. Try a shorter word.": "Mitään ei löytynyt. Kokeile lyhyempää sanaa."
 }

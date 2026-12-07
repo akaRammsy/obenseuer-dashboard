@@ -34,6 +34,7 @@
   <div class="tb-r">
    <div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
    <button type="button" class="iconbtn wide" id="liveBtn" aria-haspopup="dialog" aria-controls="liveDlg" data-st="off" title="Live: sync with the running game"><span class="ldot" aria-hidden="true"></span><span class="lbl">Live</span><span class="lnew" id="liveNew" hidden>New</span></button>
+   <button type="button" class="iconbtn" id="gsBtn" aria-haspopup="dialog" aria-controls="gsDlg" aria-label="Search everything (Ctrl+K)" title="Search everything (Ctrl+K)">⌕</button>
    <button type="button" class="iconbtn" id="helpBtn" aria-label="Help for this page" title="Help for this page">?</button>
    <button type="button" class="iconbtn" id="setBtnTop" aria-haspopup="dialog" aria-controls="settings" aria-label="Settings: prices, RM rate, workstations, skills, reset" title="Settings: prices, RM rate, workstations, skills, reset">⚙</button>
    <button type="button" class="iconbtn" id="themeBtn" aria-label="Light theme" aria-pressed="false">☀</button>
@@ -1118,6 +1119,11 @@
 </dialog>
 
 <div class="tipbox" id="tipBox" role="dialog" aria-live="polite" hidden></div>
+<dialog id="gsDlg" class="gsdlg" aria-label="Search everything">
+ <div class="gsbox"><span aria-hidden="true">⌕</span><input type="search" id="gsQ" role="combobox" aria-expanded="false" aria-controls="gsList" aria-autocomplete="list" autocomplete="off" placeholder="Search items, recipes, stations, traders, people, pages…" aria-label="Search everything"><kbd>Esc</kbd></div>
+ <div id="gsList" role="listbox" aria-label="Results"></div>
+ <div class="gshelp" id="gsHelp"><p class="note">Try:</p><div class="gschips"><button type="button" class="chip" data-gsx="agar">agar</button><button type="button" class="chip" data-gsx="ball grill">ball grill</button><button type="button" class="chip" data-gsx="Torsten">Torsten</button><button type="button" class="chip" data-gsx="basement">basement</button><button type="button" class="chip" data-gsx="whiskey">whiskey</button></div><p class="note">↑ ↓ to move, Enter to open, Esc to clear or close. Open this box from anywhere with Ctrl+K or /.</p></div>
+</dialog>
 <div class="fab" id="fab">
  <div class="fabmenu" id="fabMenu" role="menu" hidden></div>
  <button type="button" class="fabbtn" id="fabSec" aria-haspopup="menu" aria-expanded="false" aria-controls="fabMenu" hidden>≡ <span>Sections</span></button>
@@ -1209,6 +1215,16 @@
  <span data-k="bpb_first">First floor</span>
  <span data-k="bpb_base">Basement</span>
  <span data-k="bpper">per apartment</span>
+ <span data-k="gs_help">Help centre</span>
+ <span data-k="gs_station">crafting station</span>
+ <span data-k="gs_guide">guide</span>
+ <span data-k="gs_pages">Pages</span>
+ <span data-k="gs_items">Items</span>
+ <span data-k="gs_recipes">Recipes</span>
+ <span data-k="gs_stations">Crafting stations</span>
+ <span data-k="gs_places">Traders, shops and people on the map</span>
+ <span data-k="gs_helps">Help</span>
+ <span data-k="gs_none">Nothing found. Try a shorter word.</span>
  <span data-k="mapst">Crafting stations</span>
  <span data-k="mappin">Pin the map</span>
  <span data-k="tipmore">More about this page</span>
@@ -2882,7 +2898,7 @@ let setOpener=null;
 $("settings").addEventListener("close", ()=>{ const o=setOpener&&setOpener.offsetParent?setOpener:$("setBtnTop"); o.focus(); });
 let qT=0;
 document.addEventListener("keydown", e=>{ const a=document.activeElement, typing=a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);
-  if(e.key==="/" && !typing && !document.querySelector("dialog[open]")){ e.preventDefault(); location.hash="#/recipes"; $("q").focus(); }
+  if((e.key==="/" && !typing || (e.key==="k"||e.key==="K") && (e.ctrlKey||e.metaKey)) && !document.querySelector("dialog[open]")){ e.preventDefault(); gsOpen(); }
   else if(e.key==="Escape" && a===$("q") && $("q").value){ $("q").value=""; st.q=""; render(false); } });
 document.addEventListener("input", e=>{
   const t=e.target;
@@ -3700,6 +3716,53 @@ document.addEventListener("click", e=>{
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") fabClose(); });
 setTimeout(fabSync,1200);
+// ---------- global search (Ctrl+K or /): items, recipes, stations, traders, people, pages, help
+const gsNorm = t => String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let gsIdx=null, gsRes=[], gsSel=0;
+function gsIndex(){
+  if(gsIdx) return gsIdx; const out=[], add=(g,label,sub,act,extra)=>out.push({g,label,sub,act,n:gsNorm(label)+" "+gsNorm(extra||"")});
+  document.querySelectorAll("#nav a[data-tab]").forEach(a=>add("pg",a.textContent.trim(),"",{h:a.getAttribute("href")}));
+  add("pg",L("gs_help"),"",{h:"#/help"});
+  for(const id of Object.keys(IT)) if(IT[id].n) add("it",nm(id),"",{h:"#/i/"+id},IT[id].n);
+  R.forEach(r=>add("rc",rn(r),r.st,{h:"#/r/"+r.id},r.n));
+  MI.forEach((m,i)=>add("st",m.n,L("gs_station"),{h:"#/m/"+i}));
+  if(MLD) try{ for(const x of gmIndex()) add("pl",x.label,"",{map:x.label}); }catch(e){}
+  document.querySelectorAll("#tab-help .hcard").forEach(c=>{ const h=c.querySelector("h3"); if(h) add("hp",h.textContent.trim(),L("gs_guide"),{h:"#/help/"+c.id.slice(2)}); });
+  return gsIdx=out;
+}
+const GSG=[["pg","gs_pages"],["it","gs_items"],["rc","gs_recipes"],["st","gs_stations"],["pl","gs_places"],["hp","gs_helps"]];
+function gsSearch(q){
+  const n=gsNorm(q).trim(); if(!n) return [];
+  const words=n.split(/\s+/), sc=x=>{ if(!words.every(w=>x.n.includes(w))) return -1; const l=gsNorm(x.label); return l===n?0:l.startsWith(n)?1:l.split(/[\s(—-]+/).some(w=>w.startsWith(words[0]))?2:3; };
+  const by={}; for(const x of gsIndex()){ const s2=sc(x); if(s2<0) continue; (by[x.g] ||= []).push([s2,x]); }
+  const res=[]; for(const [g] of GSG){ const l=(by[g]||[]).sort((a,b)=>a[0]-b[0]||a[1].label.length-b[1].label.length).slice(0,g==="pg"||g==="hp"?3:6); l.forEach(([,x])=>res.push(x)); }
+  return res;
+}
+function gsRender(){
+  const q=$("gsQ").value; gsRes=gsSearch(q); gsSel=Math.min(gsSel,Math.max(0,gsRes.length-1));
+  $("gsHelp").hidden=!!q.trim(); $("gsQ").setAttribute("aria-expanded",gsRes.length?"true":"false");
+  let h="", last=""; gsRes.forEach((x,i)=>{ if(x.g!==last){ h+=`<div class="gsg" role="presentation">${esc(L(GSG.find(g=>g[0]===x.g)[1]))}</div>`; last=x.g; }
+    h+=`<div class="gso${i===gsSel?" on":""}" role="option" id="gso${i}" aria-selected="${i===gsSel}" data-gsi="${i}">${x.g==="it"||x.g==="rc"&&false?"":""}<span>${esc(x.label)}</span>${x.sub?`<span class="muted">${esc(x.sub)}</span>`:""}</div>`; });
+  $("gsList").innerHTML = h || (q.trim()?`<p class="note gsnone">${esc(L("gs_none"))}</p>`:"");
+  $("gsQ").setAttribute("aria-activedescendant", gsRes.length?"gso"+gsSel:"");
+  const on=$("gso"+gsSel); if(on) on.scrollIntoView({block:"nearest"});
+}
+function gsOpen(){ const d=$("gsDlg"); if(d.open) return; gsSel=0; d.showModal(); $("gsQ").select(); gsRender(); }
+function gsGo(i){ const x=gsRes[i]; if(!x) return; $("gsDlg").close();
+  if(x.act.map){ location.hash="#/map"; setTimeout(()=>{ $("gmFind").value=x.act.map; gmFindGo(x.act.map); },700); }
+  else location.hash=x.act.h; }
+document.addEventListener("input", e=>{ if(e.target.id==="gsQ"){ gsSel=0; gsRender(); } });
+document.addEventListener("keydown", e=>{ if(e.target.id!=="gsQ") return; const n=gsRes.length;
+  if(e.key==="ArrowDown"){ e.preventDefault(); if(n){ gsSel=(gsSel+1)%n; gsRender(); } }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); if(n){ gsSel=(gsSel-1+n)%n; gsRender(); } }
+  else if(e.key==="Home"&&n&&e.ctrlKey){ e.preventDefault(); gsSel=0; gsRender(); }
+  else if(e.key==="End"&&n&&e.ctrlKey){ e.preventDefault(); gsSel=n-1; gsRender(); }
+  else if(e.key==="Enter"){ e.preventDefault(); gsGo(gsSel); } });
+$("gsDlg").addEventListener("cancel", e=>{ if($("gsQ").value){ e.preventDefault(); $("gsQ").value=""; gsRender(); } });
+$("gsDlg").addEventListener("click", e=>{ if(e.target===$("gsDlg")){ $("gsDlg").close(); return; }
+  const o=e.target.closest("[data-gsi]"); if(o){ gsGo(+o.dataset.gsi); return; }
+  const c=e.target.closest("[data-gsx]"); if(c){ $("gsQ").value=c.dataset.gsx; gsSel=0; gsRender(); $("gsQ").focus(); } });
+document.addEventListener("click", e=>{ if(e.target.closest("#gsBtn")) gsOpen(); });
 function renderItem(id){
   const it=IT[id]; if(!it){ location.hash=""; return; }
   $("dTitle").textContent=nm(id);

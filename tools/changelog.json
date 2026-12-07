@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.4.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Search everything: press Ctrl+K or / (or the ⌕ button) and type. Items, recipes, crafting stations, traders, shops, people, pages and help guides in one list; Enter opens the one you picked."
+  ],
+  "uk": [
+   "Пошук по всьому: натисніть Ctrl+K або / (чи кнопку ⌕) і пишіть. Предмети, рецепти, станції, торговці, крамниці, люди, сторінки й посібники — в одному списку; Enter відкриває вибране."
+  ],
+  "fi": [
+   "Hae kaikesta: paina Ctrl+K tai / (tai ⌕-painiketta) ja kirjoita. Esineet, reseptit, työpisteet, kauppiaat, kaupat, ihmiset, sivut ja ohjeet yhdessä listassa; Enter avaa valitsemasi."
+  ]
+ },
+ {
   "version": "2.3.1",
   "date": "2026-12-07",
   "game": "0.5.19",

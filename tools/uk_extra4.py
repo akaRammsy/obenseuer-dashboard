@@ -1,6 +1,19 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Search everything (Ctrl+K)": "Пошук по всьому (Ctrl+K)",
+"Search everything": "Пошук по всьому",
+"Search items, recipes, stations, traders, people, pages…": "Шукайте предмети, рецепти, станції, торговців, людей, сторінки…",
+"Esc": "Esc",
+"Results": "Результати",
+"Try:": "Спробуйте:",
+"ball grill": "ball grill",
+"Torsten": "Torsten",
+"↑ ↓ to move, Enter to open, Esc to clear or close. Open this box from anywhere with Ctrl+K or /.": "↑ ↓ — переміщення, Enter — відкрити, Esc — очистити або закрити. Відкрийте пошук будь-де через Ctrl+K або /.",
+"crafting station": "станція для крафту",
+"Pages": "Сторінки",
+"Traders, shops and people on the map": "Торговці, крамниці й люди на мапі",
+"Nothing found. Try a shorter word.": "Нічого не знайдено. Спробуйте коротше слово.",
 "Sections": "Розділи",
 "Top": "Вгору",
 "Back to the top": "На початок сторінки",
