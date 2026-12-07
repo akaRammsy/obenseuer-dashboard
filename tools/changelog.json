@@ -1,5 +1,34 @@
 [
  {
+  "version": "2.0.4",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Money tab: OC and RM explained (Obenseuer Coin and Real Money) with a two-way converter at your own rate; every OC/RM label links to it.",
+   "⚙ Settings and ↺ Reset are now named buttons at the top of every tab.",
+   "Recipes: a hint when “Show only what I can make” needs your workstations; the recipe name stays put while the table scrolls sideways, the fail column is shorter, and the tags are explained under the table.",
+   "Map: search box for traders, shops and people; shop labels no longer pile up.",
+   "Tenement: the cheapest upgrade you can do next is marked, with a short help line; status squares carry symbols, not just colours.",
+   "Easier to read and tap on phones; Ukrainian and Finnish pages translate the last English bits on the Money tab."
+  ],
+  "uk": [
+   "Вкладка «Гроші»: пояснено OC і RM (Монета Обенсеуера й Реальні гроші) та додано конвертер в обидва боки за вашим курсом; кожна позначка OC/RM веде до нього.",
+   "⚙ Налаштування й ↺ Скинути тепер підписані кнопки вгорі кожної вкладки.",
+   "Рецепти: підказка, коли для «Лише те, що я можу зробити» потрібні ваші верстати; назва рецепта лишається на місці, коли таблиця прокручується вбік, стовпець невдач коротший, а мітки пояснено під таблицею.",
+   "Карта: пошук торговців, крамниць і людей; підписи крамниць більше не налазять один на одного.",
+   "Будинок: позначено найдешевше покращення, яке можна зробити наступним, і додано коротку довідку; квадратики стану мають символи, а не лише кольори.",
+   "Зручніше читати й натискати на телефоні; на вкладці «Гроші» перекладено останні англійські залишки."
+  ],
+  "fi": [
+   "Raha-välilehti: OC ja RM selitetty (Obenseuer Coin ja Real Money) ja kaksisuuntainen muunnin omalla kurssillasi; jokainen OC/RM-merkintä vie siihen.",
+   "⚙ Asetukset ja ↺ Nollaa ovat nyt nimettyjä painikkeita jokaisen välilehden yläosassa.",
+   "Reseptit: vihje, kun ”Näytä vain se, mitä voin tehdä” tarvitsee työpisteesi; reseptin nimi pysyy paikallaan, kun taulukkoa vieritetään sivulle, epäonnistumissarake on lyhyempi ja merkinnät selitetään taulukon alla.",
+   "Kartta: hakukenttä kauppiaille, kaupoille ja henkilöille; kauppojen nimet eivät enää kasaudu päällekkäin.",
+   "Vuokratalo: halvin seuraavaksi tehtävä parannus on merkitty, ja mukana on lyhyt ohje; tilaruuduissa on symbolit, ei pelkkiä värejä.",
+   "Helpompi lukea ja napauttaa puhelimella; ukrainan- ja suomenkielisillä sivuilla Raha-välilehden viimeiset englanninkieliset palat on käännetty."
+  ]
+ },
+ {
   "version": "2.0.3",
   "date": "2026-12-07",
   "game": "0.5.19",

@@ -116,6 +116,7 @@ for t in D['traders']:
     _split(t['n']); _split(t['loc'])
 for _m in D.get('machines', []):   # machine names in the recipe chips and the Machines dialog
     for _e in _m[2]: _split(_e[0])
+for _p in D.get('feat',{}).get('ask_econ',{}).get('pl',{}).get('plants',[]): _split(_p[0])   # planter names in the Money per-day table
 for s in re.findall(r'"([A-Z][^"\n]{2,60})"', T): _split(s)
 UKN = {}
 # place names the game's Ukrainian files do not cover (used only when nothing else translates them)

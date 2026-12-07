@@ -1137,6 +1137,10 @@
   [
    ">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.<",
    ">Palautetaanko kaikki tämän sivun suodattimet, asetukset, rastit, suunnitelmat ja hintamuutokset oletuksiin? Väriteema säilyy.<"
+  ],
+  [
+   "<b>capped</b>",
+   "<b>rajoitettu</b>"
   ]
  ],
  "__data__": {
@@ -2573,5 +2577,26 @@
  "Everything is back to the defaults: filters, settings, ticks, plans and price edits.": "Kaikki on palautettu oletuksiin: suodattimet, asetukset, rastit, suunnitelmat ja hintamuutokset.",
  "Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.": "Palautetaanko kaikki tämän sivun suodattimet, asetukset, rastit, suunnitelmat ja hintamuutokset oletuksiin? Väriteema säilyy.",
  "Unofficial fan-made guide to the video game Obenseuer by Loiste Interactive, not linked to or approved by them.": "Epävirallinen fanien tekemä opas Loiste Interactiven Obenseuer-videopeliin; pelin tekijät eivät ole mukana eivätkä ole hyväksyneet sitä.",
- "Everything here is about the game only. Its money, drinks, drugs, scams and crimes are fiction and have nothing to do with real life. Nothing on this page is real-world advice.": "Kaikki tässä koskee vain peliä. Sen rahat, juomat, huumeet, huijaukset ja rikokset ovat fiktiota eikä niillä ole mitään tekemistä oikean elämän kanssa. Mikään tällä sivulla ei ole neuvo oikeaan elämään."
+ "Everything here is about the game only. Its money, drinks, drugs, scams and crimes are fiction and have nothing to do with real life. Nothing on this page is real-world advice.": "Kaikki tässä koskee vain peliä. Sen rahat, juomat, huumeet, huijaukset ja rikokset ovat fiktiota eikä niillä ole mitään tekemistä oikean elämän kanssa. Mikään tällä sivulla ei ole neuvo oikeaan elämään.",
+ "Settings": "Asetukset",
+ "Reset": "Nollaa",
+ "Settings: prices, RM rate, workstations, skills": "Asetukset: hinnat, RM-kurssi, työpisteet, taidot",
+ "Tick your workstations in ⚙ Settings to make this exact": "Merkitse omat työpisteesi ⚙ Asetuksissa, niin lista on tarkka",
+ "Needs certificate": "Vaatii sertifikaatin",
+ "= Torsten buys it only with a certificate.": "= Torsten ostaa sen vain sertifikaatin kanssa.",
+ "Launders": "Pesee",
+ "= the result loses its stolen or owned status.": "= tulos menettää varastetun tai toisen omistaman tilansa.",
+ "Hover a tag, a fail chance or a column title for details. Wide tables scroll sideways.": "Vie osoitin merkinnän, epäonnistumisriskin tai sarakeotsikon päälle nähdäksesi selityksen. Leveät taulukot vierivät sivusuunnassa.",
+ "= Obenseuer Coin, the everyday money most shops and jobs use.": "= Obenseuer Coin, arkiraha, jota useimmat kaupat ja työt käyttävät.",
+ "= Real Money, the stronger currency that some traders, fees and quests ask for. The market rate is about 1 RM = 10 OC; exchange offices take a margin.": "= Real Money, vahvempi valuutta, jota jotkin kauppiaat, maksut ja tehtävät vaativat. Markkinakurssi on noin 1 RM = 10 OC; vaihtopisteet ottavat katteen.",
+ "At your rate: 1 RM = {0} OC (change it in ⚙ Settings).": "Kurssillasi: 1 RM = {0} OC (muuta sitä ⚙ Asetuksissa).",
+ "OC = Obenseuer Coin, RM = Real Money. Click for the converter.": "OC = Obenseuer Coin, RM = Real Money. Napsauta avataksesi muuntimen.",
+ "cheapest next": "halvin seuraava",
+ "The cheapest upgrade you can do right now (all prerequisites done).": "Halvin parannus, jonka voit tehdä juuri nyt (kaikki edellytykset tehty).",
+ "Apartments in plan: how many apartments your plan covers; rows marked “per apartment” count that many times. Difficulty: set it to match your save; it changes renovation costs, materials, time and rent.": "Asunnot suunnitelmassa: kuinka monta asuntoa suunnitelmasi kattaa; rivit, joissa on merkintä ”asuntoa kohti”, lasketaan niin monta kertaa. Vaikeustaso: valitse sama kuin tallennuksessasi; se muuttaa remonttien hintoja, materiaaleja, aikaa ja vuokraa.",
+ "Find a trader, shop or person on the map…": "Etsi kauppias, kauppa tai henkilö kartalta…",
+ "Find on the map": "Etsi kartalta",
+ "Nothing on the map matches that name.": "Kartalta ei löydy mitään tuolla nimellä.",
+ "shift {0} h": "vuoro {0} h",
+ "{0} slots": "{0} paikkaa"
 }

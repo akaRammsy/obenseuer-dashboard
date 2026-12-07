@@ -33,7 +33,8 @@
   <div class="navmore" id="navMore" hidden><button type="button" class="navmore-b" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">More <span aria-hidden="true">▾</span></button><div class="navmenu" id="navMenu" role="menu" aria-label="More sections" hidden></div></div>
   <div class="tb-r">
    <div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
-   <button type="button" class="iconbtn" id="resetBtn" aria-label="Reset everything to defaults" title="Reset everything to defaults">↺</button>
+   <button type="button" class="iconbtn wide" id="setBtnTop" aria-haspopup="dialog" aria-controls="settings" title="Settings: prices, RM rate, workstations, skills"><span aria-hidden="true">⚙</span><span class="lbl">Settings</span></button>
+   <button type="button" class="iconbtn wide" id="resetBtn" aria-label="Reset everything to defaults" title="Reset everything to defaults"><span aria-hidden="true">↺</span><span class="lbl">Reset</span></button>
    <button type="button" class="iconbtn" id="themeBtn" aria-label="Light theme" aria-pressed="false">☀</button>
   </div>
  </div>
@@ -53,6 +54,7 @@
     <input type="search" id="q" placeholder="Search recipe, ingredient or station…" aria-label="Search">
     <select id="stSel" aria-label="Workstation"></select>
     <label class="toggle"><input type="checkbox" id="shopOnly"> Show only what I can make</label>
+    <button type="button" class="hintbtn" id="ownHint" hidden>Tick your workstations in ⚙ Settings to make this exact</button>
     <label class="toggle"><input type="checkbox" id="rmOnly"> Sells for RM</label>
     <button type="button" class="btn" id="machBtn" aria-expanded="false" aria-controls="machBar">🛠 Machines</button>
     <button type="button" class="btn" id="setBtn" aria-haspopup="dialog" aria-controls="settings">⚙ Settings <span class="cnt" id="setCnt" hidden></span></button>
@@ -67,6 +69,9 @@
     </div>
     <div class="legend">
       <span><span class="est">est.</span> = the chain needs something no shop sells (loot, gather or byproduct), costed at item value — hover it to see what.</span>
+      <span><b>Needs certificate</b> = Torsten buys it only with a certificate.</span>
+      <span><b>Launders</b> = the result loses its stolen or owned status.</span>
+      <span>Hover a tag, a fail chance or a column title for details. Wide tables scroll sideways.</span>
     </div>
   </div>
  </div></section>
@@ -93,6 +98,7 @@
       <label class="inl">Renovation speed × <input type="number" id="dfSpd" min="0.25" max="4" step="0.25" style="width:64px"></label>
     </span>
   </div>
+  <p class="note">Apartments in plan: how many apartments your plan covers; rows marked “per apartment” count that many times. Difficulty: set it to match your save; it changes renovation costs, materials, time and rent.</p>
   <p class="note" id="dfNote"></p>
   <div class="sqlegend"><span><span class="sq avail"></span>Available now</span><span><span class="sq done"></span>Done</span><span><span class="sq plan"></span>Planned</span><span><span class="sq"></span>Locked</span></div>
   <div class="panel">
@@ -427,6 +433,10 @@
  <section class="page band" id="tab-money" role="tabpanel" aria-labelledby="t-money" hidden><div class="in">
   <p class="eyebrow">Money</p>
   <h2 id="h-money">Money — exchange, banks, jobs and gambling</h2>
+  <div class="panel curbox" id="curBox" tabindex="-1">
+   <p><b>OC</b> = Obenseuer Coin, the everyday money most shops and jobs use. <b>RM</b> = Real Money, the stronger currency that some traders, fees and quests ask for. The market rate is about 1 RM = 10 OC; exchange offices take a margin.</p>
+   <div class="toolbar"><label class="toggle"><input type="number" id="cvOC" min="0" step="1" value="100" aria-label="OC"> OC</label><span aria-hidden="true">⇄</span><label class="toggle"><input type="number" id="cvRM" min="0" step="0.1" value="10" aria-label="RM"> RM</label><span class="note" id="cvRate"></span></div>
+  </div>
   <h3 class="sh">Money per game day</h3>
   <div class="toolbar"><label class="toggle">Hours crafting per game day <input type="number" id="pdCraft" min="0" max="24" step="1" value="8"></label>
    <label class="toggle">Hours at a job per game day <input type="number" id="pdJob" min="0" max="24" step="1" value="8"></label>
@@ -488,6 +498,7 @@
   <h2 id="h-map">Map</h2>
   <p class="tagline">The game’s own maps with switchable layers. Tick a layer to draw it; your choices are remembered.</p>
   <div class="gmwrap" id="gmWrap">
+   <div class="gmfind"><input type="search" id="gmFind" list="gmFindL" placeholder="Find a trader, shop or person on the map…" aria-label="Find on the map" autocomplete="off"><datalist id="gmFindL"></datalist><span class="note" id="gmFindSt" role="status"></span></div>
    <div class="gmbar"><button type="button" class="btn" id="gmLayBtn" aria-expanded="true" aria-controls="gmPanel">☰ Layers <span class="cnt" id="gmLayCnt"></span></button><div class="tabs" id="gmTabs"></div></div>
    <div class="gmbody">
     <div class="gmpanel" id="gmPanel" role="region" aria-label="Map layers"><div class="mlay" id="gmLegend"></div></div>
@@ -617,7 +628,7 @@
   <div class="sgroup"><h3>Consequences</h3><div class="controls">
     <select id="riskSel" aria-label="Consequences"><option value="">Any consequences</option><option value="none">No consequence tags</option><option value="any">Only with consequences</option></select>
   </div></div>
-  <div class="sgroup"><h3>My workstations</h3>
+  <div class="sgroup" id="ownGroup"><h3>My workstations</h3>
     <p class="note">Tick the workstations you have. “Show only what I can make” then hides recipes whose chain needs another one. With nothing ticked it shows recipes whose chain starts from shop-bought items.</p>
     <div class="owngrid" id="ownGrid"></div>
   </div>
@@ -657,6 +668,13 @@
  <span data-k="clear">Clear filters</span><span data-k="canmake">Only what I can make</span><span data-k="sellsrm">Sells for RM</span><span data-k="paysrm">pays RM</span><span data-k="unpriced">Hide rows without a sell price</span>
  <span data-k="reset">Reset all ticks, plans, prices and settings saved in this browser?</span>
  <span data-k="light">Light theme</span><span data-k="sortby">Sort:</span><span data-k="remove">Remove filter</span><span data-k="more">Show {0} more</span><span data-k="showall">Show all {0} rows</span><span data-k="showless">Show fewer rows</span><span data-k="anyof">any of:</span><span data-k="recipefor">Recipe for</span>
+ <span data-k="nextb">cheapest next</span>
+ <span data-k="nextbt">The cheapest upgrade you can do right now (all prerequisites done).</span>
+ <span data-k="gmnone">Nothing on the map matches that name.</span>
+ <span data-k="shiftw">shift {0} h</span>
+ <span data-k="slotsw">{0} slots</span>
+ <span data-k="cvrate">At your rate: 1 RM = {0} OC (change it in ⚙ Settings).</span>
+ <span data-k="curtip">OC = Obenseuer Coin, RM = Real Money. Click for the converter.</span>
  <span data-k="cleared">Everything is back to the defaults: filters, settings, ticks, plans and price edits.</span><span data-k="resetq">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.</span><span data-k="undo">Undo</span><span data-k="result">Result</span><span data-k="buyw">Buy</span><span data-k="sellw">Sell</span><span data-k="harvest">Harvest {0} per plant</span><span data-k="regrow">then fruits again every {0} h</span><span data-k="dayonly">grows in daylight only</span>
  <span data-k="getanimal">Where to get one:</span><span data-k="noshop">not sold in shops; catch or breed one.</span><span data-k="axe">Slaughtering needs an axe.</span><span data-k="sellto">sell to</span><span data-k="nobuyer">no buyer in the game data</span><span data-k="learnh">Where to learn it</span><span data-k="known">Known from the start.</span>
  <span data-k="readx">Read {0}: teaches {1} random recipes from a pool of {2}.</span><span data-k="always">Read {0}: always teaches this recipe.</span>
@@ -940,6 +958,7 @@ function changedCount(){
 }
 function renderStatus(shown){
   const n=changedCount(), c=$("setCnt"); c.hidden=!n; c.textContent=L("changed",n);
+  $("ownHint").hidden = !!own.size || !$("shopOnly").checked;
   document.querySelectorAll("#settings label.inl").forEach(l=>{ const i=l.querySelector("input"); if(!i) return;
     const k={sellMod:"sellMod",buyMod:"buyMod",rmRate:"rm",failOn:"fail",hideUnpriced:"hide",labelCost:"label"}[i.id]; if(k) l.classList.toggle("chg", isChg(k)); });
   const chips=[];
@@ -1054,7 +1073,7 @@ function renderTable(){
       <td class="n">${fmt(o.cost)}${o.est?` <span class="est" title="Somewhere in the chain: ${esc(o.gath.join(", "))} — no shop sells it; costed at item value. Edit its price or gather it.">est.</span>`:""}</td>
       <td class="n pcell"><div class="pval ${p>0?"pos":p<0?"neg":""}">${p==null?'<span class="muted">—</span>':(p>0?"▲":p<0?"▼":"")+" "+sgn(p)}</div>${bar}</td>
       <td class="n">${o.roi==null?"—":NF[0].format(Math.round(o.roi))+"%"}</td>
-      <td class="n">${r.f?Math.round(r.f*100)+"%":"0%"}${r.f>0&&r.fo.length?`<div class="failo">✕ ${r.fo.map(([k,q])=>esc(qtxt(k,q)+" "+nm(k))).join(", ")}</div>`:""}</td>
+      <td class="n">${r.f?Math.round(r.f*100)+"%":"0%"}${r.f>0&&r.fo.length?(()=>{ const t=r.fo.map(([k,q])=>qtxt(k,q)+" "+nm(k)).join(", "); return `<div class="failo" title="${esc(t)}">✕ ${esc(t)}</div>`; })():""}</td>
       <td class="n">${tfmt(o.t)}</td>
       <td class="n">${o.hour==null?"—":sgn(o.hour)}</td></tr>`;
   };
@@ -1488,6 +1507,7 @@ function renderReno(){
   $("dfNote").textContent = `Costs below use ${dfSel} difficulty: renovation cost (advance and final payment) ×${nx(DF.cost)}, material amounts ×${nx(DF.mat)} (at least 1 of each), renovation time ÷${nx(DF.spd)}, rent income ×${nx(DF.rent)}. Presets come from the game files; Custom lets you set them.`;
   const tot = k => matCost(RN[k]) + costOc(RN[k]) + costRm(RN[k])*st.rm;
   let html="", lastA="";
+  const nextK=RN.map((_,k)=>k).filter(k=>avail(k)&&!rDone[k]&&tot(k)>0).sort((a,b)=>tot(a)-tot(b))[0];
   const order=RN.map((_,k)=>k).filter(k=>rArea==="All"||RN[k].sec0===rArea);
   for(const k of order){ const x=RN[k];
     if(x.a!==lastA){ html+=`<tr class="cat"><td colspan="13">${esc(x.sec)} · ${esc(x.a)}${x.apt?" · per apartment":""}</td></tr>`; lastA=x.a; }
@@ -1497,7 +1517,7 @@ function renderReno(){
     const rowName=esc(x.a+" "+x.rk.split(" - ")[0]);
     html+=`<tr class="${rDone[k]?"done":a?"avail":""}"><td><input type="checkbox" data-rdone="${k}" ${rDone[k]?"checked":""} aria-label="${esc(L("done"))}: ${rowName}"></td>
       <td><input type="checkbox" data-rplan="${k}" ${rPlan[k]?"checked":""} aria-label="${esc(L("plan"))}: ${rowName}"></td>
-      <td><span class="sq${rDone[k]?" done":rPlan[k]?" plan":a?" avail":""}" aria-hidden="true"></span><b>${esc(x.a)} ${esc(x.rk)}</b>${rDone[k]?' <span class="badge">done</span>':a?' <span class="badge crafted">available</span>':""}${x.note?`<div class="fl">${esc(x.note)}</div>`:""}</td>
+      <td><span class="sq${rDone[k]?" done":rPlan[k]?" plan":a?" avail":""}" aria-hidden="true"></span><b>${esc(x.a)} ${esc(x.rk)}</b>${rDone[k]?' <span class="badge">done</span>':a?' <span class="badge crafted">available</span>':""}${k===nextK?` <span class="badge nextb" title="${esc(L("nextbt"))}">${esc(L("nextb"))}</span>`:""}${x.note?`<div class="fl">${esc(x.note)}</div>`:""}</td>
       <td class="small">${x.who?esc(x.who):'<span class="muted">—</span>'}</td><td class="small">${pre}</td><td class="mats">${mats}</td>
       <td class="n">${fmt(matCost(x))}</td><td class="n">${fmt(costOc(x))}</td><td class="n">${fmt(costRm(x))}</td><td class="n"><b>${fmt(tot(k))}</b></td><td class="n" title="Apartment / tenement value the game adds (drives rent)">${x.val?fmt(x.val):"—"}</td><td class="n">${DF.spd!==1&&x.h?esc(fmt(x.h/DF.spd)+" h"):esc(x.dur)}</td><td class="n">${STEP[k]}</td></tr>`;
   }
@@ -2167,7 +2187,7 @@ document.addEventListener("click", e=>{
   const tip=e.target.closest(".tip"); if(tip){ e.stopPropagation(); const x=tip.getAttribute("aria-expanded")!=="true"; tip.setAttribute("aria-expanded",x); tip.parentNode.classList.remove("x"); return; }
   document.querySelectorAll('.tip[aria-expanded="true"]').forEach(b=>b.setAttribute("aria-expanded","false"));
   const sth=e.target.closest("table.sortable th"); if(sth){ sortTable(sth); return; }
-  if(e.target.closest("#setBtn")){ $("settings").showModal(); return; }
+  if(e.target.closest("#setBtn, #setBtnTop, #ownHint")){ setOpener=e.target.closest("#setBtn, #setBtnTop, #ownHint"); $("settings").showModal(); if(setOpener.id==="ownHint"){ const g=$("ownGroup"); if(g) g.scrollIntoView({block:"start"}); } return; }
   if(e.target.closest("#themeBtn")){ setTheme(document.documentElement.dataset.theme==="light"?"dark":"light"); return; }
   if(e.target.closest("#resetAll, #resetBtn")){ if(!confirm(L("resetq"))) return;
     const keys=[], snap={}; uimOff=true;
@@ -2231,7 +2251,8 @@ document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return; const t=d
   if(t){ t.setAttribute("aria-expanded","false"); t.parentNode.classList.add("x"); e.preventDefault(); } });
 document.addEventListener("focusout", e=>{ const w=e.target.closest&&e.target.closest(".tipw"); if(w){ w.classList.remove("x"); const b=w.querySelector(".tip"); if(b) b.setAttribute("aria-expanded","false"); } });
 function setTheme(t){ document.documentElement.dataset.theme=t; store("theme",t); const b=$("themeBtn"); b.setAttribute("aria-pressed",t==="light"); b.textContent=t==="light"?"☾":"☀"; }
-$("settings").addEventListener("close", ()=>$("setBtn").focus());
+let setOpener=null;
+$("settings").addEventListener("close", ()=>{ const o=setOpener&&setOpener.offsetParent?setOpener:$("setBtnTop"); o.focus(); });
 let qT=0;
 document.addEventListener("keydown", e=>{ const a=document.activeElement, typing=a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);
   if(e.key==="/" && !typing && !document.querySelector("dialog[open]")){ e.preventDefault(); location.hash="#/recipes"; $("q").focus(); }
@@ -2323,7 +2344,7 @@ function gmFeatures(k){
       for(const [mp,x,y,lab] of locs) if(mp===m){ const key=x+","+y; (pts[key] ||= {xy:[x,y],items:[]}).items.push([k,lab]); } });
     for(const p of Object.values(pts)){ const f=new ol.Feature({geometry:new ol.geom.Point(p.xy)}); f.set("kind","shops"); f.set("r",p);
       const lab=gmN(TR[p.items[0][0]].n).split(" (")[0]+(p.items.length>1?" +"+(p.items.length-1):"");
-      f.setStyle(new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:LAYCOL.shops}),stroke:new ol.style.Stroke({color:"#fff",width:2})}),text:new ol.style.Text({text:lab,offsetY:-15,font:"12px system-ui,sans-serif",fill:new ol.style.Fill({color:"#fff"}),stroke:new ol.style.Stroke({color:"#000",width:3})})}));
+      f.setStyle(new ol.style.Style({image:new ol.style.Circle({radius:7,declutterMode:"none",fill:new ol.style.Fill({color:LAYCOL.shops}),stroke:new ol.style.Stroke({color:"#fff",width:2})}),text:new ol.style.Text({text:lab,offsetY:-15,font:"12px system-ui,sans-serif",fill:new ol.style.Fill({color:"#fff"}),stroke:new ol.style.Stroke({color:"#000",width:3})})}));
       out.push(f); } }
   else if(k==="loot"){ const ok=gmLootOk(); for(const r of MLD.loot[m]||[]) if(ok[r[2]]){ const f=new ol.Feature({geometry:new ol.geom.Point([r[0],r[1]])}); f.set("kind","loot"); f.set("r",r); f.set("n",r[3]); out.push(f); } }
   else if(k==="locks"){ for(const r of MLD.locks[m]||[]) if(gmLockOk(r)){ const f=new ol.Feature({geometry:new ol.geom.Point([r[0],r[1]])}); f.set("kind","locks"); f.set("r",r);
@@ -2386,7 +2407,7 @@ function gmDraw(){
       let lay;
       if(k==="loot"){ gmSrc[k]=v; const cl=new ol.source.Cluster({source:v,distance:26,geometryFunction:f=>f.getGeometry()});
         lay=new ol.layer.Vector({source:cl,visible:false,style:f=>{ const fs=f.get("features"); let n=0; for(const x of fs) n+=x.get("n"); return gmStyle(LAYCOL.loot, fs.length>1?11:5, fs.length>1?(n>999?"999+":n):null, fs.length>1?2:1); }}); }
-      else { gmSrc[k]=v; lay=new ol.layer.Vector({source:v,visible:false}); }
+      else { gmSrc[k]=v; lay=new ol.layer.Vector({source:v,visible:false,declutter:k==="shops"}); }
       gmLay[k]=lay; layers.push(lay);
     }
     const pop=new ol.Overlay({element:$("gpop"),offset:[10,-10],positioning:"bottom-left",autoPan:{animation:{duration:150},margin:12}});
@@ -2533,6 +2554,28 @@ function wMapLink(name){
   const pls=[...new Set(s.map(x=>gmN(WD.places[x.pl])))];
   return `<a class="lnk" href="#/map" data-person="${esc(name)}">${esc(pls.slice(0,3).join(", "))}${pls.length>3?` +${pls.length-3}`:""} · map</a>`;
 }
+// map search: traders and shops (their doors) and people; picks switch the map, tick the layer and zoom
+let gmIdx=null;
+function gmIndex(){
+  if(gmIdx) return gmIdx; const out=[], seen=new Set();
+  TR.forEach(t=>{ const locs=MAPLOC[t.n]||(t.scenes||[]).map(sc=>SCENELOC[sc]).filter(Boolean);
+    for(const [mp,x,y,lab] of locs){ const label=gmN(t.n)+" — "+gmN(lab); if(seen.has(label)) continue; seen.add(label); out.push({label,layer:"shops",m:MAPK.indexOf(mp),pts:[[x,y]]}); } });
+  if(WD) for(const arr of [WD.npc.pl,WD.npc.bd]) for(const p of arr){ const name=p[0]; if(seen.has("p:"+name)) continue; seen.add("p:"+name);
+    const sp=wSpots(name); if(!sp.length) continue; const m=sp[0].m; out.push({label:name,layer:"people",person:name,m,pts:sp.filter(x=>x.m===m).map(x=>[x.x,x.y])}); }
+  out.sort((a,b)=>a.label.localeCompare(b.label)); return gmIdx=out;
+}
+function gmFindGo(q){
+  q=(q||"").trim().toLowerCase(); if(!q) return; const idx=gmIndex();
+  const hit=idx.find(x=>x.label.toLowerCase()===q)||idx.find(x=>x.label.toLowerCase().startsWith(q))||idx.find(x=>x.label.toLowerCase().includes(q));
+  $("gmFindSt").textContent = hit ? "" : L("gmnone");
+  if(!hit) return;
+  if(hit.person){ GM.pq=hit.person; GM.pk=""; GM.pt=0; }
+  wGoto(hit.layer, hit.m, hit.pts);
+}
+const gmFillList=e=>{ if(e.target.id==="gmFind" && !$("gmFindL").options.length) $("gmFindL").innerHTML=gmIndex().map(x=>`<option value="${esc(x.label)}">`).join(""); };
+document.addEventListener("focusin", gmFillList); document.addEventListener("input", gmFillList);
+document.addEventListener("change", e=>{ if(e.target.id==="gmFind") gmFindGo(e.target.value); });
+document.addEventListener("keydown", e=>{ if(e.target.id==="gmFind" && e.key==="Enter"){ e.preventDefault(); gmFindGo(e.target.value); } });
 // go to a map spot: switch the map, tick the layer, fit the view once the map is drawn
 let gmPend=null;
 function wGoto(layer, m, pts){
@@ -3101,9 +3144,9 @@ function renderPerDay(){
     return {day:full*cap/made, k:sb.k, cap:true, cashDay:cap}; };
   all.filter(ok).sort((a,b)=>b.hour-a.hour).slice(0,12).map(o=>({o,c:capped(o)})).sort((a,b)=>b.c.day-a.c.day).slice(0,5).forEach(({o,c})=>rows.push({m:`Craft: <a class="lnk" href="#/r/${o.r.id}">${esc(rn(o.r))}</a> ${o.est?ESTB:""}`,day:c.day,h:pd.craft,ph:o.hour,note:`${esc(o.r.st)}, ${tfmt(o.r.t)} per batch, fail ${pcx(o.r.f)}; about ${fmt(o.cost)} OC to start a batch${c.cap?`; <b>capped</b>: ${esc(TR[c.k].n)} only has about ${fmt(c.cashDay)} OC of cash per game day`:""}`}));
   const wk=j=>j.oc+j.rm*st.rm;
-  MND.jobs.filter(j=>wk(j)>0&&!(j.sk&&j.rl&&(skl[j.sk]!=null)&&skl[j.sk]<j.rl)).sort((a,b)=>wk(b)-wk(a)).slice(0,3).forEach(j=>rows.push({m:`Job: ${esc(j.l)}`,h:pd.job,ph:wk(j),note:`shift ${nx(j.h)} h${j.sk?`, ${esc(skName(j.sk))}${j.rl?" "+j.rl+"+":""}`:""}; pay only, needs change as listed in the jobs table`}));
+  MND.jobs.filter(j=>wk(j)>0&&!(j.sk&&j.rl&&(skl[j.sk]!=null)&&skl[j.sk]<j.rl)).sort((a,b)=>wk(b)-wk(a)).slice(0,3).forEach(j=>rows.push({m:`Job: ${esc(j.l)}`,h:pd.job,ph:wk(j),note:`${esc(L("shiftw",nx(j.h)))}${j.sk?`, ${esc(skName(j.sk))}${j.rl?" "+j.rl+"+":""}`:""}; pay only, needs change as listed in the jobs table`}));
   const fm=ASK?ASK.pl.plants.map(p=>{ let v=0; for(const [id,mn,mx] of p[3]) if(IT[id]) v+=(mn+mx)/2*sellNow(id); const cyc=p[1]<=24?1:24/p[1]; return {p,v:v*cyc}; }).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3):[];
-  fm.forEach(x=>rows.push({m:`Farm: ${esc(x.p[0])} × ${pd.slots} slots ${ESTB}`,day:x.v*pd.slots,note:`one harvest per game day at most, before seed cost, fail and spoilage`}));
+  fm.forEach(x=>rows.push({m:`Farm: ${esc(gmN(x.p[0]))} × ${esc(L("slotsw",pd.slots))} ${ESTB}`,day:x.v*pd.slots,note:`one harvest per game day at most, before seed cost, fail and spoilage`}));
   rows.forEach(r=>{ if(r.day==null) r.day=r.ph*r.h; });
   rows.sort((a,b)=>b.day-a.day);
   $("pdBody").innerHTML = rows.map(r=>`<tr><td>${r.m}</td><td class="n" data-sort="${r.day}"><b>${fmt(r.day)}</b> OC</td><td class="n" data-sort="${r.day/1.6}">${fmt(r.day/1.6)}</td><td class="small">${r.note}</td></tr>`).join("");
@@ -3134,7 +3177,8 @@ $("hDay").innerHTML=DAYSL.map((d,i)=>`<option value="${i}">${esc(d)}</option>`).
 // ---------- remember every filter and settings field in this browser (ob-ui: element id -> value), so nothing has to be set again ----------
 // Fields that already keep their own state still go through here; the values agree. Fields built later (when a tab first opens) are restored then.
 let uimOff=false; const UIM=load("ui",{}), uimPend=new Set(Object.keys(UIM));
-function uimSave(t){ if(uimOff || !t || !t.id || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || /^(button|submit|file|hidden)$/.test(t.type)) return;
+const UIM_SKIP=new Set(["gmFind","cvOC","cvRM"]);   // one-off tools, not settings
+function uimSave(t){ if(uimOff || !t || !t.id || UIM_SKIP.has(t.id) || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || /^(button|submit|file|hidden)$/.test(t.type)) return;
   UIM[t.id]=(t.type==="checkbox"||t.type==="radio") ? t.checked : t.value; uimPend.delete(t.id); store("ui",UIM); }
 document.addEventListener("input", e=>uimSave(e.target), true); document.addEventListener("change", e=>uimSave(e.target), true);
 function uimRestore(){
@@ -3143,7 +3187,21 @@ function uimRestore(){
     if(el.tagName==="SELECT" && ![...el.options].some(o=>o.value===String(v))) continue;   // options not built yet: try again when its tab opens
     uimPend.delete(id); if(el.value!==String(v)){ el.value=String(v); el.dispatchEvent(new Event("input",{bubbles:true})); el.dispatchEvent(new Event("change",{bubbles:true})); } } }
 window.addEventListener("hashchange", ()=>setTimeout(uimRestore,0));
-loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; uimRestore(); restoreLangPos();
+// OC/RM converter on Money; every OC/RM label links to it
+const cvRate=()=>{ const r=+st.rm||10; $("cvRate").textContent=L("cvrate",fmt(r)); return r; };
+const cvRound=v=>Math.round(v*100)/100;
+function cvFromOC(){ const r=cvRate(), v=parseFloat($("cvOC").value); $("cvRM").value = isFinite(v)?cvRound(v/r):""; }
+function cvFromRM(){ const r=cvRate(), v=parseFloat($("cvRM").value); $("cvOC").value = isFinite(v)?cvRound(v*r):""; }
+document.addEventListener("input", e=>{ const id=e.target.id; if(id==="cvOC") cvFromOC(); else if(id==="cvRM") cvFromRM(); else if(id==="rmRate") setTimeout(cvFromOC,0); });
+document.addEventListener("mouseover", e=>{ const c=e.target.closest&&e.target.closest(".cur"); if(c&&!c.title) c.title=L("curtip"); });
+document.addEventListener("click", e=>{ const c=e.target.closest&&e.target.closest(".cur"); if(!c||c.closest("a,button,label")) return;
+  location.hash="#/money"; setTimeout(()=>{ const b=$("curBox"); b.scrollIntoView({block:"center"}); b.focus({preventScroll:true}); },60); });
+// sideways-scroll cue on wide tables (fades the right edge while more columns are hidden)
+const edgeFade=()=>document.querySelectorAll(".tablewrap").forEach(w=>w.classList.toggle("more-r", w.scrollWidth-w.clientWidth-w.scrollLeft>4));
+let efq=0; const efs=()=>{ if(!efq) efq=setTimeout(()=>{ efq=0; edgeFade(); },80); };
+document.addEventListener("scroll",efs,true); window.addEventListener("resize",efs); window.addEventListener("hashchange",()=>setTimeout(efs,60));
+new MutationObserver(efs).observe($("dash"),{childList:true,subtree:true});
+cvFromOC(); loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; uimRestore(); restoreLangPos();
 </script>
 </body>
 </html>
