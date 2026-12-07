@@ -1,6 +1,8 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Unofficial fan-made guide to the video game Obenseuer by Loiste Interactive, not linked to or approved by them.": "Неофіційний фанатський довідник до відеогри Obenseuer від Loiste Interactive; розробники гри до нього не причетні й не схвалювали його.",
+"Everything here is about the game only. Its money, drinks, drugs, scams and crimes are fiction and have nothing to do with real life. Nothing on this page is real-world advice.": "Усе тут стосується лише гри. Гроші, напої, наркотики, шахрайство й злочини в ній вигадані й не мають нічого спільного з реальним життям. Ніщо на цій сторінці не є порадою для реального життя.",
 "Reset everything to defaults": "Скинути все до стандартних налаштувань",
 "Everything is back to the defaults: filters, settings, ticks, plans and price edits.": "Усе повернуто до стандартних: фільтри, налаштування, позначки, плани та змінені ціни.",
 "Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.": "Скинути всі фільтри, налаштування, позначки, плани та змінені ціни на цій сторінці до стандартних? Колірна тема залишиться.",
