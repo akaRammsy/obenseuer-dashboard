@@ -735,3 +735,6 @@ body.mapfull .fab{display:none}
   .cltbl td:first-child{grid-column:1/-1}
   .cltbl td.n::before{content:attr(data-l);display:block;font:700 .62rem/1.4 var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
 }
+.mcats{display:flex;flex-wrap:wrap;gap:6px}
+.mcats .toggle{padding:3px 8px;min-height:28px}
+.gmpanel .mlopt .mcats .toggle{align-self:auto}

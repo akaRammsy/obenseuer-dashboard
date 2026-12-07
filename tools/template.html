@@ -1224,7 +1224,7 @@
  <span data-k="bpper">per apartment</span>
  <span data-k="gs_help">Help centre</span>
  <span data-k="gs_station">crafting station</span>
- <span data-k="gs_guide">help guide</span><span data-k="zoomin">Zoom in</span><span data-k="zoomout">Zoom out</span><span data-k="attrib">Map credits</span>
+ <span data-k="gs_guide">help guide</span><span data-k="zoomin">Zoom in</span><span data-k="mcat_lbl">Station categories</span><span data-k="mcat_type">Station type</span><span data-k="mcat_all">All station types</span><span data-k="mcat_other">Other stations</span><span data-k="zoomout">Zoom out</span><span data-k="attrib">Map credits</span>
  <span data-k="gs_pages">Pages</span>
  <span data-k="gs_items">Items</span>
  <span data-k="gs_recipes">Recipes</span>
@@ -3063,7 +3063,7 @@ function gmFeatures(k){
   else if(k==="people"){ if(WD) out.push(...wPeopleFeatures(MAPK.indexOf(m))); }
   else if(k==="ore"){ if(WD) out.push(...wOreFeatures(MAPK.indexOf(m))); }
   else if(k==="codes"){ if(WD) out.push(...wCodeFeatures(MAPK.indexOf(m))); }
-  else if(k==="mach"){ const pts={}; MI.forEach((info,i)=>{ for(const w of info.world||[]){ const d=SCENELOC[w[5]], a=d?[d[0],d[1],d[2]]:w[2]?[w[2],w[3],w[4]]:null; if(!a||a[0]!==m) continue; if(GM.machopen){ const ac=stAcc(w[5]); if(!ac||!["out","always","home"].includes(ac[0])) continue; }
+  else if(k==="mach"){ const pts={}; MI.forEach((info,i)=>{ if(!gmMachOk(i)) return; for(const w of info.world||[]){ const d=SCENELOC[w[5]], a=d?[d[0],d[1],d[2]]:w[2]?[w[2],w[3],w[4]]:null; if(!a||a[0]!==m) continue; if(GM.machopen){ const ac=stAcc(w[5]); if(!ac||!["out","always","home"].includes(ac[0])) continue; }
         const key=a[1]+","+a[2]; (pts[key] ||= {xy:[a[1],a[2]],place:w[0],sc:w[5],items:[]}).items.push([i,w[1]]); } });
     for(const p of Object.values(pts)){ const f=new ol.Feature({geometry:new ol.geom.Point(p.xy)}); f.set("kind","mach"); f.set("r",p); f.setStyle(gmStyle(LAYCOL.mach,7,p.items.length>1?p.items.length:null,2)); out.push(f); } }
   else if(k==="banks"||k==="mail"){ if(m==="town") for(const r of MLD[k]){ const f=new ol.Feature({geometry:new ol.geom.Point([r[0],r[1]])}); f.set("kind",k); f.set("r",r); f.setStyle(gmStyle(LAYCOL[k],8,null,2)); out.push(f); } }
@@ -3092,7 +3092,7 @@ function gmBuildLegend(){
   const lay=(k,col,label,extra)=>`<div class="mlrow"><label class="toggle"><input type="checkbox" data-lay="${k}">${col}<span>${label}</span></label>${extra||""}</div>`;
   $("gmLegend").innerHTML =
     lay("shops",dot(LAYCOL.shops),"Shops and traders")+
-    lay("mach",dot(LAYCOL.mach),L("mapst"),`<span class="mlopt" data-opt="mach"><label class="toggle small"><input type="checkbox" id="gmMachOpen"> ${esc(L("stopen"))}</label></span>`)+
+    lay("mach",dot(LAYCOL.mach),L("mapst"),`<span class="mlopt" data-opt="mach"><label class="toggle small"><input type="checkbox" id="gmMachOpen"> ${esc(L("stopen"))}</label>${gmMachCatsHtml()}<select id="gmMachT" aria-label="${esc(L("mcat_type"))}"></select></span>`)+
     lay("loot",dot(LAYCOL.loot),"Loot spawners",`<span class="mlopt" data-opt="loot"><select id="gmCat" aria-label="Loot category"><option value="">All categories</option>${cats.map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join("")}</select><input type="search" id="gmItem" placeholder="Item or category name…" aria-label="Find loot by item name"></span>`)+
     lay("locks",dot("#e8590c"),"Locked doors",`<span class="mlopt" data-opt="locks"><select id="gmLk" aria-label="Lock type or difficulty">${LOCKFILT.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("")}</select><input type="search" id="gmKq" placeholder="Key name…" aria-label="Find doors by key name"><span class="mlkey">${["#2f9e44","#f59f00","#e8590c","#c92a2a"].map((c,i)=>dot(c)+["easy","medium","hard","very hard"][i]).join(" ")} · ${dot(LOCKCOL[1])}key ${dot(LOCKCOL[2])}no key ${dot(LOCKCOL[3])}keypad or rotary ${dot(LOCKCOL[5])}breakable</span></span>`)+
     lay("banks",dot(LAYCOL.banks),"Banks and exchange offices")+
@@ -3104,6 +3104,7 @@ function gmSyncLegend(){
   document.querySelectorAll("#gmLegend [data-opt]").forEach(o=>{ o.hidden=!GM[o.dataset.opt]; });
   if(typeof wdSyncLegend==="function" && WD) wdSyncLegend();
   const a=$("gmCat"), b=$("gmItem"), c=$("gmLk"), kq=$("gmKq"), mo=$("gmMachOpen"); if(mo) mo.checked=!!GM.machopen;
+  document.querySelectorAll("#gmLegend [data-mcat]").forEach(x=>{ x.checked=(GM.mcat||[]).includes(x.dataset.mcat); }); gmMachTypes();
   if(a && [...a.options].some(o=>o.value===GM.cat)) a.value=GM.cat; if(b) b.value=GM.q||""; if(c) c.value=GM.lk||""; if(kq) kq.value=GM.kq||"";
 }
 function gmTabs(){
@@ -3180,6 +3181,8 @@ function renderMapTab(){
 }
 document.addEventListener("change", e=>{ const t=e.target;
   if(t.dataset && t.dataset.lay){ GM[t.dataset.lay]=t.checked?1:0; store("maplayers",GM); gmSyncLegend(); gmRefresh(t.dataset.lay); }
+  else if(t.dataset && t.dataset.mcat){ const g=t.dataset.mcat, set=new Set(GM.mcat||[]); if(t.checked) set.add(g); else set.delete(g); GM.mcat=[...set]; gmMachTypes(); store("maplayers",GM); gmRefresh("mach"); }
+  else if(t.id==="gmMachT"){ GM.mtype=t.value; store("maplayers",GM); gmRefresh("mach"); }
   else if(t.id==="gmMachOpen"){ GM.machopen=t.checked?1:0; store("maplayers",GM); gmRefresh("mach"); }
   else if(t.id==="gmCat"){ GM.cat=t.value; store("maplayers",GM); gmRefresh("loot"); }
   else if(t.id==="gmLk"){ GM.lk=t.value; store("maplayers",GM); gmRefresh("locks"); } });
@@ -3735,6 +3738,19 @@ document.addEventListener("click", e=>{ const b=e.target.closest("#mapPinBtn"); 
 const STACC = (FEAT.stations && FEAT.stations.acc) || {};   // scene -> [access kind, note]
 const stAcc = sc => STACC[sc] || null;
 const accBadge = a => a ? `<span class="acc acc-${esc(a[0])}" title="${esc(a[1]||"")}">${esc(L("acc_"+a[0]))}</span>` : "";
+// station categories for the map: each station type takes the recipe category it is used for most
+let MCAT=null;
+function machCat(i){ MCAT ||= MI.map((_,j)=>{ const c={}; machRecipes(j).forEach(r=>{ c[r.g0]=(c[r.g0]||0)+1; }); const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0]; return b?b[0]:"_other"; }); return MCAT[i]; }
+const mcatName = g => g==="_other" ? L("mcat_other") : (GL[g]||g);
+const machWorldN = i => (MI[i].world||[]).reduce((a,w)=>a+(w[1]||1),0);
+function gmMachOk(i){ const cs=GM.mcat||[]; if(cs.length && !cs.includes(machCat(i))) return false; if(GM.mtype!=null && GM.mtype!=="" && +GM.mtype!==i) return false; return true; }
+function gmMachCatsHtml(){ const n={}; MI.forEach((m,i)=>{ const w=machWorldN(i); if(w) n[machCat(i)]=(n[machCat(i)]||0)+w; });
+  return `<div class="mcats" role="group" aria-label="${esc(L("mcat_lbl"))}">${Object.keys(n).sort((a,b)=>(a==="_other")-(b==="_other")||mcatName(a).localeCompare(mcatName(b))).map(g=>`<label class="toggle small"><input type="checkbox" data-mcat="${esc(g)}"> ${esc(mcatName(g))} <span class="muted">${n[g]}</span></label>`).join("")}</div>`; }
+function gmMachTypes(){ const sel=$("gmMachT"); if(!sel) return; const cs=GM.mcat||[];
+  const list=MI.map((m,i)=>({i,n:m.n,w:machWorldN(i)})).filter(x=>x.w && (!cs.length||cs.includes(machCat(x.i)))).sort((a,b)=>a.n.localeCompare(b.n));
+  if(GM.mtype!=null && GM.mtype!=="" && !list.some(x=>x.i===+GM.mtype)) GM.mtype="";
+  sel.innerHTML=`<option value="">${esc(L("mcat_all"))} (${list.length})</option>`+list.map(x=>`<option value="${x.i}">${esc(x.n)} (${x.w})</option>`).join("");
+  sel.value=GM.mtype??""; }
 function machStations(i){ return MACH.filter(m=>m[2].some(e=>e[2]===i)); }
 function machRecipes(i){ const st=new Set(machStations(i).map(m=>m[0])); return R.filter(r=>st.has(r.st0)); }
 function machAllPoints(i){

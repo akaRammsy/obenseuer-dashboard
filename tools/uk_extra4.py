@@ -1,6 +1,10 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Station categories": "Категорії станцій",
+"Station type": "Тип станції",
+"All station types": "Усі типи станцій",
+"Other stations": "Інші станції",
 "Zoom in": "Наблизити",
 "Zoom out": "Віддалити",
 "Map credits": "Джерела карти",

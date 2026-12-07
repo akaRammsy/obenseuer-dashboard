@@ -2995,5 +2995,9 @@
  "help guide": "ohje",
  "Zoom in": "Lähennä",
  "Zoom out": "Loitonna",
- "Map credits": "Kartan lähteet"
+ "Map credits": "Kartan lähteet",
+ "Station categories": "Työpisteluokat",
+ "Station type": "Työpisteen tyyppi",
+ "All station types": "Kaikki työpistetyypit",
+ "Other stations": "Muut työpisteet"
 }

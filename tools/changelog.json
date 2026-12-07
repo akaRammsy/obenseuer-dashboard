@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.6.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Map: crafting stations now have categories (Brewing, Food, Metalwork…) and a station-type menu, so you can show only stoves or only distilleries."
+  ],
+  "uk": [
+   "Мапа: станції для крафту тепер мають категорії (Пивоваріння, Їжа, Металообробка…) і меню типу станції, тож можна показати лише плити чи лише дистилятори."
+  ],
+  "fi": [
+   "Kartta: valmistuspisteillä on nyt luokat (Panimo, Ruoka, Metallityö…) ja työpistetyypin valikko, joten voit näyttää vain liedet tai vain tislaamot."
+  ]
+ },
+ {
   "version": "2.5.2",
   "date": "2026-12-07",
   "game": "0.5.19",
