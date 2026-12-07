@@ -1043,6 +1043,8 @@
 <dialog id="settings" class="sheet narrow" aria-labelledby="setTitle">
  <div class="sh-head"><span class="t" id="setTitle">⚙ Settings</span><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></div>
  <div class="sh-body">
+  <div class="sgroup"><h3>Your save</h3><p class="note">Fill in your skills, learned recipes, inventory and money from a save. Pick <b>Globals.tnmt</b> in %USERPROFILE%\AppData\LocalLow\Loiste Interactive\Obenseuer\Saves, then your character and slot folder. The file is read in your browser and never uploaded.</p>
+    <button type="button" class="btn" id="saveLoad">📂 Load from a save</button><input type="file" id="saveFile" accept=".tnmt,.json" hidden><span class="note" id="saveMsg" role="status"></span></div>
   <div class="sgroup"><h3>Prices</h3><div class="controls">
     <label class="inl">Sell price <input type="number" id="sellMod" value="100" min="0" step="5">%</label>
     <label class="inl">Buy cost <input type="number" id="buyMod" value="100" min="0" step="5">%</label>
@@ -1271,7 +1273,7 @@
  <span data-k="getanimal">Where to get one:</span><span data-k="noshop">not sold in shops; catch or breed one.</span><span data-k="axe">Slaughtering needs an axe.</span><span data-k="sellto">sell to</span><span data-k="nobuyer">no buyer in the game data</span><span data-k="learnh">Where to learn it</span><span data-k="known">Known from the start.</span>
  <span data-k="readx">Read {0}: teaches {1} random recipes from a pool of {2}.</span><span data-k="always">Read {0}: always teaches this recipe.</span>
  <span data-k="notes">Recipe note for exactly this recipe:</span><span data-k="books">Recipe book, teaches {0} random recipe(s) from a pool of {1}:</span>
- <span data-k="nosrc">Must be learned, but no source was found in the game files (maybe a quest or a person).</span><span data-k="failch">fail chance {0}</span><span data-k="nomaker">Recipes in this game version use it, but none makes it: likely a gap in the game data, not in this guide.</span><span data-k="mustlearn">must learn</span>
+ <span data-k="nosrc">Must be learned, but no source was found in the game files (maybe a quest or a person).</span><span data-k="sv_bad">This is not an Obenseuer Globals.tnmt save file.</span><span data-k="sv_from">{0} · saved {1} · game {2}</span><span data-k="sv_sk">Skills ({0})</span><span data-k="sv_lr">Learned recipes ({0})</span><span data-k="sv_inv">Inventory: {0} kinds of items (replaces your list)</span><span data-k="sv_money">Money for the day plan: {0} OC</span><span data-k="sv_apply">Apply</span><span data-k="sv_cancel">Cancel</span><span data-k="sv_done">Loaded from your save.</span><span data-k="sv_head">Load from a save</span><span data-k="lrn_yes">Your save: learned</span><span data-k="lrn_no">Your save: not learned yet</span><span data-k="failch">fail chance {0}</span><span data-k="nomaker">Recipes in this game version use it, but none makes it: likely a gap in the game data, not in this guide.</span><span data-k="mustlearn">must learn</span>
  <span data-k="note1">Recipe note</span><span data-k="book1">Recipe book</span><span data-k="learnmap">learn the recipe</span><span data-k="nrec">{0} recipes</span><span data-k="nreno">{0} upgrades</span><span data-k="ntr">{0} traders</span><span data-k="offline">Works offline</span>
  <span data-k="tplan">Tenement plan</span><span data-k="ndone">{0} of {1} done</span><span data-k="bestnow">Best profit now</span><span data-k="avail">Available now</span><span data-k="planned">Planned</span><span data-k="locked">Locked</span><span data-k="onfail">On fail</span><span data-k="chipgo">Open the recipe: {0}</span><span data-k="chipuse">Use it in: {0}</span><span data-k="failx">Fail {0}%</span><span data-k="failbase">(base {0}%)</span><span data-k="machh">Machine</span><span data-k="machnote">Pick the machine you use for this recipe; the choice is saved for this recipe until you change it. Fail chance also uses your skill levels from ⚙ Settings. Shop stock changes from day to day.</span><span data-k="machc">Machine</span><span data-k="qualc">Machine quality</span><span data-k="failc">Fail chance</span><span data-k="buyc">Buy</span><span data-k="worldc">In the world</span><span data-k="notsold">not sold</span><span data-k="machmap">machine: shop or in the world</span><span data-k="andmore">+{0} more</span><span data-k="qspread">Item quality and price count in the game’s random spread of quality (±0.2 around the expected value, then kept between 0.05 and 2) as an average.</span><span data-k="iqual">Item quality {0} on average (price ×{1})</span><span data-k="iqualc">Item quality</span><span data-k="timec">Craft time</span><span data-k="machbarnote">Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.</span><span data-k="machnone">This workstation has only one machine.</span><span data-k="machown">{0} recipes have their own machine</span><span data-k="hclosed">day off</span><span data-k="h24">open 24 h</span><span data-k="hnone">no hours in the game files</span><span data-k="hcloses">closes at {0}</span><span data-k="hopens">opens at {0}</span><span data-k="hopensd">opens {0} at {1}</span><span data-k="hnever">never open</span><span data-k="hopen">Open</span><span data-k="hshut">Closed</span><span data-k="hcount">{0} of {1} open on {2} at {3}</span><span data-k="hnomatch">No shop or trader matches.</span><span data-k="hhead">Opening hours</span><span data-k="chipna">No recipe page for this item</span><span data-k="nomatch">No recipes match.</span><span data-k="kshown">{0} recipes unlocked at this level, best {1} shown</span><span data-k="kall">Show all</span><span data-k="knone">No crafts for this skill at this level.</span><span data-k="kcap">Level {0} is the cap: crafts give no more skill.</span><span data-k="kmore">{0} more recipes unlock at higher levels.</span><span data-k="vshown">{0} of {1} items shown</span><span data-k="vnone">No item matches.</span><span data-k="shshown">{0} of {1} perishables shown</span><span data-k="shownof">{0} of {1} shown</span><span data-k="mjobs">{0} work places in {1} kinds of job</span>
 </div>
@@ -1320,6 +1322,7 @@ const priceOv = load("prices", {});          // user-edited buy prices, OC
 const craft = load("craft", {});            // id -> {on, opt}
 // fail chance: the game's Recipe.CurrentFailChance (0.5.19) with your skill levels and machines; sober, no mushroom effects
 const SKILLS = D.skills || [], MACH = D.machines || [];     // [English key, display name, (machines: [[name, quality], ...])]
+const lrnSaved = load("learned", null); let LRN = lrnSaved ? new Set(lrnSaved) : null;
 const skl = load("skills", {}), mch = load("machines", {}); // English skill -> level 0..15; English station -> machine index
 const SK_EN = {}; SKILLS.forEach(s=>SK_EN[s[0]]=s[0]);   // keyed by the English name (r.sk0)
 const MA_ST = {}; MACH.forEach(m=>MA_ST[m[0]]=m);   // keyed by the English station name (r.st0)
@@ -1544,6 +1547,7 @@ const STATIONS = [...new Set(R.map(r=>r.st0))].sort((a,b)=>STL[a].localeCompare(
 const ownSt = () => new Set(STATIONS.filter(x=>own.has(x.id)).map(x=>x.s));
 function canMake(o){ // ticked workstations if any; otherwise: whole chain starts from shop-bought (or free) items
   if(o.est) return false;
+  if(LRN && o.r.req && !LRN.has(o.r.id)) return false;
   if(!own.size) return true;
   const have=ownSt(); return have.has(o.r.st0) && (o.steps||[]).every(s=>have.has(s.r.st0));
 }
@@ -3587,6 +3591,7 @@ function whyHtml(r){
   if(!WD) return ""; const RR=WD.rr;
   if(!wdSkR){ wdSkR=new Map(); if(SKD) for(const x of SKD.r) wdSkR.set(x[0],x); }
   const sk=wdSkR.get(r.id), hard=RR.hard.find(h=>h[0]===r.id), ms=sk?sk[3]:(hard?hard[3]:0), items=[], ls=LEARN[r.id]||[];
+  if(r.req && LRN) items.push(`<b>${esc(L(LRN.has(r.id)?"lrn_yes":"lrn_no"))}</b> ${LRN.has(r.id)?"✓":"✗"}`);
   items.push(r.req ? `<b>Must be learned.</b> The recipe stays hidden at its station until you have read the note, book or magazine that teaches it (see where to learn it above).` : `<b>No learning needed.</b> ${ls.some(e=>e[0]==="known")?"You know it from the start.":"It is listed at its station from the start."}`);
   items.push(ms>0 ? `<b>Minimum skill: ${esc(sk?skName(sk[1]):r.sk)} level ${ms}.</b> ${hard ? `This is a <b>hard minimum</b>: below it the recipe is greyed out and cannot be tried.` : `A soft limit: below it you can still try, but the fail chance climbs fast and the station works worse for each missing level. It is greyed out once the fail chance reaches 100%.`}` : `<b>No minimum skill.</b> Any level can try it; a higher level only lowers the fail chance.`);
   const sc=Object.entries(RR.req).filter(([c,m])=>m[r.st0]).map(([c])=>c), se=Object.entries(RR.exc).filter(([c,m])=>m[r.st0]).map(([c])=>c);
@@ -4274,6 +4279,42 @@ function lvPromo(){ const seen=load("liveSeen",false), x=load("livePromoX",false
   if($("liveNew")) $("liveNew").hidden=seen||LIVFULL; if($("livePromo")) $("livePromo").hidden=seen||x||LIVFULL||LIV.on; }
 lvPromo(); lvHud();
 if(LIVFULL){ document.body.classList.add("mapfull"); if(location.hash!=="#/map") location.hash="#/map"; }
+// ---------- load a save (Globals.tnmt): skills, learned recipes, inventory, money; read locally, never uploaded
+function saveParse(txt){
+  const d=JSON.parse(txt.replace(/^﻿/,"")); if(!d||!Array.isArray(d.Data)) throw 0;
+  const ids={}; (function walk(o){ if(o&&typeof o==="object"){ if(o.$id!=null) ids[o.$id]=o; for(const k in o) walk(o[k]); } })(d);
+  const R=x=>x&&x.$ref!=null?ids[x.$ref]:x, E={}; d.Data.forEach(e=>{ E[e.GUID]=R(e.Data); });
+  if(!E.PlayerStats&&!E.Inventory) throw 0;
+  const SKN=new Set(SKILLS.map(s=>s[0])), sk={};
+  ((E.PlayerStats||{}).Skills||[]).forEach(s=>{ if(SKN.has(s.Type)) sk[s.Type]=Math.min(15,Math.max(0,Math.round(s.Skill))); });
+  const lr=((E.RecipeController||{}).learnedRecipes||[]).map(x=>(R(x)||{}).ID).filter(x=>x!=null);
+  const iv={}; const add=(k,n)=>{ if(IT[k]&&n>0) iv[k]=Math.round(((iv[k]||0)+n)*100)/100; };
+  ["Inventory","Backpack","Rucksack","CoolerBag"].forEach(g=>{ const o=E[g]; if(!o) return;
+    [...(o._savingSlots||[]),...(o._savingCharacterSlots||[]),...(o.Slots||[])].forEach(s=>{ const st=R(s&&R(s.itemStack)); if(!st||!st.itemId) return; const n=st.itemAmount||1; add(st.itemId,n);
+      (st._meta||[]).forEach(m=>{ m=R(m); if(m&&m.liquidItem&&m.liquidAmount>0) add(m.liquidItem.ID, m.liquidAmount*n); }); }); });
+  const oc=(E.Money||{}).OCMoneyAmount;
+  return {who:d.CharacterName||"", date:(d.Date||"").slice(0,10), ver:d.ApplicationVersion||"", sk, lr, iv, oc};
+}
+function saveDialog(S){
+  let dl=$("saveDlg"); if(dl) dl.remove(); dl=document.createElement("dialog"); dl.id="saveDlg"; dl.className="sheet narrow"; dl.setAttribute("aria-labelledby","svH");
+  const row=(id,txt,on)=>`<label class="svrow"><input type="checkbox" data-sv="${id}" ${on?"checked":""}> ${esc(txt)}</label>`;
+  dl.innerHTML=`<div class="sh-head"><span class="t" id="svH">📂 ${esc(L("sv_head"))}</span><button type="button" class="iconbtn" data-close aria-label="✕">✕</button></div>
+    <div class="sh-body"><p class="note">${esc(L("sv_from",S.who,S.date,S.ver))}</p>
+    ${row("sk",L("sv_sk",Object.keys(S.sk).length),Object.keys(S.sk).length)}${row("lr",L("sv_lr",S.lr.length),S.lr.length)}${row("iv",L("sv_inv",Object.keys(S.iv).length),Object.keys(S.iv).length)}${S.oc!=null?row("oc",L("sv_money",fmt(S.oc)),1):""}
+    <div class="controls"><button type="button" class="btn primary" id="svApply">${esc(L("sv_apply"))}</button><button type="button" class="btn" data-close>${esc(L("sv_cancel"))}</button></div></div>`;
+  document.body.appendChild(dl);
+  dl.addEventListener("click",e=>{ if(e.target.closest("[data-close]")){ dl.close(); return; } if(!e.target.closest("#svApply")) return;
+    const on=k=>{ const c=dl.querySelector(`[data-sv="${k}"]`); return c&&c.checked; };
+    if(on("sk")){ for(const k in skl) delete skl[k]; Object.assign(skl,S.sk); store("skills",skl); refail(); renderSkills(); }
+    if(on("lr")){ LRN=new Set(S.lr); store("learned",S.lr); }
+    if(on("iv")){ for(const k in inv) delete inv[k]; Object.assign(inv,S.iv); invSave(); }
+    if(on("oc")){ dpLast.m=Math.round(S.oc); store("dayplan",dpLast); }
+    dl.close(); $("saveMsg").textContent=L("sv_done"); render(false); });
+  dl.showModal();
+}
+document.addEventListener("click",e=>{ if(e.target.closest("#saveLoad")) $("saveFile").click(); });
+document.addEventListener("change",e=>{ if(e.target.id!=="saveFile") return; const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  f.text().then(txt=>{ let S; try{ S=saveParse(txt); }catch(x){ $("saveMsg").textContent=L("sv_bad"); return; } $("saveMsg").textContent=""; saveDialog(S); }); });
 // ---------- tips for new visitors: a short tour on the first visit, then one tip per tab the first time it opens; "Skip all tips" ends them for good
 const TIPS = [
   {id:"nav", sel:"#nav", k:"tip_nav"},

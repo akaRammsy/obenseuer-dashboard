@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.8.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Load from a save (⚙ Settings, a player request): pick Globals.tnmt and the guide fills in your skills, learned recipes, inventory and money for the day plan. The file is read in your browser and never uploaded. With a save loaded, “only what I can make” also hides recipes you have not learned yet.",
+   "Live 1.0.1: fixed “Default constructor not found for type TimeAndDay” on newer game builds (player report). Download the Live zip again and rerun install.bat."
+  ],
+  "uk": [
+   "Завантаження зі збереження (⚙ Налаштування, прохання гравця): виберіть Globals.tnmt, і довідник заповнить ваші навички, вивчені рецепти, інвентар і гроші для плану на день. Файл читається у браузері й нікуди не надсилається. Якщо збереження завантажено, «лише те, що можу зробити» ховає й ще не вивчені рецепти.",
+   "Live 1.0.1: виправлено «Default constructor not found for type TimeAndDay» у новіших збірках гри (повідомлення гравця). Завантажте архів Live заново й ще раз запустіть install.bat."
+  ],
+  "fi": [
+   "Lataa tallennuksesta (⚙ Asetukset, pelaajan toive): valitse Globals.tnmt, niin opas täyttää taitosi, opitut reseptit, tavarat ja rahat päivän suunnitelmaan. Tiedosto luetaan selaimessa eikä sitä lähetetä minnekään. Kun tallennus on ladattu, ”vain mitä voin tehdä” piilottaa myös reseptit, joita et ole vielä oppinut.",
+   "Live 1.0.1: korjattu ”Default constructor not found for type TimeAndDay” uudemmissa peliversioissa (pelaajan ilmoitus). Lataa Live-zip uudelleen ja aja install.bat uudelleen."
+  ]
+ },
+ {
   "version": "2.7.0",
   "date": "2026-12-07",
   "game": "0.5.19",

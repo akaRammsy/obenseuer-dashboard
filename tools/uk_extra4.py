@@ -1,6 +1,28 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Fill in your skills, learned recipes, inventory and money from a save. Pick": "Заповніть навички, вивчені рецепти, інвентар і гроші зі збереження. Виберіть",
+"Globals.tnmt": "Globals.tnmt",
+"sheet narrow": "sheet narrow",
+"in %USERPROFILE%\\AppData\\LocalLow\\Loiste Interactive\\Obenseuer\\Saves, then your character and slot folder. The file is read in your browser and never uploaded.": "у %USERPROFILE%\\AppData\\LocalLow\\Loiste Interactive\\Obenseuer\\Saves, далі теку персонажа й слота. Файл читається у вашому браузері й нікуди не надсилається.",
+
+"Your save": "Ваше збереження",
+"Fill in your skills, learned recipes, inventory and money from a save. Pick ": "Заповніть навички, вивчені рецепти, інвентар і гроші зі збереження. Виберіть ",
+" in %USERPROFILE%\\AppData\\LocalLow\\Loiste Interactive\\Obenseuer\\Saves, then your character and slot folder. The file is read in your browser and never uploaded.": " у %USERPROFILE%\\AppData\\LocalLow\\Loiste Interactive\\Obenseuer\\Saves, далі тека персонажа й слота. Файл читається у вашому браузері й нікуди не надсилається.",
+"📂 Load from a save": "📂 Завантажити зі збереження",
+"This is not an Obenseuer Globals.tnmt save file.": "Це не файл збереження Obenseuer Globals.tnmt.",
+"{0} · saved {1} · game {2}": "{0} · збережено {1} · гра {2}",
+"Skills ({0})": "Навички ({0})",
+"Learned recipes ({0})": "Вивчені рецепти ({0})",
+"Inventory: {0} kinds of items (replaces your list)": "Інвентар: {0} видів предметів (замінить ваш список)",
+"Money for the day plan: {0} OC": "Гроші для плану на день: {0} OC",
+"Apply": "Застосувати",
+"Cancel": "Скасувати",
+"Loaded from your save.": "Завантажено з вашого збереження.",
+"Load from a save": "Завантажити зі збереження",
+"Your save: learned": "Ваше збереження: вивчено",
+"Your save: not learned yet": "Ваше збереження: ще не вивчено",
+
 "Language · Мова · Kieli": "Language · Мова · Kieli",
 "sheet narrow lpdlg": "sheet narrow lpdlg",
 
