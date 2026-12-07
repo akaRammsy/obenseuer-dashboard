@@ -1,5 +1,42 @@
 [
  {
+  "version": "2.1.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Live mode (new, optional): with the small Obenseuer Live plugin the dashboard follows your game — a “you are here” dot on the maps, the game clock for opening hours, and walking time to every shop with “open when you arrive” or “closes before you arrive”. Download and install guide behind the Live button (top right).",
+   "Second screen: a map-only window that follows you and lists the nearest shops; open it from the Map tab or the Live dialog.",
+   "Tidier top bar: Reset moved into ⚙ Settings, quieter buttons and language switch. Tabs start with the most used (Recipes, Resources, Map, Traders), which never fold into More; drag any tab to reorder.",
+   "Tips for new visitors: a short tour on the first visit and one tip per tab; “Skip all tips” turns them off in one click (bring them back in ⚙ Settings)."
+  ],
+  "uk": [
+   "Режим «Наживо» (новий, необов’язковий): з невеликим плагіном Obenseuer Live довідник стежить за вашою грою — позначка «ви тут» на картах, ігровий годинник для годин роботи й час дороги до кожної крамниці з позначкою «відчинено, коли дійдете» чи «зачиниться, поки дійдете». Завантаження й інструкція — за кнопкою «Наживо» (вгорі праворуч).",
+   "Другий екран: вікно лише з картою, що стежить за вами й показує найближчі крамниці; відкривається з вкладки «Карта» або з вікна «Наживо».",
+   "Охайніша верхня панель: «Скинути» перенесено в ⚙ Налаштування, кнопки й перемикач мови спокійніші. Вкладки починаються з найпотрібніших (Рецепти, Ресурси, Карта, Торговці), які ніколи не ховаються в «Ще»; будь-яку вкладку можна перетягнути.",
+   "Поради для нових відвідувачів: коротка екскурсія під час першого візиту й по одній пораді на вкладку; «Пропустити всі поради» вимикає їх одним кліком (повернути можна в ⚙ Налаштуваннях)."
+  ],
+  "fi": [
+   "Live-tila (uusi, valinnainen): pienen Obenseuer Live -lisäosan avulla kojelauta seuraa peliäsi — ”olet tässä” -piste kartoilla, pelin kello aukioloaikoihin ja kävelyaika jokaiseen kauppaan merkinnällä ”auki, kun saavut” tai ”sulkeutuu ennen kuin ehdit”. Lataus ja ohjeet Live-painikkeen takana (oikealla ylhäällä).",
+   "Toinen näyttö: pelkän kartan ikkuna, joka seuraa sinua ja listaa lähimmät kaupat; avaa se Kartta-välilehdeltä tai Live-ikkunasta.",
+   "Siistimpi yläpalkki: Nollaa siirtyi ⚙ Asetuksiin, painikkeet ja kielivalitsin ovat rauhallisempia. Välilehdet alkavat käytetyimmistä (Reseptit, Resurssit, Kartta, Kauppiaat), jotka eivät koskaan siirry Lisää-valikkoon; mitä tahansa välilehteä voi vetää uuteen paikkaan.",
+   "Vinkit uusille kävijöille: lyhyt esittely ensimmäisellä käynnillä ja yksi vinkki välilehteä kohden; ”Ohita kaikki vinkit” sammuttaa ne yhdellä napsautuksella (palauta ⚙ Asetuksista)."
+  ]
+ },
+ {
+  "version": "2.0.6",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Item pages: a map at the bottom shows every shop that sells or buys the item and where to gather it."
+  ],
+  "uk": [
+   "Сторінки предметів: карта внизу показує всі крамниці, що продають чи купують предмет, і де його зібрати."
+  ],
+  "fi": [
+   "Esinesivut: alareunan kartta näyttää kaikki kaupat, jotka myyvät tai ostavat esineen, ja mistä sitä voi kerätä."
+  ]
+ },
+ {
   "version": "2.0.5",
   "date": "2026-12-07",
   "game": "0.5.19",

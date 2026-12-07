@@ -564,3 +564,46 @@ h1,h2{overflow-wrap:anywhere;hyphens:auto}
 a.ilnk{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 a.ilnk:hover{color:var(--accent)}
 #ownHint:not([hidden]){display:block;margin:-6px 0 10px}
+/* Live mode (Obenseuer Live plugin) */
+#liveBtn .ldot{width:9px;height:9px;border-radius:50%;background:var(--ink3);display:inline-block}
+#liveBtn[data-st=wait] .ldot{background:#f59f00;animation:lvp 1.2s infinite}
+#liveBtn[data-st=ok] .ldot{background:#40c057}
+@keyframes lvp{50%{opacity:.3}}
+.gmbody{position:relative}
+.livehud{position:absolute;right:12px;top:12px;z-index:5;max-width:340px;background:rgba(17,17,17,.9);color:#eee;border:1px solid var(--line-s);border-radius:var(--r);padding:10px 12px;font-size:var(--fs-0)}
+.livehud .srcl{margin:4px 0 0}
+.eta{font-size:var(--fs-0);color:var(--ink2)}
+.eta.on{color:#40c057}.eta.off{color:#fa5252}
+.gmbar #gmLiveBtn{margin-left:auto}
+#liveDlg .sh-body{max-width:760px}
+body.mapfull .topbar,body.mapfull header,body.mapfull nav,body.mapfull footer,body.mapfull .disclaimer{display:none!important}
+body.mapfull #tab-map>.in>*:not(#gmWrap){display:none}
+body.mapfull #tab-map,body.mapfull #tab-map>.in{padding:0;margin:0;max-width:none}
+body.mapfull #gmWrap{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:50;padding:6px}
+body.mapfull .gmbody{flex:1;min-height:0}
+body.mapfull #gmap{height:100%!important}
+body.mapfull #gmPopWin{display:none}
+/* Header declutter 2026-12-07 (UX review): borderless icons, quiet language switch, Live label only when on */
+.tb-r{gap:4px;padding-left:12px;border-left:1px solid var(--line)}
+.tb-r .iconbtn{border-color:transparent;color:var(--ink2)}
+.tb-r .iconbtn:hover,.tb-r .iconbtn:focus-visible{border-color:var(--line-s);background:var(--surface2);color:var(--ink)}
+#setBtnTop{font-size:1.1rem}
+.langsw{border:0;margin-right:6px}
+.langsw b{background:transparent;color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
+.langsw a{color:var(--ink2)}
+.langsw>*+*{border-left:1px solid var(--line)}
+#liveBtn{padding:0 8px}
+#liveBtn[data-st=wait],#liveBtn[data-st=ok]{border-color:var(--line-s)}
+/* drag-and-drop tab order */
+.nav a[draggable=true]{cursor:pointer}
+body.tabdrag .nav a{cursor:grabbing}
+.nav a.dropb{box-shadow:inset 3px 0 0 var(--acc)}
+.nav a.dropa{box-shadow:inset -3px 0 0 var(--acc)}
+#navMoreBtn.dropa{box-shadow:inset -3px 0 0 var(--acc)}
+/* tips for new visitors */
+.tipbox{position:fixed;z-index:200;width:min(320px,92vw);background:var(--surface);color:var(--ink);border:1px solid var(--acc);border-radius:var(--r);padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:var(--fs-1)}
+.tipbox p{margin:0 0 10px}
+.tipbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tipbar .plain{color:var(--ink2);font-size:var(--fs-0)}
+.tiphl{outline:2px solid var(--acc)!important;outline-offset:3px;border-radius:var(--r)}
+@media (max-width:760px){#liveBtn[data-st=off]{display:none}.tb-r{border-left:0;padding-left:0}}

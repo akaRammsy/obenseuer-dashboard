@@ -747,6 +747,12 @@ for name, fn in SECTIONS.items():
     src = load(name)
     if fn is None or src is None: continue
     feat[name] = fn(src)
+# live mode: build index -> scene name (the Obenseuer Live plugin reports the active scene's index)
+_ln = os.path.join(HERE, '..', 'gamedata', 'LevelNames.bytes')
+if os.path.exists(_ln):
+    _b = open(_ln, 'rb').read(); _i, _n = 4, []
+    while _i < len(_b): _l = _b[_i]; _n.append(_b[_i + 1:_i + 1 + _l].decode('utf8')); _i += 1 + _l
+    feat['live'] = {'names': _n}
 D['feat'] = feat
 cl = os.path.join(HERE, 'changelog.json')   # dashboard versions, newest first; add an entry on every rebuild
 if os.path.exists(cl): D['changelog'] = json.load(open(cl, encoding='utf-8'))

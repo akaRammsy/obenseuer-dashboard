@@ -33,8 +33,8 @@
   <div class="navmore" id="navMore" hidden><button type="button" class="navmore-b" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">More <span aria-hidden="true">▾</span></button><div class="navmenu" id="navMenu" role="menu" aria-label="More sections" hidden></div></div>
   <div class="tb-r">
    <div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
-   <button type="button" class="iconbtn wide" id="setBtnTop" aria-haspopup="dialog" aria-controls="settings" title="Settings: prices, RM rate, workstations, skills"><span aria-hidden="true">⚙</span><span class="lbl">Settings</span></button>
-   <button type="button" class="iconbtn wide" id="resetBtn" aria-label="Reset everything to defaults" title="Reset everything to defaults"><span aria-hidden="true">↺</span><span class="lbl">Reset</span></button>
+   <button type="button" class="iconbtn wide" id="liveBtn" aria-haspopup="dialog" aria-controls="liveDlg" data-st="off" title="Live: sync with the running game"><span class="ldot" aria-hidden="true"></span><span class="lbl">Live</span></button>
+   <button type="button" class="iconbtn" id="setBtnTop" aria-haspopup="dialog" aria-controls="settings" aria-label="Settings: prices, RM rate, workstations, skills, reset" title="Settings: prices, RM rate, workstations, skills, reset">⚙</button>
    <button type="button" class="iconbtn" id="themeBtn" aria-label="Light theme" aria-pressed="false">☀</button>
   </div>
  </div>
@@ -499,10 +499,11 @@
   <p class="tagline">The game’s own maps with switchable layers. Tick a layer to draw it; your choices are remembered.</p>
   <div class="gmwrap" id="gmWrap">
    <div class="gmfind"><input type="search" id="gmFind" list="gmFindL" placeholder="Find a trader, shop or person on the map…" aria-label="Find on the map" autocomplete="off"><datalist id="gmFindL"></datalist><span class="note" id="gmFindSt" role="status"></span></div>
-   <div class="gmbar"><button type="button" class="btn" id="gmLayBtn" aria-expanded="true" aria-controls="gmPanel">☰ Layers <span class="cnt" id="gmLayCnt"></span></button><div class="tabs" id="gmTabs"></div></div>
+   <div class="gmbar"><button type="button" class="btn" id="gmLayBtn" aria-expanded="true" aria-controls="gmPanel">☰ Layers <span class="cnt" id="gmLayCnt"></span></button><div class="tabs" id="gmTabs"></div><button type="button" class="btn" id="gmLiveBtn" aria-haspopup="dialog" aria-controls="liveDlg">📡 Live</button><button type="button" class="btn" id="gmPopWin" title="Map-only window for a second screen">⧉ Second screen</button></div>
    <div class="gmbody">
     <div class="gmpanel" id="gmPanel" role="region" aria-label="Map layers"><div class="mlay" id="gmLegend"></div></div>
     <div id="gmap"></div>
+    <div class="livehud" id="liveHud" hidden></div>
    </div>
    <div class="status" id="gmStatus" role="status"></div>
   </div>
@@ -651,6 +652,7 @@
     <div id="prices"></div>
   </details></div>
  </div>
+ <p class="note" style="padding:0 16px">Tip: drag the tabs at the top to put the ones you use most first. <button type="button" class="plain" id="tabOrderReset" hidden>Restore the tab order</button> <button type="button" class="plain" id="tipsAgain">Show the tips again</button></p>
  <div class="sh-foot"><button type="button" class="plain" id="resetAll">Reset everything</button><button type="button" class="btn primary" data-close>Done</button></div>
 </dialog>
 
@@ -660,6 +662,38 @@
  <div class="sh-body" id="dBody"></div>
 </dialog>
 
+<dialog id="liveDlg" class="sheet" aria-labelledby="lvH">
+ <div class="sh-head"><span class="t" aria-hidden="true">Live</span><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></div>
+ <div class="sh-body">
+  <h2 id="lvH">Live: the dashboard follows your game</h2>
+  <p>With the small <b>Obenseuer Live</b> plugin, the dashboard knows where you are and what time it is in the game. Then it shows:</p>
+  <ul>
+   <li>a “you are here” dot on the maps, and a map that follows you;</li>
+   <li>the walking time to each shop, and whether it is still open when you get there;</li>
+   <li>opening hours set to the game clock, so “open now” really means now;</li>
+   <li>a map-only window you can put on a second screen while you play.</li>
+  </ul>
+  <p class="note">The plugin only reads. It changes nothing in the game or your saves, and it talks only to this computer (127.0.0.1). Nothing goes to the internet. Walking times are estimates in game minutes: a straight line plus a bit for streets.</p>
+  <h3 class="sh">1. Install (Windows, once)</h3>
+  <ol>
+   <li><a class="btn" href="obenseuer/live/Obenseuer-Live.zip" download>⬇ Download Obenseuer-Live.zip</a> <span class="muted">(0.7 MB, includes BepInEx 5)</span></li>
+   <li>Close the game. Unzip the file anywhere and double-click <b>install.bat</b>. It finds the game in Steam and adds the plugin.</li>
+   <li>Start the game through Steam.</li>
+  </ol>
+  <h3 class="sh">2. Connect</h3>
+  <label class="toggle"><input type="checkbox" id="liveOn"> Connect to the game</label>
+  <p class="status"><span id="liveSt" role="status"></span></p>
+  <p class="note">Chrome or Edge may ask whether this page may access devices on your local network: choose Allow, that is how it reads the plugin. If the website cannot connect, use the offline copy of the dashboard.</p>
+  <h3 class="sh">3. Second screen</h3>
+  <p><button type="button" class="btn" id="liveWin">⧉ Open the live map window</button> Drag it to your other monitor. It follows you and lists the nearest shops.</p>
+  <details><summary>More</summary>
+   <p>Port: <input type="number" id="livePort" min="1" max="65535" style="width:7em"> <span class="note">Change it only if you changed Port in the plugin’s config file (BepInEx/config/fan.obenseuer.live.cfg).</span></p>
+   <p class="note">To remove the plugin, run uninstall.bat from the same folder. BepInEx stays if other mods use it.</p>
+  </details>
+ </div>
+</dialog>
+
+<div class="tipbox" id="tipBox" role="dialog" aria-live="polite" hidden></div>
 <template id="tplProfit"><span class="tipw"><button type="button" class="tip" aria-label="How profit is calculated" aria-expanded="false" aria-describedby="tipProfit">ⓘ</button><span class="tipb" role="tooltip" id="tipProfit">Profit per batch = expected output × best trader price − ingredient cost (bottles and labels included).</span></span></template>
 <div class="toast" id="toast" role="status" hidden></div>
 <div hidden id="L">
@@ -683,6 +717,35 @@
  <span data-k="igosurv">See it in Survival</span>
  <span data-k="igomake">How to make it</span>
  <span data-k="iintro">Everything the game files say about this item. The links jump to the tab that covers each part.</span>
+ <span data-k="lvoff">Live is off.</span>
+ <span data-k="lvwait">Looking for the game… Is it running with the plugin installed?</span>
+ <span data-k="lvconn">Connected: {0}</span>
+ <span data-k="lvmin">≈{0} game min</span>
+ <span data-k="lvopen">open when you arrive</span>
+ <span data-k="lvlate">closes before you arrive</span>
+ <span data-k="lvshut">closed then</span>
+ <span data-k="lvother">on the other map</span>
+ <span data-k="lvinside">inside</span>
+ <span data-k="lvnear">Nearest shops</span>
+ <span data-k="lvme">You are here</span>
+ <span data-k="lvfollow">Follow me</span>
+ <span data-k="tipnext">Next tip</span>
+ <span data-k="tipok">Got it</span>
+ <span data-k="tipskip">Skip all tips</span>
+ <span data-k="tip_nav">The sections of the guide. The most useful come first; drag a tab to put your favourites first.</span>
+ <span data-k="tip_rq">Search a recipe, an ingredient or a workstation. The table shows profit per batch at your prices.</span>
+ <span data-k="tip_ronly">Tick this, then tick your workstations in ⚙ Settings, to see only what you can make right now.</span>
+ <span data-k="tip_rname">Click a recipe name for a step-by-step guide: what to buy, where, and a map.</span>
+ <span data-k="tip_set">Settings: your prices, the RM rate, your workstations and skills. Reset everything is in here too.</span>
+ <span data-k="tip_live">Optional: connect the dashboard to your running game for a “you are here” map and walking times to shops.</span>
+ <span data-k="tip_lang">Switch language: English, Ukrainian or Finnish.</span>
+ <span data-k="tip_sq">Type any item to see every way to get it. Click an underlined item name for its own page; 📍 shows a shop on the map.</span>
+ <span data-k="tip_map">Tick layers to show shops, loot, people, ore or door codes. Click a dot for details.</span>
+ <span data-k="tip_mapf">Type a trader, shop or person to jump straight to them.</span>
+ <span data-k="tip_tr">Every trader with prices, what they buy and sell, and opening hours.</span>
+ <span data-k="tip_cur">OC and RM are the two currencies. The converter uses your own RM rate.</span>
+ <span data-k="tip_ten">Plan your apartment upgrades. The cheapest one you can do next is marked.</span>
+ <span data-k="tip_hrs">Pick the in-game day and hour to see who is open. With Live on, it follows the game clock.</span>
  <span data-k="curtip">OC = Obenseuer Coin, RM = Real Money. Click for the converter.</span>
  <span data-k="cleared">Everything is back to the defaults: filters, settings, ticks, plans and price edits.</span><span data-k="resetq">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.</span><span data-k="undo">Undo</span><span data-k="result">Result</span><span data-k="buyw">Buy</span><span data-k="sellw">Sell</span><span data-k="harvest">Harvest {0} per plant</span><span data-k="regrow">then fruits again every {0} h</span><span data-k="dayonly">grows in daylight only</span>
  <span data-k="getanimal">Where to get one:</span><span data-k="noshop">not sold in shops; catch or breed one.</span><span data-k="axe">Slaughtering needs an axe.</span><span data-k="sellto">sell to</span><span data-k="nobuyer">no buyer in the game data</span><span data-k="learnh">Where to learn it</span><span data-k="known">Known from the start.</span>
@@ -1176,26 +1239,26 @@ function loadOL(cb){
 }
 let olMap=null, mapData=null, mapSel=null, lastPop=null, popRender=()=>{};
 let offmap={};
-function mapPoints(raw, outIds, extra){
+function mapPoints(raw, outIds, extra, all){   // all: every shop, not just the 3 best (item pages)
   offmap={};
   const pts={}, add=(m,xy,label,kind,line,tk)=>{ const key=m+":"+xy.join(","); const p=(pts[key] ||= {m,xy,label,buy:[],sell:[],gather:[],learn:[],mach:[],tr:[]}); p[kind].push(line); if(tk!=null && !p.tr.includes(tk)) p.tr.push(tk); };
   const addTrader=(k,kind,line)=>{ const locs=MAPLOC[TR[k].n]||(TR[k].scenes||[]).map(s=>SCENELOC[s]).filter(Boolean);
     if(!locs.length){ (offmap[TR[k].n] ||= {where:TR[k].loc,lines:[]}).lines.push((kind==="buy"?L("buyw"):L("sellw")).toLowerCase()+" "+line); return; }
     for(const [m,x,y,lab] of locs) add(m,[x,y],`${TR[k].n} — ${lab}`,kind,line,k); };
   for(const [id,q] of Object.entries(raw)){ const it=IT[id]; if(!it) continue;
-    const shops=(it.b||[]).map(([k,p])=>[k,rmTo(p,TR[k].bc)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    const shops=(it.b||[]).map(([k,p])=>[k,rmTo(p,TR[k].bc)]).sort((a,b)=>a[1]-b[1]).slice(0,all?99:3);
     for(const [k,v] of shops) addTrader(k,"buy",`${qtxt(+id,q)} ${it.nd||it.n} — ${fmt(v)} OC each`);
     const g=GATHERLOC[it.n]; if(g) for(const xy of g[1]) add(g[0],xy,g[2],"gather",it.n);
   }
   for(const id of outIds){ const it=IT[id]; if(!it) continue;
-    for(const [k,p] of (it.s||[]).slice(0,3)) addTrader(k,"sell",`${it.nd||it.n} — ${fmt(rmTo(p,TR[k].sc)*st.sellMod)} OC each`);
+    for(const [k,p] of (it.s||[]).slice(0,all?99:3)) addTrader(k,"sell",`${it.nd||it.n} — ${fmt(rmTo(p,TR[k].sc)*st.sellMod)} OC each`);
     if((it.c||[]).includes("Valuable")) add("town",[-32.6,-42.2],"Torsten (Gold Jewellery Store) — needs a certificate","sell",`${it.nd||it.n} — ${fmt(it.v*0.9/10)} RM × quality`);
   }
   for(const e of (extra||[])) add(e.m,e.xy,e.label,e.kind,e.line);
   return pts;
 }
-function drawMap(raw,outIds,extra){
-  const pts=mapPoints(raw,outIds,extra), n={town:0,mines:0};
+function drawMap(raw,outIds,extra,all){
+  const pts=mapPoints(raw,outIds,extra,all), n={town:0,mines:0};
   for(const p of Object.values(pts)) n[p.m]++;
   mapData=pts; mapSel = n.mines>n.town ? "mines" : "town";
   $("mapOff").innerHTML = Object.keys(offmap).length ? "<b>No map position:</b> "+Object.entries(offmap).map(([nm2,o])=>`${esc(nm2)} (${esc(o.where)}): ${o.lines.map(esc).join("; ")}`).join(" · ") : "";
@@ -1421,14 +1484,39 @@ $("nav").addEventListener("keydown", e=>{ const tabs=[...document.querySelectorA
   const j = e.key==="ArrowRight"?(i+1)%tabs.length : e.key==="ArrowLeft"?(i-1+tabs.length)%tabs.length : e.key==="Home"?0 : e.key==="End"?tabs.length-1 : -1;
   if(j<0) return; e.preventDefault(); tabs[j].focus(); location.hash=tabs[j].getAttribute("href"); });
 // top-bar sections: tabs that do not fit move into the "More" menu (priority+); the open tab always stays in the bar
+// ----- tab order: most-used first by default; drag a tab (or a "More" item) onto another tab to move it; remembered
+const TAB_DEF = ["recipes","sourcing","map","traders","money","tenement","survival","skills","quests","hours","animals","crime","about"], TAB_GS = new Set(["money","quests"]);
+function applyTabOrder(){
+  const nav=$("nav"), saved=load("taborder",null), ord=(Array.isArray(saved)?saved:[]).filter(t=>TAB_DEF.includes(t));
+  TAB_DEF.forEach(t=>{ if(!ord.includes(t)) ord.push(t); });
+  const custom=Array.isArray(saved) && saved.join()!==TAB_DEF.join();
+  ord.forEach(t=>{ const a=nav.querySelector(`a[data-tab="${t}"]`); if(a){ nav.appendChild(a); a.classList.toggle("gs", !custom && TAB_GS.has(t)); a.draggable=true; } });
+  const r=$("tabOrderReset"); if(r) r.hidden=!custom;
+}
+let tabDrag=null;
+const tabOf = a => a.dataset.tab || (a.getAttribute("href")||"").replace("#/","");
+document.addEventListener("dragstart", e=>{ const a=e.target.closest&&e.target.closest("#nav a, #navMenu a"); if(!a) return;
+  tabDrag=tabOf(a); e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",tabDrag); document.body.classList.add("tabdrag"); });
+document.addEventListener("dragend", ()=>{ tabDrag=null; document.body.classList.remove("tabdrag"); document.querySelectorAll(".dropb,.dropa").forEach(x=>x.classList.remove("dropb","dropa")); });
+document.addEventListener("dragover", e=>{ if(!tabDrag) return; const a=e.target.closest&&e.target.closest("#nav a, #navMoreBtn"); if(!a) return; e.preventDefault();
+  document.querySelectorAll(".dropb,.dropa").forEach(x=>x.classList.remove("dropb","dropa"));
+  if(a.id==="navMoreBtn") a.classList.add("dropa"); else { const r=a.getBoundingClientRect(); a.classList.add(e.clientX<r.left+r.width/2?"dropb":"dropa"); } });
+document.addEventListener("drop", e=>{ if(!tabDrag) return; const a=e.target.closest&&e.target.closest("#nav a, #navMoreBtn"); if(!a) return; e.preventDefault();
+  const nav=$("nav"), ord=[...nav.querySelectorAll("a")].map(tabOf).filter(t=>t!==tabDrag);
+  if(a.id==="navMoreBtn") ord.push(tabDrag);
+  else { const tgt=tabOf(a); if(tgt===tabDrag) return; const r=a.getBoundingClientRect(), i=ord.indexOf(tgt); ord.splice(e.clientX<r.left+r.width/2?i:i+1, 0, tabDrag); }
+  store("taborder", ord); applyTabOrder(); fitNav(); navMenu(false); });
+document.addEventListener("click", e=>{ if(e.target.closest("#tabOrderReset")){ store("taborder", null); applyTabOrder(); fitNav(); } });
+applyTabOrder();
 function fitNav(){
   const nav=$("nav"), more=$("navMore"), menu=$("navMenu"), as=[...nav.querySelectorAll("a")];
   as.forEach(a=>a.classList.remove("ov")); more.hidden=true;
   if(nav.scrollWidth<=nav.clientWidth+1){ menu.innerHTML=""; navMenu(false); return; }
   more.hidden=false;
   const gap=parseFloat(getComputedStyle(nav).columnGap)||0, w=as.map(a=>a.getBoundingClientRect().width+gap), sel=as.findIndex(a=>a.getAttribute("aria-selected")==="true");
-  let room=nav.clientWidth-(sel>=0?w[sel]:0), full=false;
-  as.forEach((a,i)=>{ if(i===sel) return; if(!full && w[i]<=room) room-=w[i]; else { full=true; a.classList.add("ov"); } });
+  const PIN=innerWidth>760?4:0;   // desktop: the first 4 tabs (in the user's order) never go into More
+  let room=nav.clientWidth-w.slice(0,PIN).reduce((x,y)=>x+y,0)-(sel>=PIN?w[sel]:0), full=false;
+  as.forEach((a,i)=>{ if(i<PIN||i===sel) return; if(!full && w[i]<=room) room-=w[i]; else { full=true; a.classList.add("ov"); } });
   const ov=as.filter(a=>a.classList.contains("ov"));
   menu.innerHTML=ov.map((a,i)=>`${i&&a.classList.contains("gs")?'<hr role="separator">':""}<a role="menuitem" tabindex="-1" href="${a.getAttribute("href")}">${a.innerHTML}</a>`).join("");
 }
@@ -2568,7 +2656,7 @@ function wMapLink(name){
 }
 // map links from item lists: one shop, or every shop that sells an item (on the map holding most of them)
 const shopLocs = k => (MAPLOC[TR[k].n]||(TR[k].scenes||[]).map(sc=>SCENELOC[sc]).filter(Boolean));
-const pinA = k => shopLocs(k).length ? ` <a class="lnk pin" href="#/map" data-shopmap="${k}" title="${esc(L("onmap"))}" aria-label="${esc(L("onmap"))}">📍</a>` : "";
+const pinA = k => shopLocs(k).length ? ` <a class="lnk pin" href="#/map" data-shopmap="${k}" title="${esc(L("onmap"))}" aria-label="${esc(L("onmap"))}">📍</a><span class="eta" data-tr="${k}"></span>` : "";
 const allPinA = ks => { ks=ks.filter(k=>shopLocs(k).length); return ks.length>1 ? `<a class="lnk" href="#/map" data-shopmap="${ks.join(",")}">📍 ${esc(L("allmap"))} (${ks.length})</a>` : ""; };
 document.addEventListener("click", e=>{ const a=e.target.closest("[data-shopmap]"); if(!a) return; e.preventDefault();
   const pts={}; for(const k of a.dataset.shopmap.split(",")) for(const [mp,x,y] of shopLocs(+k)) (pts[mp] ||= []).push([x,y]);
@@ -3034,7 +3122,11 @@ function renderItem(id){
   const card=finderCard(+id).replace(/^<div[^>]*><h3>[\s\S]*?<\/h3>/,"<div>");
   $("dBody").innerHTML = `<div class="dhead">${ico(+id,64)}<div><h2 id="dH" tabindex="-1">${esc(nm(id))}</h2><div class="facts">${facts}</div></div></div>
     <p class="note">${esc(L("iintro"))}</p><div class="igo">${go.join(" · ")}</div>
-    <div class="refgrid">${sellBox}${effBox}${qBox}</div>${card}`;
+    <div class="refgrid">${sellBox}${effBox}${qBox}</div>${card}
+    ${(it.b||it.s||GATHERLOC[it.n]) ? `<h3 class="sh">Map — where to buy and sell it</h3>
+    <div class="mlegend"><span><i style="background:#2f9e44"></i>buy it</span><span><i style="background:#e8590c"></i>sell it</span><span><i style="background:#7048e8"></i>both</span><span><i style="background:#a0712b"></i>gather for free</span></div>
+    <div class="tabs" id="mapTabs" style="margin-top:8px"></div><div id="rmap"></div><div class="note" id="mapOff"></div>` : ""}`;
+  if(it.b||it.s||GATHERLOC[it.n]) drawMap({[id]:1},[+id],[],true);
 }
 // "go to" links: fill the search box of the target tab, then let the hash change show it
 document.addEventListener("click", e=>{ const a=e.target.closest("[data-fill]"); if(!a) return; const [inp,tab]=a.dataset.fill.split(":"), i=$(inp); if(!i) return;
@@ -3246,6 +3338,142 @@ const edgeFade=()=>document.querySelectorAll(".tablewrap").forEach(w=>w.classLis
 let efq=0; const efs=()=>{ if(!efq) efq=setTimeout(()=>{ efq=0; edgeFade(); },80); };
 document.addEventListener("scroll",efs,true); window.addEventListener("resize",efs); window.addEventListener("hashchange",()=>setTimeout(efs,60));
 new MutationObserver(efs).observe($("dash"),{childList:true,subtree:true});
+// ---------- Live: sync with the running game through the Obenseuer Live plugin (http://127.0.0.1:<port>/live) ----------
+const LIVFULL = new URLSearchParams(location.search).get("view")==="livemap";   // second-screen window: map only
+const LIV = {on: LIVFULL || load("liveOn",false), port: load("livePort",8777), follow: LIVFULL || load("liveFollow",true), d:null, ok:false, where:null, lastOut:null, rate:4, base:null, busy:false};
+const LV_OUT = {"Open Sewer Tenement":"town", "Open Sewer Bazaar":"town", "Open Sewer Mines":"mines"};
+const LV_DAY = {monday:0, tuesday:1, wednesday:2, thursday:3, friday:4, saturday:5, sunday:6};
+const lvPlace = sc => !sc ? "" : sc.startsWith("Open Sewer ") ? ({"Open Sewer Tenement":"Residential district","Open Sewer Bazaar":"Bazaar streets","Open Sewer Mines":"Mines"})[sc]||sc
+  : sc.replace(/^Interior Bazaar /,"Bazaar: ").replace(/^Interior Mines /,"Mines: ").replace(/^Interior Tenement /,"Tenement: ").replace(/^Interior /,"");
+function lvScene(d){ const N=(FEAT.live&&FEAT.live.names)||[]; return N.includes(d.scene) ? d.scene : (N[d.idx]||d.scene||""); }
+function lvWhere(d){   // -> {m,x,y,inside,place} on the dashboard maps (outdoors: world x/z; indoors: the building's door)
+  const sc=lvScene(d), m=LV_OUT[sc];
+  if(m && d.pos){ const e=MAPS[m].extent, x=d.pos[0], y=d.pos[2];
+    if(x>=e[0]&&x<=e[2]&&y>=e[1]&&y<=e[3]){ LIV.lastOut={m,x,y}; return {m,x,y,inside:false,place:lvPlace(sc)}; } }
+  const door=SCENELOC[sc]; if(door) return {m:door[0],x:door[1],y:door[2],inside:true,place:lvPlace(sc)};
+  return LIV.lastOut ? Object.assign({},LIV.lastOut,{inside:true,place:lvPlace(sc),approx:true}) : {m:null,place:lvPlace(sc)};
+}
+function lvClock(d){   // in-game day index (0 = Monday) and decimal hour; also measures real seconds per game minute
+  const t=d.time; if(!t) return null;
+  const di = t.dn && LV_DAY[t.dn.toLowerCase()]!=null ? LV_DAY[t.dn.toLowerCase()] : ((t.wd%7)+7)%7, h=t.h+t.m/60, tot=t.day*1440+t.h*60+t.m;
+  if(!LIV.base || tot<LIV.base.tot || d.real<LIV.base.real) LIV.base={tot,real:d.real};
+  else { const dg=tot-LIV.base.tot, dr=d.real-LIV.base.real;
+    if(dr>15 && dg>0){ const r=dr/dg; if(r>0.5 && r<30) LIV.rate=LIV.rate*0.7+r*0.3; else LIV.base={tot,real:d.real}; LIV.base={tot,real:d.real}; } }
+  return {d:di,h};
+}
+function lvEta(k){   // trader k -> {min, txt, cls} or null
+  const w=LIV.where; if(!LIV.ok||!w||!w.m) return null;
+  const locs=shopLocs(k).filter(l=>l[0]===w.m); if(!locs.length) return shopLocs(k).length?{min:null,txt:L("lvother"),cls:"na"}:null;
+  const dist=Math.min(...locs.map(l=>Math.hypot(l[1]-w.x,l[2]-w.y)));
+  const sp=(LIV.d&&LIV.d.run>0)?LIV.d.run:5.5, min=Math.max(0,Math.round(dist*1.3/sp/LIV.rate));
+  const t=TR[k]; let h=hnow.h+(LIV.clk?LIV.clk.h%1:0)+min/60, d=hnow.d; while(h>=24){ h-=24; d=(d+1)%7; }
+  const eta=L("lvmin",min);
+  if(!t.hours) return {min,txt:eta,cls:"na"};
+  if(isOpen(t,d,Math.floor(h))) return {min,txt:`${eta} · ${L("lvopen")}`,cls:"on"};
+  if(isOpen(t,hnow.d,hnow.h)) return {min,txt:`${eta} · ${L("lvlate")}`,cls:"off"};
+  return {min,txt:`${eta} · ${L("lvshut")} (${hstate(t,d,Math.floor(h)).txt})`,cls:"off"};
+}
+let lvDotStyle=null;
+function lvDot(map, key){   // "you are here" on an OpenLayers map that shows map `key`
+  if(!map||!window.ol) return; let lay=map.__lv;
+  if(!lay){ lay=map.__lv=new ol.layer.Vector({source:new ol.source.Vector(),zIndex:999}); map.addLayer(lay);
+    lvDotStyle ||= [new ol.style.Style({image:new ol.style.Circle({radius:14,fill:new ol.style.Fill({color:"rgba(77,171,247,.25)"})})}),
+      new ol.style.Style({image:new ol.style.Circle({radius:7,fill:new ol.style.Fill({color:"#4dabf7"}),stroke:new ol.style.Stroke({color:"#fff",width:3})}),
+        text:new ol.style.Text({text:L("lvme"),offsetY:-20,font:"bold 12px system-ui,sans-serif",fill:new ol.style.Fill({color:"#fff"}),stroke:new ol.style.Stroke({color:"#000",width:3})})})]; }
+  const src=lay.getSource(), w=LIV.where; src.clear();
+  if(LIV.ok && w && w.m===key){ const f=new ol.Feature({geometry:new ol.geom.Point([w.x,w.y])}); f.setStyle(lvDotStyle); src.addFeature(f); }
+}
+function lvHud(){
+  const box=$("liveHud"); if(!box) return; const w=LIV.where;
+  if(!LIV.on){ box.hidden=true; return; } box.hidden=false;
+  if(!LIV.ok){ box.innerHTML=`<b>📡 ${esc(L("lvwait"))}</b>`; return; }
+  const time=`${DAYSL[hnow.d]} ${String(Math.floor(LIV.clk?LIV.clk.h:hnow.h)).padStart(2,"0")}:${String(Math.floor(((LIV.clk?LIV.clk.h:0)%1)*60)).padStart(2,"0")}`;
+  const near=[]; if(w&&w.m) TR.forEach((t,k)=>{ const e=lvEta(k); if(e&&e.min!=null) near.push({k,t,e}); });
+  near.sort((a,b)=>a.e.min-b.e.min);
+  box.innerHTML=`<div><b>${esc(time)}</b> · ${esc(gmN(w&&w.place||"?"))}${w&&w.inside?` <span class="muted">(${esc(L("lvinside"))})</span>`:""}</div>
+    <label class="toggle small"><input type="checkbox" id="lvFollow" ${LIV.follow?"checked":""}> ${esc(L("lvfollow"))}</label>
+    <div class="muted small" style="margin-top:6px">${esc(L("lvnear"))}</div><ul class="srcl">${near.slice(0,LIVFULL?10:6).map(x=>`<li><a class="lnk" href="#/map" data-shopmap="${x.k}">${esc(gmN(x.t.n))}</a> <span class="eta ${x.e.cls}">${esc(x.e.txt)}</span></li>`).join("")}</ul>`;
+}
+function lvApply(){
+  const b=$("liveBtn"); if(b) b.dataset.st = !LIV.on?"off":LIV.ok?"ok":"wait";
+  const s=$("liveSt"); if(s) s.textContent = !LIV.on?L("lvoff"):LIV.ok?L("lvconn",lvPlace(lvScene(LIV.d))):L("lvwait");
+  if(LIV.ok){ LIV.where=lvWhere(LIV.d); const c=lvClock(LIV.d); LIV.clk=c;
+    if(c && (c.d!==hnow.d || Math.floor(c.h)!==hnow.h)) setHnow(c.d, Math.floor(c.h)); }
+  document.querySelectorAll(".eta[data-tr]").forEach(el=>{ const e=LIV.on?lvEta(+el.dataset.tr):null, t=e?" "+e.txt:"", c="eta "+(e?e.cls:""); if(el.textContent!==t) el.textContent=t; if(el.className!==c) el.className=c; });
+  lvDot(gmMap, gmKey); lvDot(olMap, mapSel); lvHud();
+  const w=LIV.where;
+  if(LIV.ok && LIV.follow && w && w.m && curTab==="map" && gmMap){
+    if(w.m!==gmKey){ gmKey=w.m; gmTabs(); gmDraw(); }
+    else { const v=gmMap.getView(), c=v.getCenter(); if(!c || Math.hypot(c[0]-w.x,c[1]-w.y) > v.getResolution()*40) v.animate({center:[w.x,w.y],duration:300}); } }
+}
+async function lvTick(){
+  if(!LIV.on || LIV.busy) return; LIV.busy=true;
+  try{ const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),1500);
+    const r=await fetch(`http://127.0.0.1:${LIV.port}/live`,{cache:"no-store",signal:ctl.signal}); clearTimeout(tm);
+    const j=await r.json(); LIV.ok=!!j.ok; LIV.d=j.ok?j:null; }
+  catch(e){ LIV.ok=false; LIV.d=null; }
+  LIV.busy=false; lvApply();
+}
+setInterval(lvTick, 1000);
+document.addEventListener("click", e=>{
+  if(e.target.closest("#liveBtn, #gmLiveBtn")){ $("liveDlg").showModal(); lvApply(); }
+  else if(e.target.closest("#liveWin, #gmPopWin")) window.open(location.pathname+"?view=livemap#/map","obLiveMap","width=1280,height=860");
+});
+document.addEventListener("change", e=>{
+  if(e.target.id==="liveOn"){ LIV.on=e.target.checked; if(!LIVFULL) store("liveOn",LIV.on); if(!LIV.on){ LIV.ok=false; LIV.d=null; } lvApply(); lvTick(); }
+  else if(e.target.id==="livePort"){ const p=+e.target.value; if(p>0&&p<65536){ LIV.port=p; store("livePort",p); } }
+  else if(e.target.id==="lvFollow"){ LIV.follow=e.target.checked; if(!LIVFULL) store("liveFollow",LIV.follow); }
+});
+if($("liveOn")) $("liveOn").checked=LIV.on; if($("livePort")) $("livePort").value=LIV.port;
+if(LIVFULL){ document.body.classList.add("mapfull"); if(location.hash!=="#/map") location.hash="#/map"; }
+// ---------- tips for new visitors: a short tour on the first visit, then one tip per tab the first time it opens; "Skip all tips" ends them for good
+const TIPS = [
+  {id:"nav", sel:"#nav", k:"tip_nav"},
+  {id:"rq", tab:"recipes", sel:"#q", k:"tip_rq"},
+  {id:"ronly", tab:"recipes", sel:"#shopOnly", k:"tip_ronly"},
+  {id:"rname", tab:"recipes", sel:"#body a.nm", k:"tip_rname"},
+  {id:"set", sel:"#setBtnTop", k:"tip_set"},
+  {id:"live", sel:"#liveBtn", k:"tip_live"},
+  {id:"lang", sel:".tb-r .langsw", k:"tip_lang"},
+  {id:"sq", tab:"sourcing", sel:"#sq", k:"tip_sq"},
+  {id:"map", tab:"map", sel:"#gmLayBtn", k:"tip_map"},
+  {id:"mapf", tab:"map", sel:"#gmFind", k:"tip_mapf"},
+  {id:"tr", tab:"traders", sel:"#tbq", k:"tip_tr"},
+  {id:"cur", tab:"money", sel:"#curBox", k:"tip_cur"},
+  {id:"ten", tab:"tenement", sel:"#h-tenement", k:"tip_ten"},
+  {id:"hrs", tab:"hours", sel:"#hDay", k:"tip_hrs"}];
+const tipDone = new Set(load("tipsdone",[]));
+let tipQ=[], tipCur=null, tipHl=null;
+const tipVisible = el => { if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && !el.closest("[hidden]"); };
+function tipQueue(){   // tips due now: global ones, then the open tab's, skipping done and hidden ones
+  if(load("tipsoff",false) || LIVFULL || document.querySelector("dialog[open]")) return [];
+  return TIPS.filter(t=>!tipDone.has(t.id) && (!t.tab || t.tab===curTab) && tipVisible(document.querySelector(t.sel)));
+}
+function tipShow(){
+  const box=$("tipBox"); if(tipHl){ tipHl.classList.remove("tiphl"); tipHl=null; }
+  tipCur=tipQ.shift(); if(!tipCur){ box.hidden=true; return; }
+  const el=document.querySelector(tipCur.sel); if(!tipVisible(el)){ tipShow(); return; }
+  el.scrollIntoView({block:"nearest"}); el.classList.add("tiphl"); tipHl=el;
+  const left=tipQ.length;
+  box.innerHTML=`<p>${esc(L(tipCur.k))}</p><div class="tipbar"><button type="button" class="plain" id="tipSkip">${esc(L("tipskip"))}</button><button type="button" class="btn primary" id="tipNext">${esc(left?L("tipnext"):L("tipok"))}</button></div>`;
+  box.hidden=false;
+  const r=el.getBoundingClientRect(), bw=box.offsetWidth, bh=box.offsetHeight, vw=innerWidth, vh=innerHeight;
+  let top=r.bottom+10; if(top+bh>vh-8) top=Math.max(8,r.top-bh-10);
+  box.style.top=top+"px"; box.style.left=Math.min(Math.max(8,r.left+r.width/2-bw/2),vw-bw-8)+"px";
+  box.classList.toggle("up", top<r.top);
+  $("tipNext").focus({preventScroll:true});
+}
+function tipMark(){ if(tipCur){ tipDone.add(tipCur.id); store("tipsdone",[...tipDone]); } }
+function tipRun(){ if(!$("tipBox").hidden) return; tipQ=tipQueue(); if(tipQ.length) tipShow(); }
+document.addEventListener("click", e=>{
+  if(e.target.closest("#tipNext")){ tipMark(); tipShow(); }
+  else if(e.target.closest("#tipSkip")){ store("tipsoff",true); tipQ=[]; tipCur=null; tipShow(); }
+  else if(e.target.closest("#tipsAgain")){ store("tipsoff",false); store("tipsdone",[]); tipDone.clear(); const d=e.target.closest("dialog"); if(d) d.close(); setTimeout(tipRun,300); }
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("tipBox").hidden){ tipMark(); tipShow(); } });
+window.addEventListener("hashchange", ()=>{ if(!$("tipBox").hidden){ $("tipBox").hidden=true; if(tipHl){ tipHl.classList.remove("tiphl"); tipHl=null; } } setTimeout(tipRun,600); });
+window.addEventListener("resize", ()=>{ if(!$("tipBox").hidden && tipCur){ tipQ.unshift(tipCur); tipShow(); } });
+setTimeout(tipRun, 900);
 cvFromOC(); loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; uimRestore(); restoreLangPos();
 </script>
 </body>
