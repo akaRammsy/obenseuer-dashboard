@@ -771,6 +771,20 @@ body.mapfull .fab{display:none}
 .svrow{display:flex;gap:8px;align-items:center;margin:8px 0}
 #saveMsg{margin-left:8px}
 
+/* blueprint: game level icons on the drawing */
+.bpic{cursor:pointer}
+.bpic circle{fill:rgba(10,14,20,.78);stroke:#495057;stroke-width:3;transition:stroke .3s,fill .3s}
+.bpic image{transition:opacity .3s;opacity:.55}
+.bpic.s-done circle{stroke:#2f9e44;fill:rgba(47,158,68,.25)}.bpic.s-done image{opacity:1}
+.bpic.s-plan circle{stroke:#1c7ed6;fill:rgba(28,126,214,.28);stroke-dasharray:8 5}.bpic.s-plan image{opacity:.95}
+.bpic.s-avail circle{stroke:var(--acc)}
+.bpic .lvpill{fill:#495057}.bpic.s-done .lvpill{fill:#2f9e44}.bpic.s-plan .lvpill{fill:#1c7ed6}.bpic.s-avail .lvpill{fill:var(--acc)}
+.bpic text{font:700 13px var(--f-data);fill:#fff}
+.bpic:hover circle,.bpic:focus circle{stroke-width:5}
+.bpic.bump{animation:bpbump .5s ease-out}
+@keyframes bpbump{0%{transform-box:fill-box}40%{filter:drop-shadow(0 0 14px #fff)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.bpic.bump{animation:none}}
+
 </style>
 </head>
 <body>
@@ -854,7 +868,7 @@ body.mapfull .fab{display:none}
    <div class="bphead"><div class="tabs" id="bpTabs" role="group" aria-label="Blueprint view"></div><span class="bpleg"><i class="s-done"></i>Done <i class="s-plan"></i>Planned <i class="s-avail"></i>Available now <i class="s-lock"></i>Locked</span></div>
    <div class="bpwrap"><div class="bpstage" id="bpStage"><img id="bpImg" alt="" draggable="false"><svg id="bpSvg" viewBox="0 0 1024 830" aria-hidden="true"></svg></div>
    <div class="bpside" id="bpSide"></div></div>
-   <p class="note">The game’s own blueprint drawings. Click a floor in the building view, then click a level (I, II, III…) to plan it and the levels before it; the Plan ticks below follow. Click the highest planned level again to un-plan it. Mark finished upgrades as Done in the planner below.</p>
+   <p class="note">The game’s own blueprint drawings and upgrade icons; we placed the icons on the rooms for orientation. Click an icon to plan its next level. Click a floor in the building view, then click a level (I, II, III…) to plan it with everything it needs, other rows included; the Plan ticks below follow. Click the highest planned level again to un-plan it. Mark finished upgrades as Done in the planner below.</p>
   </section>
   <div class="tiles" id="rtiles"></div>
   <div class="controls">
@@ -3045,6 +3059,20 @@ const BPV = {
   yard:{img:"top_yard.png", k:"bpv_yard", g:["Courtyard","Sauna_and_pier"]}};
 // building view: floor bands on the front drawing (image pixels, 1024 × 830)
 const BPBANDS = [["roof",[462,20,100,96],"bpb_roof"],["apt",[112,118,800,480],"bpb_apt"],["first",[112,598,800,96],"bpb_first"],["base",[112,694,800,98],"bpb_base"]];
+// the game's own upgrade-level icons (level_*.png), placed on the drawings by us for orientation; each shows the level you reach with your Done + Plan ticks
+const BPI = {front:{Stairwell:[512,470],Elevator:[614,330],Facade:[800,450]},
+  apt:{Small_Walls:[190,330],Small_Kitchen:[415,262],Small_Bathroom:[322,345],Small_Heating:[190,482],Small_Water:[628,372],Small_Electricity:[512,440],Small_Balcony:[222,562],Large_Balcony_Back:[800,242]},
+  first:{Player_Extension_Front:[222,242],Player_Extension_Back:[800,562],Shop_Bathroom:[612,375]},
+  base:{Sauna:[150,165],Electricity:[135,318],Heating:[252,322],Shrooms:[210,482],Basement:[500,455],Workshop:[560,270],Water:[720,400],Mines:[445,676]},
+  roof:{Roof:[512,415]}, yard:{Courtyard:[300,690],Sauna_and_pier:[485,112]}};
+const BPLV = {Basement:["basement_",5],Electricity:[["electricity_0_off","electricity_1_shit","electricity_2_good","electricity_3_best"]],Heating:["heating_tenement_",3],
+  Water:[["plumbing_0_none","plumbing_1_dirty","plumbing_2_good","plumbing_3_best"]],Sauna:["sauna_",5],Workshop:["workshop_",4],Shrooms:["shrooms_",5],Mines:["mines_",4],
+  Small_Walls:["wall_",5],Small_Kitchen:["kitchen_",5],Small_Bathroom:["bathroom_",5],Small_Heating:["heat_",5],Small_Water:[["water_0_none","water_1_dirty","water_2_good","water_3_best"]],
+  Small_Electricity:[["electricity_apartment_0_off","electricity_apartment_1_on"]],Small_Balcony:["balcony_",5,1],Large_Balcony_Back:["balcony_",5,1],Stairwell:["stairs_",5],Elevator:["elevator_",2],
+  Facade:["facade_",5],Courtyard:["courtyard_",5],Sauna_and_pier:["sauna_",5],Shop_Bathroom:["bathroom_",5],Roof:["",3],Player_Extension_Front:["",3],Player_Extension_Back:["",3]};
+const bpLvImg = (g,n) => { const v=BPLV[g]||["",3]; const f=Array.isArray(v[0]) ? v[0][Math.min(n,v[0].length-1)] : v[0]+Math.min(v[1],Math.max(v[2]||0,n));
+  return (window.MAPDATA&&MAPDATA["bpl_"+f+".png"]) || BPF+"levels/"+f+".png"; };
+const bpLast = {};
 let bpView = load("bpview","front"); if(!BPV[bpView]) bpView="front";
 function bpState(ks){ const n=ks.length, d=ks.filter(k=>rDone[k]).length, p=ks.filter(k=>!rDone[k]&&rPlan[k]).length, a=ks.some(k=>avail(k));
   return {n,d,p,a,cls: n&&d===n?"done":p?"plan":a?"avail":"lock"}; }
@@ -3055,17 +3083,29 @@ function renderBP(){
   const V=BPV[bpView], src=BPF+V.img; $("bpImg").src=(window.MAPDATA&&MAPDATA["bp_"+V.img])||src; $("bpStage").dataset.v=bpView;
   $("bpSvg").innerHTML = bpView==="front" ? BPBANDS.map(([v,[x,y,w,h],k])=>{ const st=bpState(bpKeys(BPV[v].g));
       return `<g class="bpband s-${st.cls}" data-bpv="${v}" role="button"><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${v==="roof"?x+w+14:x+w/2}" y="${y+Math.min(h/2,60)+8}" text-anchor="${v==="roof"?"start":"middle"}">${esc(L(k))} · ${st.d}/${st.n}</text></g>`; }).join("") : "";
+  $("bpSvg").insertAdjacentHTML("beforeend", Object.entries(BPI[bpView]||{}).map(([g,[cx,cy]])=>{ const ks=bpKeys([g]); if(!ks.length) return "";
+    const d=ks.filter(k=>rDone[k]).length, p=ks.reduce((m,k,i)=>rPlan[k]&&!rDone[k]?i+1:m,0), lv=Math.max(d,p), cls=lv===0?(avail(ks[0])?"avail":"none"):d>=lv?"done":"plan";
+    const key=bpView+g, bump=bpLast[key]!=null&&bpLast[key]!==lv; bpLast[key]=lv; const x=RN[ks[0]], R=["","I","II","III","IV","V","VI"];
+    return `<g class="bpic s-${cls}${bump?" bump":""}" data-bpi="${g}" role="button" tabindex="0" transform="translate(${cx} ${cy})"><title>${esc(x.a)} · ${lv?esc(RN[ks[lv-1]].rk):"—"} (${esc(L(cls==="done"?"bp_isdone":cls==="plan"?"bp_unplan":"bp_doplan"))})</title>
+      <circle r="44"/><image href="${bpLvImg(g,lv)}" x="-34" y="-34" width="68" height="68" preserveAspectRatio="xMidYMid meet"/><rect class="lvpill" x="-22" y="34" width="44" height="18" rx="9"/><text y="48" text-anchor="middle">${lv?R[lv]:"0"}/${R[ks.length]}</text></g>`; }).join(""));
   const groups=[]; for(const g of V.g){ const ks=bpKeys([g]); if(ks.length) groups.push({g,ks,x:RN[ks[0]]}); }
   $("bpSide").innerHTML = `<h3>${esc(L(V.k))}</h3>` + groups.map(({g,ks,x})=>`<div class="bpg" data-bpg="${g}"><span class="bpn">${esc(x.a)}${x.apt?` <span class="muted">· ${esc(L("bpper"))}</span>`:""}</span><span class="bppips">${ks.map(k=>{ const c=rDone[k]?"done":rPlan[k]?"plan":avail(k)?"avail":"lock"; return `<button type="button" class="s-${c}" data-bpk="${k}" aria-pressed="${!!(rDone[k]||rPlan[k])}" title="${esc(RN[k].rk)} · ${esc(L(rDone[k]?"bp_isdone":rPlan[k]?"bp_unplan":"bp_doplan"))}">${esc(RN[k].rk.split(" - ")[0])}</button>`; }).join("")}</span></div>`).join("");
 }
 document.addEventListener("click", e=>{
+  const ic=e.target.closest("[data-bpi]"); if(ic){ const ks=bpKeys([ic.dataset.bpi]), d=ks.filter(k=>rDone[k]).length, p=ks.reduce((m,k,i)=>rPlan[k]&&!rDone[k]?i+1:m,0), lv=Math.max(d,p);
+    if(lv<ks.length){ const pip=document.querySelector(`[data-bpk="${ks[lv]}"]`); if(pip) pip.click(); }
+    else for(let j=ks.length-1;j>=d;j--){ const pip=document.querySelector(`[data-bpk="${ks[j]}"]`); if(pip&&rPlan[ks[j]]) pip.click(); }
+    const ni=document.querySelector(`[data-bpi="${ic.dataset.bpi}"]`); if(ni) ni.focus({preventScroll:true}); return; }
   const v=e.target.closest("[data-bpv]"); if(v){ bpView=v.dataset.bpv; store("bpview",bpView); renderBP(); return; }
   // a level pip plans that level and the ones before it (ticks "Plan" in the planner below, no scrolling); clicking the highest planned level again un-plans it and the ones after
   const p=e.target.closest("[data-bpk]"); if(!p) return;
   const k=+p.dataset.bpk; if(rDone[k]) return;
   const grp=p.closest("[data-bpg]"), ks=[...grp.querySelectorAll("[data-bpk]")].map(x=>+x.dataset.bpk), i=ks.indexOf(k);
   const top=rPlan[k] && !ks.slice(i+1).some(j=>rPlan[j]&&!rDone[j]);
-  if(top) ks.slice(i).forEach(j=>delete rPlan[j]); else ks.slice(0,i+1).forEach(j=>{ if(!rDone[j]) rPlan[j]=true; });
+  // planning pulls in every prerequisite (other rows too, e.g. Basement V needs Electricity II); un-planning also drops planned upgrades that needed it
+  const seen=new Set(), planDeep=j=>{ if(rDone[j]||seen.has(j)) return; seen.add(j); rPlan[j]=true; RN[j].pi.forEach(planDeep); };
+  const unplanDeep=j=>{ if(!rPlan[j]) return; delete rPlan[j]; RN.forEach((x,m)=>{ if(rPlan[m]&&!rDone[m]&&x.pi.includes(j)) unplanDeep(m); }); };
+  if(top) ks.slice(i).forEach(unplanDeep); else ks.slice(0,i+1).forEach(planDeep);
   store("rplan",rPlan); const y=window.scrollY; renderReno(); window.scrollTo(0,y);
   const nb=document.querySelector(`[data-bpk="${k}"]`); if(nb) nb.focus({preventScroll:true});
 });

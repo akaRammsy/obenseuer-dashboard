@@ -13,3 +13,9 @@ for o in UnityPy.load(D).objects:
     im = d.image
     if im.width > 1200: im = im.resize((im.width // 2, im.height // 2))
     im.save(os.path.join(OUT, d.m_Name[len('blueprint_'):] + '.png')); print(d.m_Name, im.size); want.discard(d.m_Name)
+# upgrade-level icons (level_sauna_3 ...) -> ../blueprint/levels/, shown on the drawings
+LV = os.path.join(OUT, 'levels'); os.makedirs(LV, exist_ok=True)
+for o in UnityPy.load(D).objects:
+    if o.type.name != 'Sprite': continue
+    n = o.peek_name()
+    if n and n.startswith('level_') and not n.startswith('level_size'): o.read().image.save(os.path.join(LV, n[6:] + '.png'))

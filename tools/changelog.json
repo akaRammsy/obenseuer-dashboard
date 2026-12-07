@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.8.2",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Tenement blueprint comes alive: the game's own upgrade icons now sit on the drawings and change as you plan (blue) or finish (green) each upgrade. Click an icon to plan its next level.",
+   "Tenement blueprint: clicking a level now also plans everything it needs in other rows (e.g. Basement V plans Electricity II), and un-planning drops planned upgrades that needed it."
+  ],
+  "uk": [
+   "Креслення будинку ожило: власні значки покращень гри тепер стоять на кресленнях і змінюються, коли ви плануєте (синій) чи завершуєте (зелений) покращення. Клацніть значок, щоб запланувати наступний рівень.",
+   "Креслення будинку: клацання рівня тепер планує й усе потрібне з інших рядків (напр. Підвал V планує Електрику II), а зняття плану прибирає заплановані покращення, яким він був потрібен."
+  ],
+  "fi": [
+   "Talon pohjapiirros herää eloon: pelin omat parannuskuvakkeet ovat nyt piirroksissa ja vaihtuvat, kun suunnittelet (sininen) tai viimeistelet (vihreä) parannuksen. Napsauta kuvaketta suunnitellaksesi seuraavan tason.",
+   "Talon pohjapiirros: tason napsautus suunnittelee nyt myös kaiken, mitä se vaatii muilta riveiltä (esim. Kellari V suunnittelee Sähköt II), ja suunnitelman poisto pudottaa sitä tarvinneet suunnitellut parannukset."
+  ]
+ },
+ {
   "version": "2.8.1",
   "date": "2026-12-07",
   "game": "0.5.19",

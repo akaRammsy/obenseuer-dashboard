@@ -37,6 +37,7 @@ for lang, f in PAGES.items():
 ico = {p: uri(p, 85) for p in sorted(icons)}
 maps = {f: uri('obenseuer/maps/' + f, 80) for f in os.listdir(os.path.join(OB, 'maps')) if f.endswith('.jpg')}
 maps.update({'bp_' + f: uri('obenseuer/blueprint/' + f, 80) for f in os.listdir(os.path.join(OB, 'blueprint')) if f.endswith('.png')})
+maps.update({'bpl_' + f: uri('obenseuer/blueprint/levels/' + f, 80) for f in os.listdir(os.path.join(OB, 'blueprint', 'levels')) if f.endswith('.png')})
 store = {'pages': pages, 'olcss': open(os.path.join(OB, 'lib', 'ol.css'), encoding='utf-8').read(),
          'oljs': open(os.path.join(OB, 'lib', 'ol.js'), encoding='utf-8').read(), 'font': uri('obenseuer/fonts/NotoSans-Bold.ttf')}
 J = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')

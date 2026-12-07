@@ -761,3 +761,17 @@ body.mapfull .fab{display:none}
 /* save import */
 .svrow{display:flex;gap:8px;align-items:center;margin:8px 0}
 #saveMsg{margin-left:8px}
+
+/* blueprint: game level icons on the drawing */
+.bpic{cursor:pointer}
+.bpic circle{fill:rgba(10,14,20,.78);stroke:#495057;stroke-width:3;transition:stroke .3s,fill .3s}
+.bpic image{transition:opacity .3s;opacity:.55}
+.bpic.s-done circle{stroke:#2f9e44;fill:rgba(47,158,68,.25)}.bpic.s-done image{opacity:1}
+.bpic.s-plan circle{stroke:#1c7ed6;fill:rgba(28,126,214,.28);stroke-dasharray:8 5}.bpic.s-plan image{opacity:.95}
+.bpic.s-avail circle{stroke:var(--acc)}
+.bpic .lvpill{fill:#495057}.bpic.s-done .lvpill{fill:#2f9e44}.bpic.s-plan .lvpill{fill:#1c7ed6}.bpic.s-avail .lvpill{fill:var(--acc)}
+.bpic text{font:700 13px var(--f-data);fill:#fff}
+.bpic:hover circle,.bpic:focus circle{stroke-width:5}
+.bpic.bump{animation:bpbump .5s ease-out}
+@keyframes bpbump{0%{transform-box:fill-box}40%{filter:drop-shadow(0 0 14px #fff)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.bpic.bump{animation:none}}
