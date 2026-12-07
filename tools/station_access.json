@@ -1,0 +1,384 @@
+{
+"acc": {
+"Open Sewer Tenement": [
+"out",
+""
+],
+"Interior Player Tenement": [
+"home",
+""
+],
+"Interior Tenement A": [
+"key",
+"Tenement B basement keys"
+],
+"Interior Tenement B": [
+"always",
+""
+],
+"Interior Tenement Deekula A": [
+"always",
+""
+],
+"Interior Tenement Deekula B": [
+"always",
+""
+],
+"Interior Tenement Deekula C": [
+"always",
+""
+],
+"Interior Tenement Deekula Mine Entrance": [
+"always",
+""
+],
+"Interior Tenement General Store": [
+"always",
+""
+],
+"Interior Tenement Pharmacy": [
+"always",
+""
+],
+"Interior Tenement Speakeasy": [
+"key",
+"Clocktower keys"
+],
+"Interior Tenement Kurahaara Home": [
+"pick",
+"lockpick 0.9"
+],
+"Interior Tenement Gatehouse": [
+"always",
+""
+],
+"Interior Tenement House1": [
+"key",
+"Pia's keys"
+],
+"Interior Tenement House4": [
+"key",
+"Small storage keys"
+],
+"Interior Tenement House5": [
+"script",
+""
+],
+"Interior Tenement LotShack1": [
+"always",
+""
+],
+"Interior Tenement LotShack2": [
+"pick",
+"lockpick 0.4"
+],
+"Interior Tenement LotShack3": [
+"always",
+""
+],
+"Interior Tenement Redemption Militia": [
+"always",
+""
+],
+"Interior Tenement Bus": [
+"always",
+""
+],
+"Interior Tenement Kolhola": [
+"always",
+""
+],
+"Interior Tenement Caravan": [
+"always",
+""
+],
+"Open Sewer Metro": [
+"always",
+""
+],
+"Interior City Gates": [
+"always",
+""
+],
+"Interior Bazaar Bank": [
+"always",
+""
+],
+"Interior Mines Shroom Farm Apartment": [
+"always",
+""
+],
+"Interior Mines Canteen": [
+"always",
+""
+],
+"Interior Mines Barrack Hotel": [
+"always",
+""
+],
+"Interior Mines OS Mining Services": [
+"always",
+""
+],
+"Interior Mines Management": [
+"always",
+""
+],
+"Interior Mines House": [
+"always",
+""
+],
+"Interior Mines Office": [
+"always",
+""
+],
+"Interior Mines Office Mini Hub": [
+"always",
+""
+],
+"Interior Mines Potato Mine": [
+"script",
+""
+],
+"Interior Mines Break Room": [
+"always",
+""
+],
+"Interior Mines Break Room 2": [
+"always",
+""
+],
+"Interior Mines Barrack House": [
+"pick",
+"lockpick 1.3"
+],
+"Interior Mines Barrack House 2": [
+"pick",
+"lockpick 1.2"
+],
+"Interior Mines Generator Hall": [
+"always",
+""
+],
+"Interior Bazaar Painting Shop": [
+"always",
+""
+],
+"Interior Bazaar Noodle Shop": [
+"always",
+""
+],
+"Interior Bazaar Slum Shack 1": [
+"always",
+""
+],
+"Interior Bazaar Slum Shack 2": [
+"always",
+""
+],
+"Interior Bazaar Slum Shack 3": [
+"pick",
+"lockpick 0.6"
+],
+"Interior Bazaar Slum Shack 4": [
+"always",
+""
+],
+"Interior Bazaar Slum Shack 5": [
+"always",
+""
+],
+"Interior Bazaar Slum Shack 6": [
+"always",
+""
+],
+"Interior Bazaar Slum Barrack House 1": [
+"pick",
+"lockpick 0.7"
+],
+"Interior Bazaar Slum Barrack House 2": [
+"always",
+""
+],
+"Interior Bazaar Slum Barrack House 3": [
+"pick",
+"lockpick 0.7"
+],
+"Interior Bazaar Welho": [
+"always",
+""
+],
+"Interior Bazaar Fungi Boutique": [
+"always",
+""
+],
+"Interior Bazaar Rob-in": [
+"always",
+""
+],
+"Interior Bazaar Engineer Office": [
+"always",
+""
+],
+"Interior Bazaar Internet Cafe": [
+"always",
+""
+],
+"Interior Bazaar Trash": [
+"always",
+""
+],
+"Interior Bazaar General Store": [
+"always",
+""
+],
+"Interior Bazaar House1": [
+"key",
+"Bazaar house keys"
+],
+"Interior Bazaar House2": [
+"pick",
+"lockpick 1.7"
+],
+"Interior Bazaar House3": [
+"pick",
+"lockpick 0.4"
+],
+"Interior Bazaar House4": [
+"always",
+""
+],
+"Interior Bazaar Slum Workshop": [
+"script",
+""
+],
+"Interior Bazaar Caravan House": [
+"pick",
+"lockpick 0.5"
+],
+"Interior Bazaar Metal Shop": [
+"always",
+""
+],
+"Interior Bazaar Inn": [
+"always",
+""
+],
+"Interior Bazaar Repair Shop": [
+"pick",
+"lockpick 1.0"
+],
+"Interior Bazaar Textile Mill": [
+"always",
+""
+],
+"Interior Bazaar Gold Shop": [
+"always",
+""
+],
+"Interior Bazaar Bromshop": [
+"pick",
+"lockpick 0.3"
+],
+"Interior Bazaar Alco": [
+"always",
+""
+],
+"Interior Bazaar Bakery": [
+"always",
+""
+],
+"Interior Bazaar O-Iron": [
+"always",
+""
+],
+"Interior Bazaar Electronics": [
+"always",
+""
+],
+"Interior Bazaar Mentti B": [
+"always",
+""
+],
+"Interior Bazaar Butchershop": [
+"always",
+""
+],
+"Interior Bazaar Mine": [
+"always",
+""
+],
+"Interior Bazaar Books": [
+"always",
+""
+],
+"Interior Bazaar Bar": [
+"always",
+""
+],
+"Interior Bazaar Gym": [
+"always",
+""
+],
+"Interior Bazaar Police and Jail": [
+"always",
+""
+],
+"Interior Bazaar Ankea": [
+"always",
+""
+],
+"Interior Bazaar Storage Building": [
+"pick",
+"lockpick 2.0"
+],
+"Interior Bazaar Restaurant": [
+"always",
+""
+],
+"Interior Bazaar Casino": [
+"always",
+""
+],
+"Open Sewer Mines": [
+"out",
+""
+],
+"Open Sewer Bazaar": [
+"out",
+""
+],
+"Interior Bazaar Mentti A": [
+"always",
+""
+],
+"Interior Bazaar Murju B": [
+"pick",
+"lockpick 1.7"
+],
+"Interior Bazaar Pontikka": [
+"always",
+""
+],
+"Interior Bazaar Clock Tower": [
+"always",
+""
+],
+"Interior Bazaar Mallment": [
+"always",
+""
+],
+"Interior Bazaar Power Company": [
+"script",
+""
+],
+"Interior Bazaar Murju A": [
+"always",
+""
+],
+"Interior Bazaar Chamber of Commerce": [
+"always",
+""
+]
+}
+}

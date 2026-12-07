@@ -34,6 +34,7 @@
   <div class="tb-r">
    <div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
    <button type="button" class="iconbtn wide" id="liveBtn" aria-haspopup="dialog" aria-controls="liveDlg" data-st="off" title="Live: sync with the running game"><span class="ldot" aria-hidden="true"></span><span class="lbl">Live</span><span class="lnew" id="liveNew" hidden>New</span></button>
+   <button type="button" class="iconbtn" id="helpBtn" aria-label="Help for this page" title="Help for this page">?</button>
    <button type="button" class="iconbtn" id="setBtnTop" aria-haspopup="dialog" aria-controls="settings" aria-label="Settings: prices, RM rate, workstations, skills, reset" title="Settings: prices, RM rate, workstations, skills, reset">⚙</button>
    <button type="button" class="iconbtn" id="themeBtn" aria-label="Light theme" aria-pressed="false">☀</button>
   </div>
@@ -553,6 +554,421 @@
   <div id="wtBody"></div>
  </div></section>
 
+ <!-- ===== Help centre ===== -->
+ <section class="page band" id="tab-help" role="tabpanel" aria-label="Help centre" hidden><div class="in help">
+  <p class="eyebrow">Help</p>
+  <h2>Help centre</h2>
+  <p class="lead">Short tours show you around a page. The guides below go deeper: what each page shows, how to do common things, the words it uses and the usual mistakes.</p>
+  <p class="hrow"><button type="button" class="btn primary" id="helpRestart">Restart all tips</button> <a class="lnk" href="#/help/general">The basics: tabs, settings, languages, Live mode</a></p>
+  <div class="hgrid">
+  <div class="hpick"><b>Recipes</b><span class="hbtns"><button type="button" class="btn small" data-tour="recipes">Start tour</button><a class="lnk" href="#/help/recipes">Guide</a><a class="lnk" href="#/recipes">Open page</a></span></div>
+  <div class="hpick"><b>Resources</b><span class="hbtns"><button type="button" class="btn small" data-tour="sourcing">Start tour</button><a class="lnk" href="#/help/sourcing">Guide</a><a class="lnk" href="#/sourcing">Open page</a></span></div>
+  <div class="hpick"><b>Map</b><span class="hbtns"><button type="button" class="btn small" data-tour="map">Start tour</button><a class="lnk" href="#/help/map">Guide</a><a class="lnk" href="#/map">Open page</a></span></div>
+  <div class="hpick"><b>Traders</b><span class="hbtns"><button type="button" class="btn small" data-tour="traders">Start tour</button><a class="lnk" href="#/help/traders">Guide</a><a class="lnk" href="#/traders">Open page</a></span></div>
+  <div class="hpick"><b>Money</b><span class="hbtns"><button type="button" class="btn small" data-tour="money">Start tour</button><a class="lnk" href="#/help/money">Guide</a><a class="lnk" href="#/money">Open page</a></span></div>
+  <div class="hpick"><b>Tenement</b><span class="hbtns"><button type="button" class="btn small" data-tour="tenement">Start tour</button><a class="lnk" href="#/help/tenement">Guide</a><a class="lnk" href="#/tenement">Open page</a></span></div>
+  <div class="hpick"><b>Survival</b><span class="hbtns"><a class="lnk" href="#/help/survival">Guide</a><a class="lnk" href="#/survival">Open page</a></span></div>
+  <div class="hpick"><b>Skills</b><span class="hbtns"><a class="lnk" href="#/help/skills">Guide</a><a class="lnk" href="#/skills">Open page</a></span></div>
+  <div class="hpick"><b>Quests</b><span class="hbtns"><a class="lnk" href="#/help/quests">Guide</a><a class="lnk" href="#/quests">Open page</a></span></div>
+  <div class="hpick"><b>Hours</b><span class="hbtns"><button type="button" class="btn small" data-tour="hours">Start tour</button><a class="lnk" href="#/help/hours">Guide</a><a class="lnk" href="#/hours">Open page</a></span></div>
+  <div class="hpick"><b>Animals</b><span class="hbtns"><a class="lnk" href="#/help/animals">Guide</a><a class="lnk" href="#/animals">Open page</a></span></div>
+  <div class="hpick"><b>Crime</b><span class="hbtns"><a class="lnk" href="#/help/crime">Guide</a><a class="lnk" href="#/crime">Open page</a></span></div>
+  <div class="hpick"><b>About</b><span class="hbtns"><a class="lnk" href="#/help/about">Guide</a><a class="lnk" href="#/about">Open page</a></span></div>
+  </div>
+  <div class="hdeep">
+<article class="hcard" id="h-general">
+ <h3>General</h3>
+ <p class="hlead">How the dashboard works everywhere: tabs, settings, language, item pages, map links, Live mode and tips.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A top bar with all pages as tabs. If they do not fit, the rest go into the “More” menu.</li>
+  <li>On the right: the language switch, the Live button, ⚙ Settings and a light or dark theme button.</li>
+  <li>Item names are underlined links. They open a page for that item: who buys it, how to make it, and a map.</li>
+  <li>A 📍 next to a shop name shows that shop on the map.</li>
+  <li>The “?” button opens the help for the page you are on.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Reorder tabs: drag a tab onto another tab, or onto “More” to move it into the menu. “Restore the tab order” in ⚙ Settings undoes it.</li>
+  <li>Set your own numbers: open ⚙ Settings and change prices, the RM rate, your workstations and your skills. “Reset everything” clears all ticks, plans and prices.</li>
+  <li>Change language: use the language links at the top right for English, Ukrainian or Finnish.</li>
+  <li>Use Live mode: click “Live”, install the small plugin once, start the game through Steam, then tick “Connect to the game”. You get a you-are-here dot, the game clock, walking time to shops, and a second-screen map.</li>
+  <li>Bring tips back: press “Restart all tips” at the top of this page. Each page card also has “Start tour”.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>OC</dt><dd>Obenseuer Coin, the everyday money.</dd>
+  <dt>RM</dt><dd>Real Money, the stronger currency. The rate in Settings is yours to change.</dd>
+  <dt>Live</dt><dd>An optional plugin that lets the dashboard read your running game. It only reads and talks only to your own computer.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Expecting Live mode to work without the plugin. Without it, the dashboard shows “Live is off”.</li>
+  <li>Forgetting that “Reset everything” also clears your ticks and plans. The colour theme stays.</li>
+  <li>Clicking “No more tips” by accident. It ends all tips until you press “Restart all tips” here or “Show the tips again” in Settings.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-recipes">
+ <h3>Recipes</h3>
+ <p class="hlead">Find what is worth crafting, with cost, sell price, fail chance and profit at your own prices.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A search box, a workstation list, category tabs and a sort menu.</li>
+  <li>Switches: “Show only what I can make” and “Sells for RM”. Buttons: “🛠 Machines” and “⚙ Settings”.</li>
+  <li>A table with Recipe, Ingredients, Makes, Sell each, Cost, Profit / batch, a profit-to-cost ratio column, Fail, Time and Profit / game hour.</li>
+  <li>An “est.” tag means the chain needs something no shop sells. It is costed at item value.</li>
+  <li>Tags such as “Needs certificate” and “Launders” show consequences.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Find the most profitable thing you can make now: tick your workstations in Settings, then turn on “Show only what I can make”, then sort by profit.</li>
+  <li>See the full guide for one recipe: click its name. You get what to buy, where, and a map.</li>
+  <li>Make fail chances match you: enter your skills in Settings under “My skills and machines”.</li>
+  <li>Use your own ingredient prices: edit them in Settings.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>est.</dt><dd>Estimated cost for items no shop sells.</dd>
+  <dt>Needs certificate</dt><dd>Torsten buys it only with a certificate.</dd>
+  <dt>Launders</dt><dd>The result loses its stolen or owned status.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Turning on “Show only what I can make” without ticking workstations. Then it shows only recipes that start from shop-bought items.</li>
+  <li>Trusting profit while “Count fail chance” is off in Settings.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-sourcing">
+ <h3>Resources</h3>
+ <p class="hlead">Find where to get any item: shops, crafting, gathering, farming and more.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A search box. Type an item and see every way to get it.</li>
+  <li>A table with Item, Value, Buy from, Sell to (best), Make it, Gather / other and Used in.</li>
+  <li>Filters: “Renovation materials only” and “Not sold in any shop”.</li>
+  <li>Reference tables below: storage, dismantling furniture, trees and wood, farming, ore and metal, distilling and brewing, containers, laundering stolen goods, furnace fuel and item ids.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Find where to buy or make an item: type its name in the search box.</li>
+  <li>See what is not sold anywhere: turn on “Not sold in any shop”.</li>
+  <li>Check a brewing or ore chain: scroll to “Distilling and brewing” or “Ore and metal chain” and read profit per batch.</li>
+  <li>Check how fast a crop grows: use the farming tables.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>Fail</dt><dd>The chance that a craft gives a failure result.</dd>
+  <dt>Spoil speed</dt><dd>How fast a packed item goes bad.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Treating grow times marked “est.” as timed in play. They were read from game files.</li>
+  <li>Forgetting that machines, fuel and power are not costed.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-map">
+ <h3>Map</h3>
+ <p class="hlead">The game’s own maps with layers for shops, loot, people, ore and door codes.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>Map buttons to switch between maps, such as the Residential and Bazaar map and the Mines.</li>
+  <li>A “☰ Layers” panel. Tick a layer to draw it. Your choices are remembered.</li>
+  <li>A search field to find a trader, shop or person on the map.</li>
+  <li>Buttons “📡 Live” and “⧉ Second screen”.</li>
+  <li>Below the map: a table of safe and door codes, notes that mention codes, and a table of key doors.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Show only what you need: open “☰ Layers” and tick the layers you want.</li>
+  <li>Jump to a place: type a trader, shop or person into the find box.</li>
+  <li>Read a code: reveal it in its row, or tick “Show codes”.</li>
+  <li>See where a key opens a door: search the key door table by key name or place.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>Reuse</dt><dd>A code used many times looks like a default shared by several safes. This is not confirmed.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Opening the code table if you want no spoilers. The codes stay hidden until you reveal them.</li>
+  <li>Looking for where a key is found. The files name the key a door needs, but not where the key lies.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-traders">
+ <h3>Traders</h3>
+ <p class="hlead">See every trader with their prices, what they buy and sell, cash and restocks.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A search box where you type an item and see who buys it.</li>
+  <li>A table with Trader, Where, Sells at, Buys at, Buys categories, Cash on hand, Restocks and Stolen goods.</li>
+  <li>A 📍 link by a shop that shows it on the map.</li>
+  <li>With Live on, an estimate of walking time to each shop.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Find the best buyer for an item: type the item name, such as meat or whiskey.</li>
+  <li>Find out where a trader is: click the 📍 link next to the name.</li>
+  <li>Sort the table: click a column title.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>Sells at</dt><dd>The price level when the trader sells to you.</dd>
+  <dt>Buys at</dt><dd>The share of an item’s value the trader pays you.</dd>
+  <dt>Cash on hand</dt><dd>How much money the trader has to pay you.</dd>
+  <dt>Restocks</dt><dd>How the trader’s stock and cash refill.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Selling a big batch to a trader with little cash. Check Cash on hand first.</li>
+  <li>Forgetting that RM traders show prices in RM.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-money">
+ <h3>Money</h3>
+ <p class="hlead">Understand the two currencies, exchange offices and banks, jobs and gambling.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>An OC ⇄ RM converter that uses your own RM rate.</li>
+  <li>A money-per-game-day estimate with inputs for crafting hours, job hours and planter slots.</li>
+  <li>Tables for exchange offices and banks, jobs, scratchcards and slot machines.</li>
+  <li>A table named “OC → RM: better than the exchange office”.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Convert money: use the OC ⇄ RM box and set your rate in Settings.</li>
+  <li>Compare income ideas: enter your hours and read the OC per game day column.</li>
+  <li>Find the best exchange office: compare the 1 OC gives and 1 RM gives columns.</li>
+  <li>Compare jobs: read Worth per hour.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>OC</dt><dd>Obenseuer Coin. Most shops and jobs use it.</dd>
+  <dt>RM</dt><dd>Real Money. Some traders, fees and quests ask for it. The market rate is about 1 RM = 10 OC.</dd>
+  <dt>est.</dt><dd>An estimate from other tabs, not measured income.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Treating the average prize of a scratchcard as normal luck. Rare big prizes pull it up, so a few cards usually lose.</li>
+  <li>Reading est. numbers as sure income.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-tenement">
+ <h3>Tenement</h3>
+ <p class="hlead">Plan the renovation of your tenement step by step, with costs, materials and rent.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>Progress tiles: Available now, Done, Planned and Locked.</li>
+  <li>Settings for the number of apartments and the difficulty: Default, Casual or Custom.</li>
+  <li>A table with Done and Plan boxes, Upgrade, Contractor, Needs first, Materials, Advance, Final, Total, Value added and Takes.</li>
+  <li>A shopping list for planned upgrades and a check named “Does the plan pay for itself”.</li>
+  <li>An electricity bill calculator, a generator calculator, and tables of tenants and rent.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Start a plan: set the difficulty of your save, then tick Done for upgrades you already have.</li>
+  <li>Pick your next steps: tick Plan, or press “Plan everything available now”.</li>
+  <li>Buy materials: read the shopping list.</li>
+  <li>Check your power bill: add appliances in the electricity calculator.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>Needs first</dt><dd>Upgrades to finish before this one. A red ✗ means not done yet.</dd>
+  <dt>cheapest next</dt><dd>The cheapest upgrade you can do right now.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Skipping the difficulty. It changes cost, materials, time and rent.</li>
+  <li>Expecting level V to be buyable. It has no price yet in version 0.5.19.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-survival">
+ <h3>Survival</h3>
+ <p class="hlead">Look up needs, food, drink, medicine, disease, radiation, mood and shelf life.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A table of how fast each need changes per game hour.</li>
+  <li>A table of food, drink, medicine and smokes with filters by type and effect.</li>
+  <li>Tables for fungal disease, doctors, radiation, addiction, mood, activities, beds, status bars, shelf life and sauna.</li>
+  <li>Calculators: radiation dose, addiction recovery, and shelf life by packaging.</li>
+  <li>Difficulty and start choices at the bottom.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Find food for an effect: pick a type and an effect filter in the item table.</li>
+  <li>Check a radiation dose: enter distance and hours stayed.</li>
+  <li>Plan quitting an addiction: set your level and how often you still use.</li>
+  <li>Check how long food keeps: pick the packaging and read Room, Fridge and Freezer.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>Mood</dt><dd>A minus number is better. It lifts your mood.</dd>
+  <dt>est.</dt><dd>Read from the game’s code and not checked in play. Treat as approximate.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Reading a positive mood number as good. It lowers mood.</li>
+  <li>Trusting the radiation calculator through walls. It ignores walls.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-skills">
+ <h3>Skills</h3>
+ <p class="hlead">See how skills grow, what a level gives, and which crafts level you fastest.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A “Best crafts for levelling a skill” table with fail chance now, craft time, skill per craft and game hours per level.</li>
+  <li>Inputs for “My level” and “Skip crafts under 1 game minute”.</li>
+  <li>A section “What a level changes” with an example of fail chance and quality by level.</li>
+  <li>Lockpicking by level and lock difficulty, and a list of skill books.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Level a skill fast: pick the skill, enter your level, and sort by game hours per level.</li>
+  <li>Hide quick crafts: turn on “Skip crafts under 1 game minute”.</li>
+  <li>Find a skill book: read the Skill books table for what it teaches and where it stops.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>Skill per craft</dt><dd>Skill points you gain from one craft.</dd>
+  <dt>Fail now</dt><dd>Your fail chance at your current level.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Forgetting that your level here is the same one as in Settings under “My skills”.</li>
+  <li>Expecting exact times. Craft times are read as game seconds and assume you are sober.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-quests">
+ <h3>Quests</h3>
+ <p class="hlead">Browse quests, achievements and people from the game files.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A search box and a list of quests with their steps in the order the game files store them.</li>
+  <li>An achievements table with Achievement, Game id, Target and Reward.</li>
+  <li>A people table with Name, Age, Job, Area, Opening hours and On the map.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Find a quest: type a word from it into the search box.</li>
+  <li>Check an achievement target: read the Target column.</li>
+  <li>Find a person: look in the People table and use the map link.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>order unknown</dt><dd>A step started by a game event the files do not show. Its place in the sequence is a guess.</dd>
+  <dt>Target</dt><dd>The progress the game counts to. 0 means a one-time event.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Looking for quest givers and rewards. They are not in the game’s quest data.</li>
+  <li>Reading ages such as 5000 or 9999 as real. They are placeholders.</li>
+  <li>Expecting real achievement names. They are made from the game’s ids.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-hours">
+ <h3>Hours</h3>
+ <p class="hlead">See which shops and traders are open at a chosen in-game day and time.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>Pickers for “In-game day” and “Time”, and a switch “Open now only”.</li>
+  <li>A table with Shop / trader, Where and Now.</li>
+  <li>A second table of timed places and events: gates, the bank, films, the jail routine, courses, jobs, timers and daily triggers.</li>
+  <li>With Live on, the time follows the game clock.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>See who is open: pick the day and time you have in the game.</li>
+  <li>Hide closed shops: turn on “Open now only”.</li>
+  <li>Check an event or gate: read the timed places table.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>closed</dt><dd>Shut that day.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Forgetting that the week starts on Monday.</li>
+  <li>Looking for vending machines or O-Market. They have no hours in the game files.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-animals">
+ <h3>Animals</h3>
+ <p class="hlead">Plan an animal farm and see what slaughtering gives.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A farm calculator with choices Cat, Chicken and Rat.</li>
+  <li>Inputs for small, medium and large cages, slots, days to grow one animal and upkeep per animal.</li>
+  <li>A “Buy the starting pair” input and a table of what you get from one animal.</li>
+  <li>A table of animal facts from the game files.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Set up your farm: count the brown slots in your cage and time one litter, then type them in.</li>
+  <li>Pick an animal: choose Cat, Chicken or Rat.</li>
+  <li>Value the output: read Qty, Each and Total for leather and meat.</li>
+ </ol>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Trusting the default numbers. Growth time and slots per cage are not in the game files, so the defaults are placeholders.</li>
+  <li>Forgetting that slaughtering needs an axe.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-crime">
+ <h3>Crime</h3>
+ <p class="hlead">Compare scam profit with the risk, check expensive goods, and see what an arrest costs.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A scam invoice calculator with letters per day, RM paid per letter, crime points, fine, bribe and bank freeze chance.</li>
+  <li>A table of expensive goods: how you get them, certificate cost, sell price and profit per batch.</li>
+  <li>A jail calculator and a table of what you can do in a cell.</li>
+  <li>A table of crime severity per place, and long-term consequences.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Compare scam choices: set your bounty limit and pick pay the fine, bribe or do not settle.</li>
+  <li>Compare jewellery routes: set the quality of your item and read profit per item.</li>
+  <li>Estimate a jail stay: enter crime points and times jailed before.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>player test</dt><dd>A number from one player’s report, not from game rules.</dd>
+  <dt>Certificate</dt><dd>Proof Torsten wants when he buys expensive goods.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Treating player test numbers as fact. The game has changed since.</li>
+  <li>Trusting jail formulas. They come from the game’s code and were not checked in play.</li>
+ </ul>
+</article>
+<article class="hcard" id="h-about">
+ <h3>About &amp; sources</h3>
+ <p class="hlead">Learn where the data comes from, how to read the numbers, and what is still unknown.</p>
+ <h4>What you see</h4>
+ <ul>
+  <li>A note that this is an unofficial fan-made guide, not linked to or approved by Loiste Interactive.</li>
+  <li>The game data version, 0.5.19.</li>
+  <li>A list of changes in game data since the previous version, and a changelog of this dashboard.</li>
+  <li>A “How to read this” list and “Known gaps and conflicts”.</li>
+  <li>A list of sources.</li>
+ </ul>
+ <h4>How to</h4>
+ <ol>
+  <li>Check how a number is made: read “How to read this”.</li>
+  <li>Check what is uncertain: read “Known gaps and conflicts”.</li>
+  <li>See what is new: read the changelog.</li>
+ </ol>
+ <h4>Words used here</h4>
+ <dl>
+  <dt>est.</dt><dd>Estimated, because the game files do not give the number.</dd>
+  <dt>player test</dt><dd>A number from one player’s report.</dd>
+ </dl>
+ <h4>Common mistakes</h4>
+ <ul>
+  <li>Treating the guide as official. It is fan-made.</li>
+  <li>Forgetting that data is for game version 0.5.19 and may change.</li>
+ </ul>
+</article>
+</div>
+ </div></section>
  <!-- ===== About ===== -->
  <section class="page band" id="tab-about" role="tabpanel" aria-labelledby="t-about" hidden><div class="in about" id="gaps">
   <p class="eyebrow">About</p>
@@ -653,7 +1069,7 @@
     <div id="prices"></div>
   </details></div>
  </div>
- <p class="note" style="padding:0 16px">Tip: drag the tabs at the top to put the ones you use most first. <button type="button" class="plain" id="tabOrderReset" hidden>Restore the tab order</button> <button type="button" class="plain" id="tipsAgain">Show the tips again</button></p>
+ <p class="note" style="padding:0 16px">Tip: drag the tabs at the top to put the ones you use most first. <button type="button" class="plain" id="tabOrderReset" hidden>Restore the tab order</button> <a class="plain" href="#/help">Help centre</a> <button type="button" class="plain" id="tipsAgain">Show the tips again</button></p>
  <div class="sh-foot"><button type="button" class="plain" id="resetAll">Reset everything</button><button type="button" class="btn primary" data-close>Done</button></div>
 </dialog>
 
@@ -739,6 +1155,29 @@
  <span data-k="tipskip">No more tips</span>
  <span data-k="tiph">Tip</span>
  <span data-k="tipback">Back</span>
+ <span data-k="stabout">About this station</span>
+ <span data-k="stqual">Quality</span>
+ <span data-k="stintro">A crafting station: where one already stands in the world, where to buy your own, and every recipe made on it.</span>
+ <span data-k="stall">All crafting stations on the map</span>
+ <span data-k="stmaph">Map — where it stands and where to buy it</span>
+ <span data-k="stbuyl">buy one</span>
+ <span data-k="ststandl">stands here</span>
+ <span data-k="ststand">Where one stands</span>
+ <span data-k="stbuy">Where to buy one</span>
+ <span data-k="strec">Recipes made on it</span>
+ <span data-k="stnone">None placed in the world.</span>
+ <span data-k="stnobuy">No shop sells it.</span>
+ <span data-k="staccnote">Access comes from the doors on the way in: “door open” means the building entrance is not locked. Many stations stand in other people’s flats and shops, and the files do not say whether you may use them.</span>
+ <span data-k="acc_out">in the open</span>
+ <span data-k="acc_always">door open</span>
+ <span data-k="acc_key">needs a key</span>
+ <span data-k="acc_pick">locked: lockpick</span>
+ <span data-k="acc_script">opened by the story</span>
+ <span data-k="acc_home">your home</span>
+ <span data-k="stopen">Only where the door is open</span>
+ <span data-k="mapst">Crafting stations</span>
+ <span data-k="mappin">Pin the map</span>
+ <span data-k="tipmore">More about this page</span>
  <span data-k="tipend">End tour</span>
  <span data-k="tip_nav">The sections of the guide. The most useful come first; drag a tab to put your favourites first.</span>
  <span data-k="tip_rq">Search a recipe, an ingredient or a workstation. The table shows profit per batch at your prices.</span>
@@ -1292,7 +1731,7 @@ function showMap(){
     const layers=[];
     layers.push(new ol.layer.Image({source:new ol.source.ImageStatic({url:FS+M.img,projection:proj,imageExtent:M.extent})}));
     const src=new ol.source.Vector();
-    const COL={buy:"#2f9e44",sell:"#e8590c",both:"#7048e8",gather:"#a0712b",learn:"#1c7ed6",mach:"#d6336c"};
+    const COL={buy:"#2f9e44",sell:"#e8590c",both:"#7048e8",gather:"#a0712b",learn:"#1c7ed6",mach:"#ff6b6b"};
     for(const p of Object.values(mapData)) if(p.m===mapSel){
       const kind = p.mach.length&&!p.buy.length&&!p.sell.length?"mach":p.learn.length&&!p.buy.length&&!p.sell.length?"learn":p.gather.length&&!p.buy.length&&!p.sell.length?"gather":p.buy.length&&p.sell.length?"both":p.buy.length?"buy":"sell";
       const f=new ol.Feature({geometry:new ol.geom.Point(p.xy)}); f.set("p",p);
@@ -1374,7 +1813,7 @@ function machHtml(r){
   const rows=m[2].map(e=>{ const k=mkey(e), info=MI[e[2]]||{}, on=k===cur;
     const buy=(info.buy||[]).map(mprice).join("; "), shops=[...new Set((info.shops||[]).map(s=>s[0]))].join(", ");
     const wl=(info.world||[]).slice().sort((a,b)=>b[1]-a[1]), world=wl.slice(0,6).map(w=>pl(w[0])+(w[1]>1?" ×"+w[1]:"")).join(", ")+(wl.length>6?" "+L("andmore",wl.length-6):"");
-    return `<tr${on?' class="sel"':""}><td><label class="ck"><input type="radio" name="rm${r.id}" data-rmach="${r.id}" value="${esc(k)}" ${on?"checked":""}> ${esc(e[0])}</label></td><td class="n">×${NF[2].format(e[1])}</td><td class="n">${Math.round(failOf(r,e)*100)}%</td><td class="n">${r.tb?tfmt(timeOf(r,e)):"—"}</td>${hasQ(r)?`<td class="n">${NF[2].format(qmean(qualOf(r,e)))} <span class="note">×${NF[2].format(qmul(qualOf(r,e)))}</span></td>`:""}<td>${buy?esc(buy)+(shops?` <span class="note">(${esc(shops)})</span>`:""):`<span class="muted">${esc(L("notsold"))}</span>`}</td><td>${world?esc(world):"—"}</td></tr>`; }).join("");
+    return `<tr${on?' class="sel"':""}><td><label class="ck"><input type="radio" name="rm${r.id}" data-rmach="${r.id}" value="${esc(k)}" ${on?"checked":""}> ${esc(e[0])}</label> <a class="lnk" href="#/m/${e[2]}" title="${esc(L("stabout"))}" aria-label="${esc(L("stabout"))}">ⓘ</a></td><td class="n">×${NF[2].format(e[1])}</td><td class="n">${Math.round(failOf(r,e)*100)}%</td><td class="n">${r.tb?tfmt(timeOf(r,e)):"—"}</td>${hasQ(r)?`<td class="n">${NF[2].format(qmean(qualOf(r,e)))} <span class="note">×${NF[2].format(qmul(qualOf(r,e)))}</span></td>`:""}<td>${buy?esc(buy)+(shops?` <span class="note">(${esc(shops)})</span>`:""):`<span class="muted">${esc(L("notsold"))}</span>`}</td><td>${world?esc(world):"—"}</td></tr>`; }).join("");
   return `<h3 class="sh">${esc(L("machh"))}</h3><p class="note">${esc(L("machnote"))}</p>
     <div class="tablewrap"><table class="qt cards mtab"><thead><tr><th>${esc(L("machc"))}</th><th class="n">${esc(L("qualc"))}</th><th class="n">${esc(L("failc"))}</th><th class="n">${esc(L("timec"))}</th>${hasQ(r)?`<th class="n">${esc(L("iqualc"))}</th>`:""}<th>${esc(L("buyc"))}</th><th>${esc(L("worldc"))}</th></tr></thead><tbody>${rows}</tbody></table></div>${hasQ(r)?`<p class="note">${esc(L("qspread"))}</p>`:""}`;
 }
@@ -1442,7 +1881,7 @@ function renderDetail(rid){
         return `<h3 class="sh">What you can make from ${esc(nm(k))} next</h3>${head}
           <p class="note">Each step is valued at what its products are worth if you then take their best route (up to 3 steps deep), minus the other ingredients it needs. Machine time, fuel and your own time are not costed — the per-hour figure helps judge that.</p>${followHtml(k)}`; }).join(""); })()}
     <h3 class="sh">Map — where to buy and sell</h3>
-    <div class="mlegend"><span><i style="background:#2f9e44"></i>buy ingredients</span><span><i style="background:#e8590c"></i>sell the product</span><span><i style="background:#7048e8"></i>both</span><span><i style="background:#a0712b"></i>gather for free</span><span><i style="background:#1c7ed6"></i>${esc(L("learnmap"))}</span><span><i style="background:#d6336c"></i>${esc(L("machmap"))}</span><span>Click a dot for items and prices. Cheapest 3 shops per ingredient, best 3 buyers per product. Switch between the Residential + Bazaar map and the Mines map; the count shows how many places are on each.</span></div>
+    <div class="mlegend"><span><i style="background:#2f9e44"></i>buy ingredients</span><span><i style="background:#e8590c"></i>sell the product</span><span><i style="background:#7048e8"></i>both</span><span><i style="background:#a0712b"></i>gather for free</span><span><i style="background:#1c7ed6"></i>${esc(L("learnmap"))}</span><span><i style="background:#ff6b6b"></i>${esc(L("machmap"))}</span><span>Click a dot for items and prices. Cheapest 3 shops per ingredient, best 3 buyers per product. Switch between the Residential + Bazaar map and the Mines map; the count shows how many places are on each.</span></div>
     <div class="tabs" id="mapTabs" style="margin-top:8px"></div>
     <div id="rmap"></div>
     <div class="note" id="mapOff"></div>
@@ -1450,6 +1889,7 @@ function renderDetail(rid){
     <div class="prog"><span>${nd} of ${allSteps.length} done</span><div class="bar"><i class="pos" style="width:${nd/allSteps.length*100}%"></i></div></div>
     <ol class="steps">${allSteps.map((s,i)=>`<li class="step${done[i]?" done":""}"><label class="ck"><input type="checkbox" data-step="${rid}:${i}" ${done[i]?"checked":""}>${i+1}</label>
       <div class="mc">${ico(s.ic,20)}${esc(s.mc)}</div><div class="bd"><div class="tt">${esc(s.t)}</div><div class="tx">${esc(s.b)}</div></div></li>`).join("")}</ol>`;
+  dMapLift(".calc");
   const outIds=[...new Set(r.o.map(x=>x[0]).filter(k=>!r.i.some(y=>y[0]===k)))];
   const extra=[];
   if((r.risk||[]).includes("fraud")) extra.push({m:"town",xy:[14.9,10.6],label:"Mailbox — send the letters",kind:"sell",line:"Scam invoices go here"},{m:"town",xy:[12.4,11.9],label:"ATM booth — payouts arrive in your bank",kind:"sell",line:"Withdraw RM"});
@@ -1458,7 +1898,7 @@ function renderDetail(rid){
   const raw2=Object.assign({},raw); for(const id of lp.mags) if(!(id in raw2)) raw2[id]=1;
   drawMap(raw2,outIds,extra);
 }
-const TABS=["recipes","sourcing","traders","money","skills","tenement","animals","survival","map","quests","hours","crime","about"];
+const TABS=["recipes","sourcing","traders","money","skills","tenement","animals","survival","map","quests","hours","crime","about","help"];
 const LEGACY={quests:"quests",map:"map",hours:"hours",skills:"skills",survival:"survival",money:"money",tbl:"recipes",gaps:"about",tenement:"tenement",animals:"animals",crime:"crime",sourcing:"sourcing",traders:"traders"};
 let curTab=load("tab","recipes"), opener=null, curRid=null, pushedPanel=false, prevHash=location.hash, booted=false;
 if(!TABS.includes(curTab)) curTab="recipes";
@@ -1470,11 +1910,15 @@ function showTab(t){
 }
 function applyRoute(){
   const h=location.hash, m=h.match(/^#\/r\/(-?\d+)$/);
-  if(m){ if(!/^#\/[ri]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(m[1]); return; }
+  if(m){ if(!/^#\/[rim]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(m[1]); return; }
+  const mm=h.match(/^#\/m\/(\d+)$/);
+  if(mm){ if(!/^#\/[rim]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(mm[1], "m"); return; }
   const mi=h.match(/^#\/i\/(\d+)$/);
-  if(mi){ if(!/^#\/[ri]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(mi[1], true); return; }
+  if(mi){ if(!/^#\/[rim]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(mi[1], true); return; }
   prevHash=h;
   if($("detail").open){ $("detail").close(); }
+  const hp=h.match(/^#\/help\/(\w+)$/);
+  if(hp){ showTab("help"); const go=()=>{ const a=$("h-"+hp[1]); if(!a || location.hash!==h) return; a.scrollIntoView({block:"start"}); a.classList.add("hflash"); setTimeout(()=>a.classList.remove("hflash"),1600); }; setTimeout(go,60); if(!booted) setTimeout(go,700); return; }
   const t=(h.match(/^#\/(\w+)$/)||[])[1] || LEGACY[h.slice(1)] || curTab;
   const changed=t!==curTab;
   showTab(TABS.includes(t)?t:"recipes");
@@ -1483,13 +1927,13 @@ function applyRoute(){
 function openDetail(rid, item){
   if(!$("detail").open){ opener=document.activeElement;
     if(matchMedia("(min-width:1280px)").matches){ $("detail").show(); document.body.classList.add("split"); } else $("detail").showModal(); }
-  curRid=item?null:rid; if(item) renderItem(rid); else renderDetail(rid); $("dBody").scrollTop=0;
+  curRid=item?null:rid; if(item==="m") renderMach(+rid); else if(item) renderItem(rid); else renderDetail(rid); $("dBody").scrollTop=0;
   document.querySelectorAll("#body tr").forEach(tr=>{ const a=tr.querySelector("a.nm"); tr.classList.toggle("sel", !!a && a.getAttribute("href")==="#/r/"+rid); });
   const hh=$("dH"); if(hh) hh.focus({preventScroll:true});
 }
 $("detail").addEventListener("close", ()=>{
   document.body.classList.remove("split"); document.querySelectorAll("#body tr.sel").forEach(x=>x.classList.remove("sel"));
-  if(/^#\/[ri]\//.test(location.hash)){ if(pushedPanel){ pushedPanel=false; history.back(); } else history.replaceState(null,"","#/"+curTab); prevHash="#/"+curTab; }
+  if(/^#\/[rim]\//.test(location.hash)){ if(pushedPanel){ pushedPanel=false; history.back(); } else history.replaceState(null,"","#/"+curTab); prevHash="#/"+curTab; }
   let f=opener && opener.isConnected ? opener : document.querySelector(`#body a[href="#/r/${curRid}"]`);
   if(f) f.focus({preventScroll:false});
   curRid=null;
@@ -1580,7 +2024,7 @@ function applyLangView(){
 }
 function switchLang(href){
   saveLangView();
-  if(/^#\/[ri]\//.test(location.hash)){ location.href=href+location.hash; return; }
+  if(/^#\/[rim]\//.test(location.hash)){ location.href=href+location.hash; return; }
   const marks=[...document.querySelectorAll("#tab-"+curTab+" :is(h2,h3,.panel,.tiles,.refgrid)")];
   let anchor=null, off=window.scrollY;
   marks.forEach((el,i)=>{ const top=el.getBoundingClientRect().top; if(top<=4){ anchor=i; off=-top; } });
@@ -1589,7 +2033,7 @@ function switchLang(href){
 }
 function restoreLangPos(){
   let s=null; try{ s=JSON.parse(localStorage.getItem("ob-langpos")); localStorage.removeItem("ob-langpos"); }catch(e){}
-  if(!s || Date.now()-s.t>15000 || /^#\/[ri]\//.test(location.hash) || s.tab!==curTab) return;
+  if(!s || Date.now()-s.t>15000 || /^#\/[rim]\//.test(location.hash) || s.tab!==curTab) return;
   const marks=[...document.querySelectorAll("#tab-"+curTab+" :is(h2,h3,.panel,.tiles,.refgrid)")];
   const el=s.i!=null ? marks[s.i] : null;
   const y = el ? el.getBoundingClientRect().top+window.scrollY+s.off : s.y;
@@ -2435,7 +2879,7 @@ const gmN = s => typeof uN==="function" ? uN(s) : s;
 const LOCKT = ["Lockpickable","Needs a key item","Not pickable, no key","Keypad","Rotary lock","Breakable lock"];
 const LOCKCOL = ["#2f9e44","#1c7ed6","#868e96","#e64980","#e64980","#a0712b"];
 const lockBand = d => d<=0.5 ? "#2f9e44" : d<=1 ? "#f59f00" : d<=1.5 ? "#e8590c" : "#c92a2a";
-const LAYCOL = {shops:"#12b886", loot:"#f59f00", banks:"#7048e8", mail:"#15aabf", people:"#d6336c", ore:"#ffd43b", codes:"#c2255c"};
+const LAYCOL = {mach:"#ff6b6b", shops:"#12b886", loot:"#f59f00", banks:"#7048e8", mail:"#15aabf", people:"#d6336c", ore:"#ffd43b", codes:"#c2255c"};
 const LOCKFILT = [["","All lock types"],["pick","Lockpickable, any difficulty"],["pick1","Lockpickable, easy (difficulty up to 0.5)"],["pick2","Lockpickable, medium (0.5 to 1)"],["pick3","Lockpickable, hard (1 to 1.5)"],["pick4","Lockpickable, very hard (over 1.5)"],["key","Key doors (needs a key item)"],["none","Not pickable, no key (opened by script, keypad or task)"],["code","Keypad and rotary locks (codes not shown)"],["break","Breakable locks"]];
 const gmStyleC = {};
 function gmStyle(col,r,txt,outline){
@@ -2469,6 +2913,9 @@ function gmFeatures(k){
   else if(k==="people"){ if(WD) out.push(...wPeopleFeatures(MAPK.indexOf(m))); }
   else if(k==="ore"){ if(WD) out.push(...wOreFeatures(MAPK.indexOf(m))); }
   else if(k==="codes"){ if(WD) out.push(...wCodeFeatures(MAPK.indexOf(m))); }
+  else if(k==="mach"){ const pts={}; MI.forEach((info,i)=>{ for(const w of info.world||[]){ const d=SCENELOC[w[5]], a=d?[d[0],d[1],d[2]]:w[2]?[w[2],w[3],w[4]]:null; if(!a||a[0]!==m) continue; if(GM.machopen){ const ac=stAcc(w[5]); if(!ac||!["out","always","home"].includes(ac[0])) continue; }
+        const key=a[1]+","+a[2]; (pts[key] ||= {xy:[a[1],a[2]],place:w[0],sc:w[5],items:[]}).items.push([i,w[1]]); } });
+    for(const p of Object.values(pts)){ const f=new ol.Feature({geometry:new ol.geom.Point(p.xy)}); f.set("kind","mach"); f.set("r",p); f.setStyle(gmStyle(LAYCOL.mach,7,p.items.length>1?p.items.length:null,2)); out.push(f); } }
   else if(k==="banks"||k==="mail"){ if(m==="town") for(const r of MLD[k]){ const f=new ol.Feature({geometry:new ol.geom.Point([r[0],r[1]])}); f.set("kind",k); f.set("r",r); f.setStyle(gmStyle(LAYCOL[k],8,null,2)); out.push(f); } }
   return out;
 }
@@ -2482,8 +2929,8 @@ function gmRefresh(k){
 }
 let gmCount={}, gmCountN={};
 function gmStatus(){
-  const parts=[], nm2={shops:"shop spots",loot:"loot spawners",locks:"locks",banks:"banks and exchange offices",mail:"mailboxes and parcel lockers",people:"people, beds and work spots",ore:"ore deposits",codes:"code locks (spoilers)"};
-  for(const k of ["shops","loot","locks","banks","mail","people","ore","codes"]) if(GM[k]) parts.push(`<span><b>${fmt(k==="loot"?gmCountN[k]:gmCount[k]||0)}</b> ${nm2[k]}${k==="loot"?` at <b>${fmt(gmCount[k]||0)}</b> spots`:""}</span>`);
+  const parts=[], nm2={mach:"crafting station spots",shops:"shop spots",loot:"loot spawners",locks:"locks",banks:"banks and exchange offices",mail:"mailboxes and parcel lockers",people:"people, beds and work spots",ore:"ore deposits",codes:"code locks (spoilers)"};
+  for(const k of ["shops","mach","loot","locks","banks","mail","people","ore","codes"]) if(GM[k]) parts.push(`<span><b>${fmt(k==="loot"?gmCountN[k]:gmCount[k]||0)}</b> ${nm2[k]}${k==="loot"?` at <b>${fmt(gmCount[k]||0)}</b> spots`:""}</span>`);
   $("gmStatus").innerHTML = parts.join("") || `<span class="muted">No layer is on.</span>`;
   const c=$("gmLayCnt"); if(c){ c.textContent=parts.length; c.hidden=!parts.length; }
 }
@@ -2495,6 +2942,7 @@ function gmBuildLegend(){
   const lay=(k,col,label,extra)=>`<div class="mlrow"><label class="toggle"><input type="checkbox" data-lay="${k}">${col}<span>${label}</span></label>${extra||""}</div>`;
   $("gmLegend").innerHTML =
     lay("shops",dot(LAYCOL.shops),"Shops and traders")+
+    lay("mach",dot(LAYCOL.mach),L("mapst"),`<span class="mlopt" data-opt="mach"><label class="toggle small"><input type="checkbox" id="gmMachOpen"> ${esc(L("stopen"))}</label></span>`)+
     lay("loot",dot(LAYCOL.loot),"Loot spawners",`<span class="mlopt" data-opt="loot"><select id="gmCat" aria-label="Loot category"><option value="">All categories</option>${cats.map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join("")}</select><input type="search" id="gmItem" placeholder="Item or category name…" aria-label="Find loot by item name"></span>`)+
     lay("locks",dot("#e8590c"),"Locked doors",`<span class="mlopt" data-opt="locks"><select id="gmLk" aria-label="Lock type or difficulty">${LOCKFILT.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("")}</select><input type="search" id="gmKq" placeholder="Key name…" aria-label="Find doors by key name"><span class="mlkey">${["#2f9e44","#f59f00","#e8590c","#c92a2a"].map((c,i)=>dot(c)+["easy","medium","hard","very hard"][i]).join(" ")} · ${dot(LOCKCOL[1])}key ${dot(LOCKCOL[2])}no key ${dot(LOCKCOL[3])}keypad or rotary ${dot(LOCKCOL[5])}breakable</span></span>`)+
     lay("banks",dot(LAYCOL.banks),"Banks and exchange offices")+
@@ -2505,7 +2953,7 @@ function gmSyncLegend(){
   document.querySelectorAll("#gmLegend [data-lay]").forEach(c=>{ c.checked=!!GM[c.dataset.lay]; });
   document.querySelectorAll("#gmLegend [data-opt]").forEach(o=>{ o.hidden=!GM[o.dataset.opt]; });
   if(typeof wdSyncLegend==="function" && WD) wdSyncLegend();
-  const a=$("gmCat"), b=$("gmItem"), c=$("gmLk"), kq=$("gmKq");
+  const a=$("gmCat"), b=$("gmItem"), c=$("gmLk"), kq=$("gmKq"), mo=$("gmMachOpen"); if(mo) mo.checked=!!GM.machopen;
   if(a && [...a.options].some(o=>o.value===GM.cat)) a.value=GM.cat; if(b) b.value=GM.q||""; if(c) c.value=GM.lk||""; if(kq) kq.value=GM.kq||"";
 }
 function gmTabs(){
@@ -2519,7 +2967,7 @@ function gmDraw(){
     const M=MAPS[gmKey], proj=new ol.proj.Projection({code:"ob-"+gmKey,units:"pixels",extent:M.extent});
     const layers=[new ol.layer.Image({source:new ol.source.ImageStatic({url:FS+M.img,projection:proj,imageExtent:M.extent})})];
     gmSrc={}; gmLay={};
-    for(const k of ["loot","locks","mail","banks","shops","ore","people","codes"]){
+    for(const k of ["loot","locks","mail","banks","mach","shops","ore","people","codes"]){
       const v=new ol.source.Vector();
       let lay;
       if(k==="loot"){ gmSrc[k]=v; const cl=new ol.source.Cluster({source:v,distance:26,geometryFunction:f=>f.getGeometry()});
@@ -2558,6 +3006,7 @@ function gmItems(c){
 function gmPopup(all){
   const by={}; for(const x of all) (by[x.get("kind")] ||= []).push(x.get("r"));
   let h=WD?wPopup(by):"";
+  if(by.mach) for(const p of by.mach){ h+=`<div class="gsec"><b>${esc(gmN(p.place))}</b> ${accBadge(stAcc(p.sc))}${p.items.map(([i,c])=>`<div class="gi"><a class="lnk" href="#/m/${i}">${esc(MI[i].n)}</a>${c>1?` ×${c}`:""}</div>`).join("")}</div>`; }
   if(by.shops) for(const p of by.shops) for(const [k,lab] of p.items){ const t=TR[k], s=hstate(t);
     h+=`<div class="gsec"><b>${esc(TR[k].n)}</b> <span class="muted">${esc(gmN(lab))}</span><div class="note"><span class="hst ${s.open?"on":s.open===false?"off":"na"}">${esc(s.open?L("hopen"):s.open===false?L("hshut"):"—")}</span> ${esc(hsum(t))} <span class="muted">(${esc(DAYSL[hnow.d])} ${hh(hnow.h)}: ${esc(s.txt)})</span></div></div>`; }
   if(by.locks){ h+=`<div class="gsec"><b>Locks</b>`; for(const r of by.locks.slice(0,20)){ const t=r[2], d=r[3];
@@ -2581,6 +3030,7 @@ function renderMapTab(){
 }
 document.addEventListener("change", e=>{ const t=e.target;
   if(t.dataset && t.dataset.lay){ GM[t.dataset.lay]=t.checked?1:0; store("maplayers",GM); gmSyncLegend(); gmRefresh(t.dataset.lay); }
+  else if(t.id==="gmMachOpen"){ GM.machopen=t.checked?1:0; store("maplayers",GM); gmRefresh("mach"); }
   else if(t.id==="gmCat"){ GM.cat=t.value; store("maplayers",GM); gmRefresh("loot"); }
   else if(t.id==="gmLk"){ GM.lk=t.value; store("maplayers",GM); gmRefresh("locks"); } });
 document.addEventListener("input", e=>{ if(e.target.id==="gmItem"){ GM.q=e.target.value; store("maplayers",GM); gmRefresh("loot"); } });
@@ -3119,6 +3569,52 @@ function finderCard(id){
   return `<div class="panel finder"><h3>${ico(id,24)} ${itemA(id)} <span class="muted small">value ${fmt(it.v)} OC · id ${id}</span></h3><div class="refgrid">${box.join("")}</div><div class="small">Used in: ${usedInHtml(id)}</div></div>`;
 }
 // ----- item page (#/i/<id>): everything about one item in one panel, with links to the tabs that cover it
+// detail pages: lift the map near the top and let the player pin it while the details scroll
+function dMapLift(afterSel){
+  const m=$("rmap"); if(!m) return; const body=$("dBody"), h=m.parentNode===body?[...body.children]:null; if(!h) return;
+  let i=h.indexOf(m); const parts=[]; for(let j=i;j>=0;j--){ parts.unshift(h[j]); if(h[j].matches("h3.sh")) break; }
+  const off=$("mapOff"); if(off){ parts.push(off); const lv=off.nextElementSibling; if(lv&&lv.matches(".lvitem")) parts.push(lv); }
+  const box=document.createElement("section"); box.className="dmap"+(load("mapPin",false)?" pinned":"");
+  const btn=`<button type="button" class="btn small" id="mapPinBtn" aria-pressed="${load("mapPin",false)}">📌 <span>${esc(L("mappin"))}</span></button>`;
+  parts[0].insertAdjacentHTML("beforeend"," "+btn); parts.forEach(x=>box.appendChild(x));
+  const at=body.querySelector(afterSel); if(at) at.after(box); else body.prepend(box);
+}
+document.addEventListener("click", e=>{ const b=e.target.closest("#mapPinBtn"); if(!b) return; const on=!load("mapPin",false); store("mapPin",on);
+  b.setAttribute("aria-pressed",on); b.closest(".dmap").classList.toggle("pinned",on); setTimeout(()=>{ try{ olMap&&olMap.updateSize(); }catch(err){} },50); });
+// ---------- crafting stations: where each machine stands in the world, who sells it, which recipes use it
+const STACC = (FEAT.stations && FEAT.stations.acc) || {};   // scene -> [access kind, note]
+const stAcc = sc => STACC[sc] || null;
+const accBadge = a => a ? `<span class="acc acc-${esc(a[0])}" title="${esc(a[1]||"")}">${esc(L("acc_"+a[0]))}</span>` : "";
+function machStations(i){ return MACH.filter(m=>m[2].some(e=>e[2]===i)); }
+function machRecipes(i){ const st=new Set(machStations(i).map(m=>m[0])); return R.filter(r=>st.has(r.st0)); }
+function machAllPoints(i){
+  const info=MI[i]||{}, pts=[], buy=(info.buy||[]).map(mprice).join("; ");
+  const at = x => { const d=SCENELOC[x[5]]; return d ? [d[0],d[1],d[2]] : x[2] ? [x[2],x[3],x[4]] : null; };
+  for(const sh of info.shops||[]){ const a=at(sh); if(a) pts.push({m:a[0],xy:[a[1],a[2]],label:`${sh[0]} — ${pl(sh[1])}`,kind:"buy",line:`${info.n}: ${buy}`}); }
+  for(const w of info.world||[]){ const a=at(w), ac=stAcc(w[5]); if(a) pts.push({m:a[0],xy:[a[1],a[2]],label:`${info.n} — ${pl(w[0])}`,kind:"mach",line:`${info.n}${w[1]>1?" ×"+w[1]:""}${ac?" · "+L("acc_"+ac[0]):""}`}); }
+  return pts;
+}
+function renderMach(i){
+  const info=MI[i]; if(!info){ $("dBody").innerHTML=""; return; }
+  const sts=machStations(i), rs=machRecipes(i), buy=(info.buy||[]).map(mprice).join("; ");
+  const shops=[...new Map((info.shops||[]).map(x=>[x[0]+x[1],x])).values()];
+  const wl=(info.world||[]).slice().sort((a,b)=>b[1]-a[1]);
+  const facts=[`<span>${esc(L("stqual"))} ×${NF[2].format(info.q)}</span>`, ...sts.map(m=>`<span>${esc(STL[m[0]]||m[1])}</span>`)].join("");
+  $("dBody").innerHTML = `<div class="dhead"><div><h2 id="dH" tabindex="-1">${esc(info.n)}</h2><div class="facts">${facts}</div></div></div>
+    <p class="note">${esc(L("stintro"))}</p>
+    <div class="igo"><a class="lnk" href="#/map" data-gmlay="mach">${esc(L("stall"))}</a></div>
+    <h3 class="sh">${esc(L("stmaph"))}</h3>
+    <div class="mlegend"><span><i style="background:#2f9e44"></i>${esc(L("stbuyl"))}</span><span><i style="background:#ff6b6b"></i>${esc(L("ststandl"))}</span></div>
+    <div class="tabs" id="mapTabs" style="margin-top:8px"></div><div id="rmap"></div><div class="note" id="mapOff"></div>
+    <div class="refgrid">
+     <div class="ref"><h3>${esc(L("ststand"))} (${wl.length})</h3><ul>${wl.length?wl.map(w=>`<li>${esc(pl(w[0]))}${w[1]>1?` ×${w[1]}`:""} ${accBadge(stAcc(w[5]))}</li>`).join(""):`<li class="muted">${esc(L("stnone"))}</li>`}</ul></div>
+     <div class="ref"><h3>${esc(L("stbuy"))} (${shops.length})</h3>${buy?`<p class="note">${esc(buy)}</p>`:""}<ul>${shops.length?shops.map(x=>`<li>${esc(x[0])} <span class="muted">${esc(pl(x[1]))}</span></li>`).join(""):`<li class="muted">${esc(L("stnobuy"))}</li>`}</ul></div>
+     <div class="ref"><h3>${esc(L("strec"))} (${rs.length})</h3><ul>${rs.slice(0,40).map(r=>`<li><a class="lnk" href="#/r/${r.id}">${esc(rn(r))}</a></li>`).join("")}${rs.length>40?`<li class="muted">${esc(L("andmore",rs.length-40))}</li>`:""}</ul></div>
+    </div>
+    <p class="note">${esc(L("staccnote"))}</p>`;
+  dMapLift(".igo");
+  drawMap({}, [], machAllPoints(i), true);
+}
 function renderItem(id){
   const it=IT[id]; if(!it){ location.hash=""; return; }
   $("dTitle").textContent=nm(id);
@@ -3143,6 +3639,7 @@ function renderItem(id){
     ${(it.b||it.s||GATHERLOC[it.n]) ? `<h3 class="sh">Map — where to buy and sell it</h3>
     <div class="mlegend"><span><i style="background:#2f9e44"></i>buy it</span><span><i style="background:#e8590c"></i>sell it</span><span><i style="background:#7048e8"></i>both</span><span><i style="background:#a0712b"></i>gather for free</span></div>
     <div class="tabs" id="mapTabs" style="margin-top:8px"></div><div id="rmap"></div><div class="note" id="mapOff"></div>${LIV.on?"":`<p class="note lvitem">⏱ ${esc(L("lvitem"))} <button type="button" class="lnk" data-livego>Live →</button></p>`}` : ""}`;
+  dMapLift(".igo");
   if(it.b||it.s||GATHERLOC[it.n]) drawMap({[id]:1},[+id],[],true);
 }
 // "go to" links: fill the search box of the target tab, then let the hash change show it
@@ -3154,6 +3651,7 @@ function renderFinder(){
   const hits=Object.keys(IT).filter(id=>!IT[id].grp && nm(id).toLowerCase().includes(q)).sort((a,b)=>{ const x=nm(a).toLowerCase(), y=nm(b).toLowerCase(); return (x.startsWith(q)?0:1)-(y.startsWith(q)?0:1) || x.localeCompare(y); });
   box.innerHTML = hits.length ? hits.slice(0,4).map(finderCard).join("")+(hits.length>4?`<p class="note">${hits.length-4} more items match; type more letters. The table below lists every match that is used in a recipe.</p>`:"") : `<p class="muted">No item matches.</p>`;
 }
+document.addEventListener("click", e=>{ const a=e.target.closest("[data-gmlay]"); if(!a) return; GM[a.dataset.gmlay]=1; store("maplayers",GM); if(gmLegend) gmSyncLegend(); if(gmLay[a.dataset.gmlay]) gmRefresh(a.dataset.gmlay); });
 document.addEventListener("click", e=>{ const a=e.target.closest("[data-mapcat],[data-mapitem]"); if(!a||!MLD) return;
   GM.loot=1; GM.cat=a.dataset.mapcat||""; GM.q=a.dataset.mapitem||""; store("maplayers",GM); if(gmLegend) gmSyncLegend(); if(gmLay.loot) gmRefresh("loot"); });
 
@@ -3478,7 +3976,10 @@ const tipDone = new Set(load("tipsdone",[]));
 let tipQ=[], tipCur=null, tipHl=null, tipAll=[], tipI=0;   // tipAll: this page's tips in this run, tipI: the one shown
 const tipVisible = el => { if(!el) return false; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && !el.closest("[hidden]"); };
 function tipQueue(){   // tips due now: global ones, then the open tab's, skipping done and hidden ones
-  if(load("tipsoff",false) || LIVFULL || document.querySelector("dialog[open]")) return [];
+  if(LIVFULL || document.querySelector("dialog[open]")) return [];
+  let force=null; try{ force=sessionStorage.getItem("ob-tipforce"); }catch(e){}
+  if(force && force===curTab){ try{ sessionStorage.removeItem("ob-tipforce"); }catch(e){} return TIPS.filter(t=>t.tab===curTab && tipVisible(document.querySelector(t.sel))); }
+  if(load("tipsoff",false)) return [];
   return TIPS.filter(t=>!tipDone.has(t.id) && (!t.tab || t.tab===curTab) && tipVisible(document.querySelector(t.sel)));
 }
 function tipShow(){
@@ -3489,7 +3990,7 @@ function tipShow(){
   const last=tipI>=tipAll.length-1;
   box.innerHTML=`<div class="tiphead"><b>${esc(L("tiph"))}</b><span>${tipI+1}/${tipAll.length}</span></div><p>${esc(L(tipCur.k))}</p>
     <div class="tipbar"><button type="button" class="btn" id="tipBack" ${tipI?"":"disabled"}>${esc(L("tipback"))}</button><button type="button" class="btn primary" id="tipNext">${esc(last?L("tipok"):L("tipnext"))}</button>
-    <button type="button" class="plain" id="tipEnd">${esc(L("tipend"))}</button><button type="button" class="plain" id="tipSkip">${esc(L("tipskip"))}</button></div>`;
+    <button type="button" class="plain" id="tipEnd">${esc(L("tipend"))}</button><button type="button" class="plain" id="tipSkip">${esc(L("tipskip"))}</button><a class="plain" id="tipMore" href="#/help/${tipCur.tab||"general"}">${esc(L("tipmore"))}</a></div>`;
   box.hidden=false;
   const r=el.getBoundingClientRect(), bw=box.offsetWidth, bh=box.offsetHeight, vw=innerWidth, vh=innerHeight;
   let top=r.bottom+10; if(top+bh>vh-8) top=Math.max(8,r.top-bh-10);
@@ -3503,6 +4004,12 @@ document.addEventListener("click", e=>{
   else if(e.target.closest("#tipBack")){ if(tipI>0){ tipI--; tipShow(); } }
   else if(e.target.closest("#tipEnd")){ tipAll.forEach(t=>tipMark(t)); tipI=tipAll.length; tipShow(); }   // this page's tour only
   else if(e.target.closest("#tipSkip")){ store("tipsoff",true); tipI=tipAll.length; tipShow(); }
+  else if(e.target.closest("#tipMore")){ tipAll.forEach(t=>tipMark(t)); tipI=tipAll.length; tipShow(); }
+  else if(e.target.closest("[data-tour]")){ const t=e.target.closest("[data-tour]").dataset.tour; TIPS.forEach(x=>{ if(x.tab===t) tipDone.delete(x.id); }); store("tipsdone",[...tipDone]);
+    try{ sessionStorage.setItem("ob-tipforce",t); }catch(err){} location.hash="#/"+t; }
+  else if(e.target.closest("#helpRestart")){ store("tipsoff",false); store("tipsdone",[]); tipDone.clear(); if(location.hash==="#/recipes") setTimeout(tipRun,300); else location.hash="#/recipes"; }
+  else if(e.target.closest("#helpBtn")){ location.hash = curTab==="help" ? "#/help/general" : "#/help/"+curTab; }
+  else if(e.target.closest('dialog a[href^="#/help"]')){ e.target.closest("dialog").close(); }
   else if(e.target.closest("#tipsAgain")){ store("tipsoff",false); store("tipsdone",[]); tipDone.clear(); const d=e.target.closest("dialog"); if(d) d.close(); setTimeout(tipRun,300); }
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("tipBox").hidden){ tipAll.forEach(t=>tipMark(t)); tipI=tipAll.length; tipShow(); } });

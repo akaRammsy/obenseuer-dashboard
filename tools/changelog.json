@@ -1,5 +1,28 @@
 [
  {
+  "version": "2.2.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Help centre (the “?” button at the top): a guide for every page with what you see, how to do common things, the words it uses and common mistakes.",
+   "Start any page’s tour again from the help centre, or restart all tips at once. Every tip has a “More about this page” link.",
+   "Item and recipe pages: the map sits near the top, and “Pin the map” keeps it in view while you scroll.",
+   "Crafting stations: a new map layer with every workstation placed in the world (filter: only where the door is open), and a page for each station with where it stands, where to buy one and all recipes made on it. The ⓘ next to a machine in a recipe opens it."
+  ],
+  "uk": [
+   "Довідковий центр (кнопка «?» угорі): посібник до кожної сторінки — що на ній, як зробити типові речі, які слова вжито і типові помилки.",
+   "Будь-який огляд сторінки можна запустити знову з довідкового центру або перезапустити всі поради одразу. Кожна порада має посилання «Докладніше про цю сторінку».",
+   "Сторінки предметів і рецептів: мапа тепер угорі, а «Закріпити мапу» тримає її на виду під час прокручування.",
+   "Станції для крафту: новий шар мапи з усіма станціями у світі (фільтр: лише де двері відчинені) і сторінка кожної станції — де стоїть, де купити й усі рецепти на ній. Значок ⓘ біля машини в рецепті відкриває її."
+  ],
+  "fi": [
+   "Ohjekeskus (”?”-painike ylhäällä): opas jokaiselle sivulle – mitä näet, miten teet tavalliset asiat, mitä sanat tarkoittavat ja yleiset virheet.",
+   "Käynnistä minkä tahansa sivun esittely uudelleen ohjekeskuksesta tai aloita kaikki vinkit alusta. Jokaisessa vinkissä on linkki ”Lisää tästä sivusta”.",
+   "Esine- ja reseptisivut: kartta on nyt ylhäällä, ja ”Kiinnitä kartta” pitää sen näkyvissä vierittäessä.",
+   "Valmistuspisteet: uusi karttataso kaikista pelimaailman työpisteistä (suodatin: vain missä ovi on auki) ja oma sivu jokaiselle pisteelle – missä se on, mistä sen voi ostaa ja kaikki sillä tehtävät reseptit. Reseptin koneen vieressä oleva ⓘ avaa sen."
+  ]
+ },
+ {
   "version": "2.1.1",
   "date": "2026-12-07",
   "game": "0.5.19",

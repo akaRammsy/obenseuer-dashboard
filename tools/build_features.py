@@ -753,6 +753,7 @@ if os.path.exists(_ln):
     _b = open(_ln, 'rb').read(); _i, _n = 4, []
     while _i < len(_b): _l = _b[_i]; _n.append(_b[_i + 1:_i + 1 + _l].decode('utf8')); _i += 1 + _l
     feat['live'] = {'names': _n}
+feat['stations'] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'station_access.json'), encoding='utf-8'))   # find_stations.py summary: scene -> [access kind, note]
 D['feat'] = feat
 cl = os.path.join(HERE, 'changelog.json')   # dashboard versions, newest first; add an entry on every rebuild
 if os.path.exists(cl): D['changelog'] = json.load(open(cl, encoding='utf-8'))

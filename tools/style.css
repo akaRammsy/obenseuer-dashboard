@@ -622,3 +622,29 @@ body.tabdrag .nav a{cursor:grabbing}
 .livehud.promo{max-width:240px;border-color:var(--acc)}.livehud.promo .btn{margin-top:6px}
 .note.lvitem button.lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit}
 @media (max-width:760px){.livepromo{display:none}}
+
+/* 2.2.0 help centre */
+#helpBtn{font-weight:800}
+.help .lead{max-width:70ch}.hrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0 28px}
+.hpick{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.hpick .hbtns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hdeep{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));align-items:start}
+.hcard{border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;background:var(--surface);scroll-margin-top:calc(var(--bar-h) + 16px)}
+.hcard h3{margin:0 0 4px}.hcard h4{margin:14px 0 4px;font-size:var(--fs-1,1rem)}.hcard .hlead{margin:0;color:var(--ink2)}
+.hcard ul,.hcard ol{margin:4px 0;padding-left:1.3em}.hcard li{margin:3px 0}
+.hcard dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:4px 0}.hcard dt{font-weight:700}.hcard dd{margin:0}
+.hcard.hflash{outline:2px solid var(--acc);outline-offset:3px}
+#tipMore{margin-left:auto}
+
+/* 2.2.0 detail map near the top, pinnable */
+.dmap{margin:6px 0 10px}
+.dmap h3.sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dmap h3.sh .btn{margin-left:auto;font-family:var(--f-body);letter-spacing:0}
+#mapPinBtn[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.dmap.pinned{position:sticky;top:-18px;z-index:6;background:var(--bg);padding:6px 0 4px;box-shadow:0 8px 12px -10px rgba(0,0,0,.7)}
+.dmap.pinned #rmap{height:min(300px,34dvh)}
+.dmap.pinned .mlegend,.dmap.pinned #mapOff{display:none}
+@media (max-width:760px){.dmap.pinned{top:-14px}}
+/* 2.2.0 crafting stations */
+.acc{display:inline-block;font-size:.75rem;padding:0 6px;border-radius:9px;border:1px solid var(--line-s);color:var(--ink2);white-space:nowrap}
+.acc-out,.acc-always{border-color:#2f9e44;color:#69db7c}.acc-home{border-color:var(--acc);color:var(--acc)}.acc-pick,.acc-key{border-color:#e8590c;color:#ff922b}.acc-script{border-color:#7048e8;color:#b197fc}
