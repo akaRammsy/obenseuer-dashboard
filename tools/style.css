@@ -648,3 +648,25 @@ body.tabdrag .nav a{cursor:grabbing}
 /* 2.2.0 crafting stations */
 .acc{display:inline-block;font-size:.75rem;padding:0 6px;border-radius:9px;border:1px solid var(--line-s);color:var(--ink2);white-space:nowrap}
 .acc-out,.acc-always{border-color:#2f9e44;color:#69db7c}.acc-home{border-color:var(--acc);color:var(--acc)}.acc-pick,.acc-key{border-color:#e8590c;color:#ff922b}.acc-script{border-color:#7048e8;color:#b197fc}
+/* 2.3.0 tenement blueprint */
+.bp{margin:10px 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:10px 12px}
+.bphead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bpleg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:var(--fs-0);color:var(--ink2)}
+.bpleg i,.bppips i{display:inline-block;border-radius:3px}
+.bpleg i{width:12px;height:12px;margin-right:-4px}
+.s-done{background:#2f9e44}.s-plan{background:#1c7ed6}.s-avail{background:var(--acc)}.s-lock{background:#495057}
+.bpwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px;margin-top:10px;align-items:start}
+.bpstage{position:relative;background:#1d3a57;border-radius:var(--r);aspect-ratio:1024/830;overflow:hidden}
+.bpstage img,.bpstage svg{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.bpstage img{filter:invert(1) hue-rotate(180deg) brightness(1.05)}
+.bpband rect{fill:transparent;stroke:transparent;stroke-width:4;cursor:pointer;transition:fill .15s}
+.bpband text{font:600 26px var(--f-body,system-ui);fill:#fff;paint-order:stroke;stroke:#10263b;stroke-width:6px;pointer-events:none}
+.bpband.s-done rect{fill:rgba(47,158,68,.28)}.bpband.s-plan rect{fill:rgba(28,126,214,.3)}.bpband.s-avail rect{fill:rgba(245,159,0,.22)}.bpband.s-lock rect{fill:rgba(255,255,255,.04)}
+.bpband:hover rect,.bpband:focus rect{stroke:#ffd43b}
+.bpside h3{margin:0 0 6px}
+.bpg{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;margin:0 0 6px;color:var(--ink);cursor:pointer;font:inherit}
+.bpg:hover{border-color:var(--acc)}
+.bppips{display:flex;gap:4px;flex-wrap:wrap}.bppips i{font-style:normal;font-size:.72rem;font-weight:700;min-width:26px;text-align:center;padding:1px 4px;color:#fff}
+.bppips i.s-avail{color:var(--on-acc)}
+tr.cat.rflash td{outline:2px solid var(--acc);outline-offset:-2px}
+@media (max-width:900px){.bpwrap{grid-template-columns:1fr}}

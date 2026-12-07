@@ -8,7 +8,7 @@ TOP = 'Obenseuer-dovidnyk/'
 UNPACKED = f'{ROOT}/obenseuer/{TOP}'
 files = [('obenseuer-dashboard-uk.html', TOP + 'obenseuer-dashboard-uk.html'), ('obenseuer-dashboard.html', TOP + 'obenseuer-dashboard.html'), ('obenseuer-dashboard-fi.html', TOP + 'obenseuer-dashboard-fi.html'),
          ('obenseuer/PROCHYTAI.txt', TOP + 'PROCHYTAI.txt'), ('obenseuer/README_EN.txt', TOP + 'README_EN.txt')]
-for sub in ['icons', 'maps', 'lib', 'fonts', 'tools', 'live']:
+for sub in ['icons', 'maps', 'lib', 'fonts', 'tools', 'live', 'blueprint']:
     for root, dirs, fs in os.walk(f'{ROOT}/obenseuer/{sub}'):
         dirs[:] = [d for d in dirs if d not in ('__pycache__', 'extracted', 'snapshots', 'discovery') and not (sub == 'tools' and os.path.normpath(root) == os.path.normpath(f'{ROOT}/obenseuer/tools') and d in ('extracted', 'snapshots', 'discovery'))]
         fs = [f for f in fs if not f.endswith(('.log', '.pyc'))]

@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.3.0",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Tenement: the game’s own blueprint drawings at the top of the planner. The building view shows each floor coloured by your progress; open a floor, basement, roof or yard to see its upgrades level by level, and click one to jump to it in the planner.",
+   "Map tab: the counts under the map are now translated."
+  ],
+  "uk": [
+   "Будинок: власні креслення з гри вгорі планувальника. Вигляд будинку показує кожен поверх кольором вашого поступу; відкрийте поверх, підвал, дах чи двір, щоб побачити покращення за рівнями, і клацніть, щоб перейти до нього в планувальнику.",
+   "Мапа: лічильники під мапою тепер перекладено."
+  ],
+  "fi": [
+   "Vuokratalo: pelin omat pohjapiirrokset suunnittelijan yläosassa. Rakennusnäkymä värittää jokaisen kerroksen edistymisesi mukaan; avaa kerros, kellari, katto tai piha nähdäksesi sen parannukset tasoittain, ja napsauta parannusta siirtyäksesi siihen suunnittelijassa.",
+   "Kartta-välilehti: kartan alla olevat määrät on nyt käännetty."
+  ]
+ },
+ {
   "version": "2.2.0",
   "date": "2026-12-07",
   "game": "0.5.19",

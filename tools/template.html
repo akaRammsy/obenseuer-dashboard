@@ -82,6 +82,12 @@
  <section class="page band" id="tab-tenement" role="tabpanel" aria-labelledby="t-tenement" hidden><div class="in">
   <p class="eyebrow">Tenement</p>
   <h2 id="h-tenement">Tenement upgrades</h2>
+  <section class="bp" id="bp" aria-label="Tenement blueprint">
+   <div class="bphead"><div class="tabs" id="bpTabs" role="group" aria-label="Blueprint view"></div><span class="bpleg"><i class="s-done"></i>Done <i class="s-plan"></i>Planned <i class="s-avail"></i>Available now <i class="s-lock"></i>Locked</span></div>
+   <div class="bpwrap"><div class="bpstage" id="bpStage"><img id="bpImg" alt="" draggable="false"><svg id="bpSvg" viewBox="0 0 1024 830" aria-hidden="true"></svg></div>
+   <div class="bpside" id="bpSide"></div></div>
+   <p class="note">The game’s own blueprint drawings. Click a floor in the building view, then click an upgrade to jump to it in the planner below. Colours follow your Done and Plan ticks.</p>
+  </section>
   <div class="tiles" id="rtiles"></div>
   <div class="controls">
     <div class="tabs" id="rtabs" role="group" aria-label="Area"></div>
@@ -757,6 +763,7 @@
  <p class="hlead">Plan the renovation of your tenement step by step, with costs, materials and rent.</p>
  <h4>What you see</h4>
  <ul>
+  <li>The game’s blueprint of the building at the top: each floor is coloured by your progress. Open a floor and click an upgrade to jump to it.</li>
   <li>Progress tiles: Available now, Done, Planned and Locked.</li>
   <li>Settings for the number of apartments and the difficulty: Default, Casual or Custom.</li>
   <li>A table with Done and Plan boxes, Upgrade, Contractor, Needs first, Materials, Advance, Final, Total, Value added and Takes.</li>
@@ -1175,6 +1182,28 @@
  <span data-k="acc_script">opened by the story</span>
  <span data-k="acc_home">your home</span>
  <span data-k="stopen">Only where the door is open</span>
+ <span data-k="gms_mach">crafting station spots</span>
+ <span data-k="gms_shops">shop spots</span>
+ <span data-k="gms_loot">loot spawners</span>
+ <span data-k="gms_locks">locks and doors</span>
+ <span data-k="gms_banks">banks and exchange offices</span>
+ <span data-k="gms_mail">mailboxes and parcel lockers</span>
+ <span data-k="gms_people">people, beds and work spots</span>
+ <span data-k="gms_ore">ore deposits</span>
+ <span data-k="gms_codes">code locks (spoilers)</span>
+ <span data-k="gmsat">at {0} spots</span>
+ <span data-k="gmsnone">No layer is on.</span>
+ <span data-k="bpv_front">Building</span>
+ <span data-k="bpv_apt">Apartment floors</span>
+ <span data-k="bpv_first">First floor</span>
+ <span data-k="bpv_base">Basement</span>
+ <span data-k="bpv_roof">Roof</span>
+ <span data-k="bpv_yard">Yard</span>
+ <span data-k="bpb_roof">Roof</span>
+ <span data-k="bpb_apt">Apartment floors 2–6</span>
+ <span data-k="bpb_first">First floor</span>
+ <span data-k="bpb_base">Basement</span>
+ <span data-k="bpper">per apartment</span>
  <span data-k="mapst">Crafting stations</span>
  <span data-k="mappin">Pin the map</span>
  <span data-k="tipmore">More about this page</span>
@@ -2059,6 +2088,37 @@ const matCost = x => x.m.reduce((a,[id,q])=>a+(typeof id==="number"?unitCost(id)
 const costOc = x => Math.trunc((x.oc||0)*dfm().cost+1e-9), costRm = x => Math.trunc((x.rm||0)*dfm().cost+1e-9);
 const avail = k => !rDone[k] && RN[k].pi.every(p=>rDone[p]);
 const mc0 = need => Object.entries(need).reduce((a,[id,q])=>a+(isNaN(+id)?0:unitCost(+id)*q),0);
+// ---------- blueprint: the game's tenement drawings with your planner state on top
+const BPF = "obenseuer/blueprint/";
+const bpG = x => x.key.replace(/-\d+-[^-]+$/,"").replace(/[^A-Za-z0-9]+/g,"_");
+const BPV = {
+  front:{img:"front.png", k:"bpv_front", g:["Stairwell","Elevator","Facade"]},
+  apt:{img:"top.png", k:"bpv_apt", g:["Small_Walls","Small_Kitchen","Small_Bathroom","Small_Heating","Small_Water","Small_Electricity","Small_Balcony","Large_Balcony_Back"]},
+  first:{img:"top_first_floor.png", k:"bpv_first", g:["Player_Extension_Front","Player_Extension_Back","Shop_Bathroom"]},
+  base:{img:"top_basement.png", k:"bpv_base", g:["Basement","Electricity","Heating","Water","Sauna","Workshop","Shrooms","Mines"]},
+  roof:{img:"top_roof.png", k:"bpv_roof", g:["Roof"]},
+  yard:{img:"top_yard.png", k:"bpv_yard", g:["Courtyard","Sauna_and_pier"]}};
+// building view: floor bands on the front drawing (image pixels, 1024 × 830)
+const BPBANDS = [["roof",[462,20,100,96],"bpb_roof"],["apt",[112,118,800,480],"bpb_apt"],["first",[112,598,800,96],"bpb_first"],["base",[112,694,800,98],"bpb_base"]];
+let bpView = load("bpview","front"); if(!BPV[bpView]) bpView="front";
+function bpState(ks){ const n=ks.length, d=ks.filter(k=>rDone[k]).length, p=ks.filter(k=>!rDone[k]&&rPlan[k]).length, a=ks.some(k=>avail(k));
+  return {n,d,p,a,cls: n&&d===n?"done":p?"plan":a?"avail":"lock"}; }
+const bpKeys = gs => RN.map((x,k)=>k).filter(k=>gs.includes(bpG(RN[k])));
+function renderBP(){
+  if(!$("bp")) return;
+  $("bpTabs").innerHTML = Object.entries(BPV).map(([v,o])=>{ const st=bpState(bpKeys(o.g)); return `<button class="tab" data-bpv="${v}" aria-pressed="${v===bpView}">${esc(L(o.k))}<span class="c">${st.d}/${st.n}</span></button>`; }).join("");
+  const V=BPV[bpView], src=BPF+V.img; $("bpImg").src=(window.MAPDATA&&MAPDATA["bp_"+V.img])||src; $("bpStage").dataset.v=bpView;
+  $("bpSvg").innerHTML = bpView==="front" ? BPBANDS.map(([v,[x,y,w,h],k])=>{ const st=bpState(bpKeys(BPV[v].g));
+      return `<g class="bpband s-${st.cls}" data-bpv="${v}" role="button"><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${v==="roof"?x+w+14:x+w/2}" y="${y+Math.min(h/2,60)+8}" text-anchor="${v==="roof"?"start":"middle"}">${esc(L(k))} · ${st.d}/${st.n}</text></g>`; }).join("") : "";
+  const groups=[]; for(const g of V.g){ const ks=bpKeys([g]); if(ks.length) groups.push({g,ks,x:RN[ks[0]]}); }
+  $("bpSide").innerHTML = `<h3>${esc(L(V.k))}</h3>` + groups.map(({g,ks,x})=>`<button type="button" class="bpg" data-bpg="${g}" data-bpsec="${esc(x.sec0)}"><span class="bpn">${esc(x.a)}${x.apt?` <span class="muted">· ${esc(L("bpper"))}</span>`:""}</span><span class="bppips">${ks.map(k=>{ const c=rDone[k]?"done":rPlan[k]?"plan":avail(k)?"avail":"lock"; return `<i class="s-${c}" title="${esc(RN[k].rk)}">${esc(RN[k].rk.split(" - ")[0])}</i>`; }).join("")}</span></button>`).join("");
+}
+document.addEventListener("click", e=>{
+  const v=e.target.closest("[data-bpv]"); if(v){ bpView=v.dataset.bpv; store("bpview",bpView); renderBP(); return; }
+  const g=e.target.closest("[data-bpg]"); if(!g) return;
+  if(rArea!=="All" && rArea!==g.dataset.bpsec){ rArea=g.dataset.bpsec; renderReno(); }
+  const row=$("rg-"+g.dataset.bpg); if(row){ row.scrollIntoView({block:"start",behavior:"smooth"}); row.classList.add("rflash"); setTimeout(()=>row.classList.remove("rflash"),1800); }
+});
 function renderReno(){
   const secs=["All",...new Set(RN.map(x=>x.sec0))];
   $("rtabs").innerHTML = secs.map(s=>`<button class="tab" aria-pressed="${rArea===s}" data-ra="${esc(s)}">${esc(s==="All"?"All":SECL[s])}<span class="c">${s==="All"?RN.length:RN.filter(x=>x.sec0===s).length}</span></button>`).join("");
@@ -2071,7 +2131,7 @@ function renderReno(){
   const nextK=RN.map((_,k)=>k).filter(k=>avail(k)&&!rDone[k]&&tot(k)>0).sort((a,b)=>tot(a)-tot(b))[0];
   const order=RN.map((_,k)=>k).filter(k=>rArea==="All"||RN[k].sec0===rArea);
   for(const k of order){ const x=RN[k];
-    if(x.a!==lastA){ html+=`<tr class="cat"><td colspan="13">${esc(x.sec)} · ${esc(x.a)}${x.apt?" · per apartment":""}</td></tr>`; lastA=x.a; }
+    if(x.a!==lastA){ html+=`<tr class="cat" id="rg-${bpG(x)}"><td colspan="13">${esc(x.sec)} · ${esc(x.a)}${x.apt?" · per apartment":""}</td></tr>`; lastA=x.a; }
     const a=avail(k);
     const pre=x.pi.map(p=>`<span class="${rDone[p]?"ok":"no"}">${rDone[p]?"✓":"✗"} ${esc(RN[p].a)} ${esc(RN[p].rk.split(" - ")[0])}${x.imp.includes(p)?' <span class="muted" title="Not listed in the game files; assumed because levels build on each other">(assumed)</span>':""}</span>`).join("<br>") || '<span class="muted">nothing</span>';
     const mats=x.m.map(([id,q])=>typeof id==="number"?`<span class="ingp">${ico(id)}${mq(q)} ${esc(nm(id))}</span>`:`<span class="ingp est" title="No matching item in the game data">${q} ${esc(id)}?</span>`).join(" ");
@@ -2102,6 +2162,7 @@ function renderReno(){
     `<div class="tablewrap"><table class="qt sortable cards"><thead><tr><th>Material</th><th class="n">Qty</th><th class="n">Unit (OC)</th><th class="n">Total (OC)</th><th>Cheapest source</th><th>Or make it</th></tr></thead><tbody>${
     Object.entries(need).sort((a,b)=>(isNaN(+b[0])?0:unitCost(+b[0])*b[1])-(isNaN(+a[0])?0:unitCost(+a[0])*a[1])).map(([id,q])=>{ if(isNaN(+id)) return `<tr><td class="est">${esc(id)}?</td><td class="n">${q}</td><td class="n">—</td><td class="n">—</td><td colspan="2" class="muted">Not matched to an item</td></tr>`; id=+id;
       return `<tr><td>${ico(id)}${esc(nm(id))}${crafted(id)?' <span class="badge crafted">made</span>':""}</td><td class="n">${q}</td><td class="n">${fmt(unitCost(id))}</td><td class="n">${fmt(unitCost(id)*q)}</td><td class="small">${srcHtml(id)}</td><td class="small">${(MAKES[id]||[]).slice(0,2).map(r=>esc(r.st+": "+r.i.map(([k,qq])=>qtxt(k,qq)+" "+nm(k)).join(" + "))).join("<br>")||'<span class="muted">—</span>'}</td></tr>`; }).join("")}</tbody></table></div>`;
+  renderBP();
 }
 
 // ---------- sourcing ----------
@@ -2929,9 +2990,9 @@ function gmRefresh(k){
 }
 let gmCount={}, gmCountN={};
 function gmStatus(){
-  const parts=[], nm2={mach:"crafting station spots",shops:"shop spots",loot:"loot spawners",locks:"locks",banks:"banks and exchange offices",mail:"mailboxes and parcel lockers",people:"people, beds and work spots",ore:"ore deposits",codes:"code locks (spoilers)"};
-  for(const k of ["shops","mach","loot","locks","banks","mail","people","ore","codes"]) if(GM[k]) parts.push(`<span><b>${fmt(k==="loot"?gmCountN[k]:gmCount[k]||0)}</b> ${nm2[k]}${k==="loot"?` at <b>${fmt(gmCount[k]||0)}</b> spots`:""}</span>`);
-  $("gmStatus").innerHTML = parts.join("") || `<span class="muted">No layer is on.</span>`;
+  const parts=[];
+  for(const k of ["shops","mach","loot","locks","banks","mail","people","ore","codes"]) if(GM[k]) parts.push(`<span><b>${fmt(k==="loot"?gmCountN[k]:gmCount[k]||0)}</b> ${esc(L("gms_"+k))}${k==="loot"?" "+L("gmsat",`<b>${fmt(gmCount[k]||0)}</b>`):""}</span>`);
+  $("gmStatus").innerHTML = parts.join("") || `<span class="muted">${esc(L("gmsnone"))}</span>`;
   const c=$("gmLayCnt"); if(c){ c.textContent=parts.length; c.hidden=!parts.length; }
 }
 function gmBuildLegend(){
