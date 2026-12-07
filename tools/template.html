@@ -54,12 +54,12 @@
     <input type="search" id="q" placeholder="Search recipe, ingredient or station…" aria-label="Search">
     <select id="stSel" aria-label="Workstation"></select>
     <label class="toggle"><input type="checkbox" id="shopOnly"> Show only what I can make</label>
-    <button type="button" class="hintbtn" id="ownHint" hidden>Tick your workstations in ⚙ Settings to make this exact</button>
     <label class="toggle"><input type="checkbox" id="rmOnly"> Sells for RM</label>
     <button type="button" class="btn" id="machBtn" aria-expanded="false" aria-controls="machBar">🛠 Machines</button>
     <button type="button" class="btn" id="setBtn" aria-haspopup="dialog" aria-controls="settings">⚙ Settings <span class="cnt" id="setCnt" hidden></span></button>
     <select id="sortSel" aria-label="Sort by"></select>
   </div>
+  <button type="button" class="hintbtn" id="ownHint" hidden>Tick your workstations in ⚙ Settings to make this exact</button>
   <div class="machbar" id="machBar" hidden></div>
   <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
   <div class="status" id="rstatus" role="status"></div>
@@ -626,7 +626,7 @@
     <label class="inl">Label / bottle <input type="number" id="labelCost" value="0" min="0" step="1" style="width:64px"> OC</label>
   </div></div>
   <div class="sgroup"><h3>Consequences</h3><div class="controls">
-    <select id="riskSel" aria-label="Consequences"><option value="">Any consequences</option><option value="none">No consequence tags</option><option value="any">Only with consequences</option></select>
+    <select id="riskSel" aria-label="Consequences"><option value="">Any consequences</option><option value="none">No consequence tags</option><option value="any">Only with consequences</option><option value="nocert">Hide “Needs certificate”</option></select>
   </div></div>
   <div class="sgroup" id="ownGroup"><h3>My workstations</h3>
     <p class="note">Tick the workstations you have. “Show only what I can make” then hides recipes whose chain needs another one. With nothing ticked it shows recipes whose chain starts from shop-bought items.</p>
@@ -674,6 +674,15 @@
  <span data-k="shiftw">shift {0} h</span>
  <span data-k="slotsw">{0} slots</span>
  <span data-k="cvrate">At your rate: 1 RM = {0} OC (change it in ⚙ Settings).</span>
+ <span data-k="onmap">Show where this shop is on the map</span>
+ <span data-k="allmap">All shops on the map</span>
+ <span data-k="lootmap">Loot spots on the map</span>
+ <span data-k="ivalue">Value {0} OC</span>
+ <span data-k="ireno">Renovation material</span>
+ <span data-k="igores">Open in Resources</span>
+ <span data-k="igosurv">See it in Survival</span>
+ <span data-k="igomake">How to make it</span>
+ <span data-k="iintro">Everything the game files say about this item. The links jump to the tab that covers each part.</span>
  <span data-k="curtip">OC = Obenseuer Coin, RM = Real Money. Click for the converter.</span>
  <span data-k="cleared">Everything is back to the defaults: filters, settings, ticks, plans and price edits.</span><span data-k="resetq">Reset all filters, settings, ticks, plans and price edits on this page to the defaults? The colour theme stays.</span><span data-k="undo">Undo</span><span data-k="result">Result</span><span data-k="buyw">Buy</span><span data-k="sellw">Sell</span><span data-k="harvest">Harvest {0} per plant</span><span data-k="regrow">then fruits again every {0} h</span><span data-k="dayonly">grows in daylight only</span>
  <span data-k="getanimal">Where to get one:</span><span data-k="noshop">not sold in shops; catch or breed one.</span><span data-k="axe">Slaughtering needs an axe.</span><span data-k="sellto">sell to</span><span data-k="nobuyer">no buyer in the game data</span><span data-k="learnh">Where to learn it</span><span data-k="known">Known from the start.</span>
@@ -709,10 +718,11 @@ const isLiq = id => IT[id] && (IT[id].c||[]).includes("Liquid");
 const unit = id => isLiq(id) ? " L" : "";
 const qtxt = (id,q) => (Math.round(q*100)/100) + (isLiq(id) ? " L" : " ×");
 const nm = id => IT[id] ? (IT[id].nd||IT[id].n) : String(id);
+const itemA = (id,txt) => IT[id]&&!IT[id].grp ? `<a class="lnk ilnk" href="#/i/${id}">${txt??esc(nm(id))}</a>` : (txt??esc(nm(id)));
 const rn = r => r.nd || r.n;   // display name of a recipe
 
 // ---------- state ----------
-const st = Object.assign({grp:"All", stn:"", q:"", sort:"profit", dir:-1, sellMod:1, buyMod:1, rm:10, fail:true, hide:false}, load("st",{}));
+const st = Object.assign({grp:"All", stn:"", q:"", sort:"profit", dir:-1, sellMod:1, buyMod:1, rm:10, fail:true, hide:false, risk:"nocert"}, load("st",{}));   // new visitors: certificate-only valuables hidden (a chip shows it)
 st.q = "";
 const own = new Set(load("own", []));   // recipe ids standing for owned workstations (stable across languages)
 const saveSt = () => store("st", {grp:st.grp, stn:st.stn, sort:st.sort, dir:st.dir, sellMod:st.sellMod, buyMod:st.buyMod, rm:st.rm, fail:st.fail, hide:st.hide, shop:st.shop, rmo:st.rmo, risk:st.risk||"", pack:st.pack||"", packSrc:st.packSrc||"buy", label:st.label||0});
@@ -1055,7 +1065,7 @@ function renderTable(){
   if(stKey!==stations.join("|")+st.stn){ stKey=stations.join("|")+st.stn; $("stSel").innerHTML = `<option value="">All workstations</option>`+stations.map(s=>`<option value="${esc(s)}" ${s===st.stn?"selected":""}>${esc(STL[s])}</option>`).join(""); }
   const q=st.q.trim().toLowerCase();
   let rows=all.filter(o=>(st.grp==="All"||o.r.g0===st.grp)&&(!st.stn||o.r.st0===st.stn)
-    &&(!q||(o.r.n+" "+rn(o.r)+" "+ingText(o.r)+" "+o.r.st+" "+o.r.o.map(x=>nm(x[0])).join(" ")).toLowerCase().includes(q))&&(!st.hide||o.profit!=null)&&(!st.shop||canMake(o))&&(!st.rmo||rmBuyerOf(o.main))&&(!st.risk||(st.risk==="none"?!o.r.risk:st.risk==="any"?!!o.r.risk:(o.r.risk||[]).includes(st.risk))));
+    &&(!q||(o.r.n+" "+rn(o.r)+" "+ingText(o.r)+" "+o.r.st+" "+o.r.o.map(x=>nm(x[0])).join(" ")).toLowerCase().includes(q))&&(!st.hide||o.profit!=null)&&(!st.shop||canMake(o))&&(!st.rmo||rmBuyerOf(o.main))&&(!st.risk||(st.risk==="none"?!o.r.risk:st.risk==="any"?!!o.r.risk:st.risk==="nocert"?!(o.r.risk||[]).includes("valuable"):(o.r.risk||[]).includes(st.risk))));
   const cmp=(a,b)=>{ const x=val(a,st.sort), y=val(b,st.sort); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (typeof x==="string"?x.localeCompare(y):x-y)*st.dir; };
   $("head").innerHTML = COLS.map(([k,l,num,ns])=>`<th class="${num?"n":""}"${ns?"":` aria-sort="${st.sort===k?(st.dir>0?"ascending":"descending"):"none"}"`}>${ns?l:`<button type="button" class="thb" data-k="${k}">${l}<span class="ar" aria-hidden="true">${st.sort===k?(st.dir>0?"▲":"▼"):""}</span></button>`}${k==="profit"?" "+$("tplProfit").innerHTML:""}</th>`).join("");
   $("sortSel").innerHTML = COLS.filter(c=>!c[3]).map(([k,l])=>`<option value="${k}" ${st.sort===k?"selected":""}>${L("sortby")} ${l}</option>`).join("");
@@ -1315,7 +1325,7 @@ function renderDetail(rid){
     {t:"Sell", b:o.sell!=null?`Best buyer: ${o.buyer}, about ${fmt(o.sell)} OC each${unit(o.main)?" per litre":""}${isLiq(o.main)?". Bottle it first: wine bottles and fancy glass bottles pay the most.":""}`:"No trader in the game buys this item.", ic:null, mc:"Market"}];
   const done=stepsDone[rid]||[], nd=allSteps.filter((_,i)=>done[i]).length;
   const rawCost=Object.entries(raw).reduce((a,[k,q])=>a+unitCost(+k)*q,0);
-  const rawRows=Object.entries(raw).sort((a,b)=>unitCost(+b[0])*b[1]-unitCost(+a[0])*a[1]).map(([k,q])=>{k=+k; return `<li><span>${ico(k,20)}${qtxt(k,q)} ${esc(nm(k))}</span><span class="note" style="text-align:right">${fmt(unitCost(k)*q)} OC · ${srcHtml(k)}</span></li>`;}).join("");
+  const rawRows=Object.entries(raw).sort((a,b)=>unitCost(+b[0])*b[1]-unitCost(+a[0])*a[1]).map(([k,q])=>{k=+k; return `<li><span>${ico(k,20)}${qtxt(k,q)} ${itemA(k)}</span><span class="note" style="text-align:right">${fmt(unitCost(k)*q)} OC · ${srcHtml(k)}</span></li>`;}).join("");
   $("dTitle").textContent = rn(r);
   $("dBody").innerHTML = `
     <div class="dhead">${ico(o.main,64)}<div><h2 id="dH" tabindex="-1">${esc(rn(r))}</h2><div class="facts"><span>${esc(r.st)}</span><span>${esc(r.g)}</span>${r.sk0&&r.sk0!=="None"?`<span>Skill: ${esc(r.sk)}</span>`:""}<span>${esc(L("failx",Math.round(r.f*100)))}${r.fb!==r.f?" "+esc(L("failbase",Math.round(r.fb*100))):""}</span>${hasQ(r)?`<span>${esc(L("iqual",NF[2].format(qmean(qualOf(r))),NF[2].format(qmul(qualOf(r)))))}</span>`:""}<span>Time ${tfmt(r.t)}</span>${r.ms?`<span>Min. skill ${r.ms}</span>`:""}${r.req?"<span>Recipe must be learned</span>":""}${r.sc?`<span>Scaled ×${r.sc} from game ratio</span>`:""}</div></div></div>
@@ -1380,7 +1390,9 @@ function showTab(t){
 }
 function applyRoute(){
   const h=location.hash, m=h.match(/^#\/r\/(-?\d+)$/);
-  if(m){ if(!/^#\/r\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(m[1]); return; }
+  if(m){ if(!/^#\/[ri]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(m[1]); return; }
+  const mi=h.match(/^#\/i\/(\d+)$/);
+  if(mi){ if(!/^#\/[ri]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(mi[1], true); return; }
   prevHash=h;
   if($("detail").open){ $("detail").close(); }
   const t=(h.match(/^#\/(\w+)$/)||[])[1] || LEGACY[h.slice(1)] || curTab;
@@ -1388,16 +1400,16 @@ function applyRoute(){
   showTab(TABS.includes(t)?t:"recipes");
   if(changed) window.scrollTo(0,0);
 }
-function openDetail(rid){
+function openDetail(rid, item){
   if(!$("detail").open){ opener=document.activeElement;
     if(matchMedia("(min-width:1280px)").matches){ $("detail").show(); document.body.classList.add("split"); } else $("detail").showModal(); }
-  curRid=rid; renderDetail(rid); $("dBody").scrollTop=0;
+  curRid=item?null:rid; if(item) renderItem(rid); else renderDetail(rid); $("dBody").scrollTop=0;
   document.querySelectorAll("#body tr").forEach(tr=>{ const a=tr.querySelector("a.nm"); tr.classList.toggle("sel", !!a && a.getAttribute("href")==="#/r/"+rid); });
   const hh=$("dH"); if(hh) hh.focus({preventScroll:true});
 }
 $("detail").addEventListener("close", ()=>{
   document.body.classList.remove("split"); document.querySelectorAll("#body tr.sel").forEach(x=>x.classList.remove("sel"));
-  if(/^#\/r\//.test(location.hash)){ if(pushedPanel){ pushedPanel=false; history.back(); } else history.replaceState(null,"","#/"+curTab); prevHash="#/"+curTab; }
+  if(/^#\/[ri]\//.test(location.hash)){ if(pushedPanel){ pushedPanel=false; history.back(); } else history.replaceState(null,"","#/"+curTab); prevHash="#/"+curTab; }
   let f=opener && opener.isConnected ? opener : document.querySelector(`#body a[href="#/r/${curRid}"]`);
   if(f) f.focus({preventScroll:false});
   curRid=null;
@@ -1463,7 +1475,7 @@ function applyLangView(){
 }
 function switchLang(href){
   saveLangView();
-  if(/^#\/r\//.test(location.hash)){ location.href=href+location.hash; return; }
+  if(/^#\/[ri]\//.test(location.hash)){ location.href=href+location.hash; return; }
   const marks=[...document.querySelectorAll("#tab-"+curTab+" :is(h2,h3,.panel,.tiles,.refgrid)")];
   let anchor=null, off=window.scrollY;
   marks.forEach((el,i)=>{ const top=el.getBoundingClientRect().top; if(top<=4){ anchor=i; off=-top; } });
@@ -1472,7 +1484,7 @@ function switchLang(href){
 }
 function restoreLangPos(){
   let s=null; try{ s=JSON.parse(localStorage.getItem("ob-langpos")); localStorage.removeItem("ob-langpos"); }catch(e){}
-  if(!s || Date.now()-s.t>15000 || /^#\/r\//.test(location.hash) || s.tab!==curTab) return;
+  if(!s || Date.now()-s.t>15000 || /^#\/[ri]\//.test(location.hash) || s.tab!==curTab) return;
   const marks=[...document.querySelectorAll("#tab-"+curTab+" :is(h2,h3,.panel,.tiles,.refgrid)")];
   const el=s.i!=null ? marks[s.i] : null;
   const y = el ? el.getBoundingClientRect().top+window.scrollY+s.off : s.y;
@@ -1570,12 +1582,12 @@ function renderSources(){
   const f=sq.trim().toLowerCase(), ro=$("sRenoOnly").checked, ns=$("sNoShop").checked;
   const rows=ids.filter(id=>(!f||nm(id).toLowerCase().includes(f))&&(!ro||RENO_USED.has(id))&&(!ns||!IT[id].b));
   $("sbody").innerHTML = rows.slice(0,400).map(id=>{ const it=IT[id];
-    const buy=(it.b||[]).map(([k,p])=>[k,rmTo(p,TR[k].bc)]).sort((a,b)=>a[1]-b[1]).map(([k,v])=>`<li>${esc(TR[k].n)} <b>${fmt(TR[k].bc==="RM"?v/st.rm:v)}</b><span class="cur">${TR[k].bc}</span> <span class="muted">${esc(TR[k].loc)}</span></li>`).join("");
+    const buy=(it.b||[]).map(([k,p])=>[k,rmTo(p,TR[k].bc)]).sort((a,b)=>a[1]-b[1]).map(([k,v])=>`<li>${esc(TR[k].n)}${pinA(k)} <b>${fmt(TR[k].bc==="RM"?v/st.rm:v)}</b><span class="cur">${TR[k].bc}</span> <span class="muted">${esc(TR[k].loc)}</span></li>`).join("")+((()=>{ const a=allPinA((it.b||[]).map(x=>x[0])); return a?`<li>${a}</li>`:""; })());
     const sell=(it.s||[]).slice(0,2).map(([k,p])=>`<li>${esc(TR[k].n)} <b>${fmt(TR[k].sc==="RM"?p/10:p)}</b><span class="cur">${TR[k].sc}</span></li>`).join("");
     const mk=(MAKES[id]||[]).slice(0,3).map(r=>`<li><a class="lnk" href="#/r/${r.id}">${esc(r.st)}</a>: ${esc(r.i.map(([k,q])=>qtxt(k,q)+" "+nm(k)).join(" + "))}</li>`).join("");
-    return `<tr><td>${ico(id,22)}<b>${esc(it.nd||it.n)}</b>${RENO_USED.has(id)?' <span class="badge">renovation</span>':""}</td><td class="n">${fmt(it.v)}</td>
+    return `<tr><td>${ico(id,22)}<b>${itemA(id)}</b>${RENO_USED.has(id)?' <span class="badge">renovation</span>':""}</td><td class="n">${fmt(it.v)}</td>
       <td class="small">${buy?`<ul class="srcl">${buy}</ul>`:'<span class="muted">not sold</span>'}</td><td class="small">${sell?`<ul class="srcl">${sell}</ul>`:'<span class="muted">—</span>'}</td>
-      <td class="small">${mk?`<ul class="srcl">${mk}</ul>`:'<span class="muted">—</span>'}</td><td class="small">${esc(GATHER[it.n]||"")}${it.loot?`<div class="muted">Loot: ${esc(it.loot.join(", "))}</div>`:""}</td><td class="small">${usedInHtml(id)}</td></tr>`; }).join("")
+      <td class="small">${mk?`<ul class="srcl">${mk}</ul>`:'<span class="muted">—</span>'}</td><td class="small">${esc(GATHER[it.n]||"")}${it.loot?`<div class="muted">Loot: ${esc(it.loot.join(", "))}</div>${MLD?`<a class="lnk" href="#/map" data-mapitem="${esc(it.n)}">📍 ${esc(L("lootmap"))}</a>`:""}`:""}</td><td class="small">${usedInHtml(id)}</td></tr>`; }).join("")
     + (rows.length>400?`<tr><td colspan="7" class="muted">${rows.length-400} more — narrow the search.</td></tr>`:"");
   if(!rows.length) $("sbody").innerHTML=`<tr><td colspan="7" class="muted">${esc(L("vnone"))}</td></tr>`;
 }
@@ -1878,7 +1890,7 @@ function renderConsum(){
   $("vbody").innerHTML = rows.map(x=>{
     const add=[x.aa&&`Alcohol habit ${nx(x.aa)}`, x.am&&`Mushroom habit ${nx(x.am)}`, x["as"]&&`Smoking habit ${nx(x["as"])}`].filter(Boolean).join(", "), asum=(x.aa||0)+(x.am||0)+(x["as"]||0);
     const oth=[x.hy!=null&&`Hygiene ${snx(x.hy)}`, x.ti!=null&&`Tiredness ${snx(x.ti)}`, x.ni!=null&&`Nicotine ${snx(x.ni)}`, x.bl!=null&&`Bleeding ${snx(x.bl)}`, x.sp&&`${SPECL[x.sp[0]]||x.sp[0]} ${snx(x.sp[1])}`].filter(Boolean).join(", ");
-    return `<tr><td>${ico(x.i,22)}<b>${esc(fnm(x.i))}</b>${x.u?` <span class="muted small">Uses: ${x.u}</span>`:""}</td><td class="small">${esc(TYPEL[typeOf(x)]||x.y)}</td>
+    return `<tr><td>${ico(x.i,22)}<b>${itemA(x.i,esc(fnm(x.i)))}</b>${x.u?` <span class="muted small">Uses: ${x.u}</span>`:""}</td><td class="small">${esc(TYPEL[typeOf(x)]||x.y)}</td>
       <td class="n" data-sort="${x.fo??""}">${x.fo==null?"—":nx(x.fo)}</td><td class="n" data-sort="${x.dr??""}">${x.dr==null?"—":nx(x.dr)}</td>${nc(x.hp,cs(x.hp,1))}${nc(x.dp,cs(x.dp,-1))}
       <td class="n" data-sort="${x["in"]??""}">${x["in"]==null?"—":nx(x["in"])}</td><td class="n" data-sort="${x.hi??""}">${x.hi==null?"—":nx(x.hi)}</td><td class="small" data-sort="${asum||""}">${esc(add)||"—"}</td>
       <td class="n" data-sort="${x.sm??""}">${x.sm==null&&x.sr==null?"—":`<span class="${cs(x.sm!=null?x.sm:x.sr,-1)}">${x.sm!=null?snx(x.sm)+" %":""}</span>${x.sr!=null?` <span class="muted small">${snx(x.sr)}/h</span>`:""}`}</td>
@@ -1960,7 +1972,7 @@ document.addEventListener("input", e=>{ const t=e.target;
 const MND = FEAT.money, HMD = FEAT.home;
 const iname = x => typeof x==="number" ? (IT[x] ? nm(x) : ((MND&&MND.nn&&MND.nn[x])||String(x))) : String(x).replace(/^F:/,"");
 const mm = (a,b) => a===b ? nx(a) : nx(a)+"–"+nx(b);
-const ichip = (x,q) => `<span class="ingp">${typeof x==="number" ? ico(x) : ""}${q!=null ? nx(q)+" × " : ""}${esc(iname(x))}${typeof x==="string"&&x.startsWith("F:") ? ` <span class="muted">(furniture)</span>` : ""}</span>`;
+const ichip = (x,q) => `<span class="ingp">${typeof x==="number" ? ico(x) : ""}${q!=null ? nx(q)+" × " : ""}${typeof x==="number" ? itemA(x,esc(iname(x))) : esc(iname(x))}${typeof x==="string"&&x.startsWith("F:") ? ` <span class="muted">(furniture)</span>` : ""}</span>`;
 const hsec = s => tfmt(s/60);
 const cardx = (k,v,d="") => `<div><div class="k">${k}</div><div class="v">${v}</div>${d?`<div class="note">${d}</div>`:""}</div>`;
 const BANKMODE = {Exchange:`Exchange only`, Both:`Exchange and bank`, WithdrawOnly:`Cash machine, withdraw only`, Deposit:`Deposit only`};
@@ -2554,6 +2566,13 @@ function wMapLink(name){
   const pls=[...new Set(s.map(x=>gmN(WD.places[x.pl])))];
   return `<a class="lnk" href="#/map" data-person="${esc(name)}">${esc(pls.slice(0,3).join(", "))}${pls.length>3?` +${pls.length-3}`:""} · map</a>`;
 }
+// map links from item lists: one shop, or every shop that sells an item (on the map holding most of them)
+const shopLocs = k => (MAPLOC[TR[k].n]||(TR[k].scenes||[]).map(sc=>SCENELOC[sc]).filter(Boolean));
+const pinA = k => shopLocs(k).length ? ` <a class="lnk pin" href="#/map" data-shopmap="${k}" title="${esc(L("onmap"))}" aria-label="${esc(L("onmap"))}">📍</a>` : "";
+const allPinA = ks => { ks=ks.filter(k=>shopLocs(k).length); return ks.length>1 ? `<a class="lnk" href="#/map" data-shopmap="${ks.join(",")}">📍 ${esc(L("allmap"))} (${ks.length})</a>` : ""; };
+document.addEventListener("click", e=>{ const a=e.target.closest("[data-shopmap]"); if(!a) return; e.preventDefault();
+  const pts={}; for(const k of a.dataset.shopmap.split(",")) for(const [mp,x,y] of shopLocs(+k)) (pts[mp] ||= []).push([x,y]);
+  const mp=Object.keys(pts).sort((a,b)=>pts[b].length-pts[a].length)[0]; if(mp) wGoto("shops", MAPK.indexOf(mp), pts[mp]); });
 // map search: traders and shops (their doors) and people; picks switch the map, tick the layer and zoom
 let gmIdx=null;
 function gmIndex(){
@@ -2977,7 +2996,7 @@ function finderCard(id){
   const shopIds=new Set([...(it.b||[]).map(x=>x[0]), ...a[0].map(x=>x[0])]), rare=new Map(a[0]);
   const shops=[...shopIds].map(k=>{ const b=(it.b||[]).find(x=>x[0]===k), t=TR[k], p=b?b[1]:(t.bc==="RM"?it.v/10:it.v)*t.bx; return {k,t,p,est:!b}; }).sort((x,y)=>rmTo(x.p,x.t.bc)-rmTo(y.p,y.t.bc));
   box.push(refbox(`Shops (${shops.length})`, shops.length ? shops.slice(0,14).map(({k,t,p,est})=>{ const h=hstate(t);
-    return `<b>${esc(t.n)}</b> ${fmt(p)} <span class="cur">${t.bc}</span>${est?" "+ESTB:""} <span class="muted">${esc(t.loc)}</span> <span class="hst ${h.open?"on":h.open===false?"off":"na"}">${esc(h.open==null?"—":h.open?L("hopen"):L("hshut"))}</span>${rare.get(k)?` <span class="muted">sometimes in stock</span>`:""}`; }).concat(shops.length>14?[`<span class="muted">+${shops.length-14} more</span>`]:[]) : [`<span class="muted">not sold in any shop</span>`]));
+    return `<b>${esc(t.n)}</b>${pinA(k)} ${fmt(p)} <span class="cur">${t.bc}</span>${est?" "+ESTB:""} <span class="muted">${esc(t.loc)}</span> <span class="hst ${h.open?"on":h.open===false?"off":"na"}">${esc(h.open==null?"—":h.open?L("hopen"):L("hshut"))}</span>${rare.get(k)?` <span class="muted">sometimes in stock</span>`:""}`; }).concat(shops.length>14?[`<span class="muted">+${shops.length-14} more</span>`]:[]).concat(allPinA(shops.map(x=>x.k))?[allPinA(shops.map(x=>x.k))]:[]) : [`<span class="muted">not sold in any shop</span>`]));
   const mk=[]; for(const lv of a[1]) for(const [n,f] of (ASK.src.mk[lv]||[])) mk.push(`<b>${esc(n)}</b> about ${fmt(it.v*f)} OC ${ESTB} <span class="muted">base × ${nx(f)}</span>`);
   if(mk.length) box.push(refbox(`Markets`, mk));
   const lc=new Map(); for(const [c,r] of a[2]) lc.set(c, lc.has(c)?Math.min(lc.get(c),r):r);
@@ -2992,8 +3011,34 @@ function finderCard(id){
   const trees=(HMD&&HMD.tree||[]).filter(t=>t.y.some(y=>y[0]===id)&&!fm.some(x=>x.startsWith(esc(t.n)))).map(t=>{ const y=t.y.find(y=>y[0]===id); return `${esc(t.n)} <span class="muted">${mm(y[1],y[2])} per grown tree</span>`; });
   if(fm.length||trees.length||GATHER[it.n]) box.push(refbox(`Grown or gathered`, [...fm,...trees,...(GATHER[it.n]?[esc(GATHER[it.n])]:[])]));
   if(box.length===1 && !shops.length) box.push(`<p class="note">No source found in the game files. Quest rewards, mail, gifts and unscanned chests are not covered.</p>`);
-  return `<div class="panel finder"><h3>${ico(id,24)} ${esc(nm(id))} <span class="muted small">value ${fmt(it.v)} OC · id ${id}</span></h3><div class="refgrid">${box.join("")}</div><div class="small">Used in: ${usedInHtml(id)}</div></div>`;
+  return `<div class="panel finder"><h3>${ico(id,24)} ${itemA(id)} <span class="muted small">value ${fmt(it.v)} OC · id ${id}</span></h3><div class="refgrid">${box.join("")}</div><div class="small">Used in: ${usedInHtml(id)}</div></div>`;
 }
+// ----- item page (#/i/<id>): everything about one item in one panel, with links to the tabs that cover it
+function renderItem(id){
+  const it=IT[id]; if(!it){ location.hash=""; return; }
+  $("dTitle").textContent=nm(id);
+  const sv=SVD ? SVD.items.find(x=>x.i==id) : null, go=[];
+  const facts=[`<span>${esc(L("ivalue",fmt(it.v)))}</span>`, RENO_USED.has(+id)?`<span>${esc(L("ireno"))}</span>`:"", sv?`<span>${esc(TYPEL[typeOf(sv)]||sv.y)}</span>`:""].filter(Boolean).join("");
+  const sell=(it.s||[]).map(([k,p])=>`<b>${esc(TR[k].n)}</b>${pinA(k)} ${fmt(TR[k].sc==="RM"?p/10:p)} <span class="cur">${TR[k].sc}</span> <span class="muted">${esc(TR[k].loc)}</span>`);
+  const sellBox=refbox(`Who buys it (${sell.length})`, sell.length?sell.slice(0,10).concat(sell.length>10?[`<span class="muted">+${sell.length-10} more</span>`]:[]):[`<span class="muted">No trader buys it.</span>`]);
+  let effBox="";
+  if(sv){ const e=[sv.fo!=null&&`Fills hunger ${snx(sv.fo)}`, sv.dr!=null&&`Fills thirst ${snx(sv.dr)}`, sv.hp!=null&&`Health ${snx(sv.hp)}`, sv.dp!=null&&`Mood ${snx(sv.dp)} <span class="muted">(minus is better)</span>`, sv["in"]!=null&&`Drunk ${snx(sv["in"])}`, sv.hi!=null&&`High ${snx(sv.hi)}`,
+      sv.hy!=null&&`Hygiene ${snx(sv.hy)}`, sv.ti!=null&&`Tiredness ${snx(sv.ti)}`, sv.bl!=null&&`Bleeding ${snx(sv.bl)}`, sv.sp&&`${esc(SPECL[sv.sp[0]]||sv.sp[0])} ${snx(sv.sp[1])}`,
+      sv.aa&&`Alcohol habit ${nx(sv.aa)}`, sv.am&&`Mushroom habit ${nx(sv.am)}`, sv["as"]&&`Smoking habit ${nx(sv["as"])}`].filter(Boolean);
+    if(e.length) effBox=refbox(`When you use it`, e); go.push(`<a class="lnk" href="#/survival" data-fill="vq:survival" data-v="${esc(fnm(+id))}">${esc(L("igosurv"))}</a>`); }
+  const qn=it.n.toLowerCase(), qs=(QD&&qn.length>3) ? QD.q.filter(q=>[q.d,...(q.s||[]).map(x=>x.t)].some(t=>t&&t.toLowerCase().includes(qn))) : [];
+  const qBox=qs.length?refbox(`Quests that mention it (${qs.length})`, qs.slice(0,8).map(q=>`<a class="lnk" href="#/quests" data-fill="qSearch:quests" data-v="${esc(it.n)}">${esc(gmN(q.n))}</a>`)):"";
+  go.unshift(`<a class="lnk" href="#/sourcing" data-fill="sq:sourcing" data-v="${esc(nm(id))}">${esc(L("igores"))}</a>`);
+  if(MAKES[id]) go.push(`<a class="lnk" href="#/r/${MAKES[id][0].id}">${esc(L("igomake"))}</a>`);
+  if(it.loot&&MLD) go.push(`<a class="lnk" href="#/map" data-mapitem="${esc(it.n)}">📍 ${esc(L("lootmap"))}</a>`);
+  const card=finderCard(+id).replace(/^<div[^>]*><h3>[\s\S]*?<\/h3>/,"<div>");
+  $("dBody").innerHTML = `<div class="dhead">${ico(+id,64)}<div><h2 id="dH" tabindex="-1">${esc(nm(id))}</h2><div class="facts">${facts}</div></div></div>
+    <p class="note">${esc(L("iintro"))}</p><div class="igo">${go.join(" · ")}</div>
+    <div class="refgrid">${sellBox}${effBox}${qBox}</div>${card}`;
+}
+// "go to" links: fill the search box of the target tab, then let the hash change show it
+document.addEventListener("click", e=>{ const a=e.target.closest("[data-fill]"); if(!a) return; const [inp,tab]=a.dataset.fill.split(":"), i=$(inp); if(!i) return;
+  i.value=a.dataset.v; if(inp==="sq") sq=a.dataset.v; dirtyTabs.add(tab); });
 function renderFinder(){
   const q=($("sq").value||"").trim().toLowerCase(), box=$("sFind");
   if(q.length<2){ box.innerHTML=""; return; }

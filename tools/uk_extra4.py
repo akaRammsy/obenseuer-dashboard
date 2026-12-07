@@ -1,6 +1,22 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"Hide “Needs certificate”": "Сховати «Потрібен сертифікат»",
+"Fills hunger": "Втамовує голод",
+"Fills thirst": "Втамовує спрагу",
+"Value {0} OC": "Вартість {0} OC",
+"Open in Resources": "Відкрити в «Ресурсах»",
+"See it in Survival": "Дивитися у «Виживанні»",
+"How to make it": "Як виготовити",
+"Everything the game files say about this item. The links jump to the tab that covers each part.": "Усе, що файли гри кажуть про цей предмет. Посилання ведуть на вкладку, де про це докладніше.",
+"Who buys it (": "Хто купує (",
+"No trader buys it.": "Жоден торговець не купує.",
+"(minus is better)": "(мінус — краще)",
+"When you use it": "Коли використовуєш",
+"Quests that mention it (": "Квести, де його згадано (",
+"Show where this shop is on the map": "Показати цю крамницю на карті",
+"All shops on the map": "Усі крамниці на карті",
+"Loot spots on the map": "Місця луту на карті",
 "Settings": "Налаштування",
 "Reset": "Скинути",
 "Settings: prices, RM rate, workstations, skills": "Налаштування: ціни, курс RM, верстати, навички",

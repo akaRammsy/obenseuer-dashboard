@@ -6,7 +6,7 @@
   --f-ui:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --f-data:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,"Liberation Mono",monospace;
-  --fs-0:clamp(.78rem,.74rem + .15vw,.84rem);
+  --fs-0:clamp(.8125rem,.78rem + .15vw,.875rem);
   --fs-1:clamp(.875rem,.84rem + .15vw,.94rem);
   --fs-2:clamp(1rem,.95rem + .25vw,1.13rem);
   --fs-3:clamp(1.25rem,1.05rem + .9vw,1.75rem);
@@ -558,3 +558,9 @@ h1,h2{overflow-wrap:anywhere;hyphens:auto}
 .badge.nextb{border-color:var(--accent);color:var(--accent)}
 .gmfind{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .gmfind input[type=search]{flex:1 1 280px;max-width:520px;padding:8px 12px}
+.lnk.pin{text-decoration:none;font-size:.95em;padding:0 2px}
+.igo{margin:6px 0 12px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.dhead .facts span+span::before{content:""}
+a.ilnk{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+a.ilnk:hover{color:var(--accent)}
+#ownHint:not([hidden]){display:block;margin:-6px 0 10px}

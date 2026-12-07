@@ -1,5 +1,28 @@
 [
  {
+  "version": "2.0.5",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Item pages: click an item name (Resources, recipe ingredients, Survival) to see everything about it in one panel: value, who buys and sells it, effects when used, how to make it, loot, quests, and links to the right tabs.",
+   "Resources: a 📍 next to each shop shows it on the map, plus “All shops on the map” and “Loot spots on the map”.",
+   "Recipes: first-time visitors no longer see certificate-only gold items on top (filter chip, one click to show them).",
+   "Small text is a little larger; the workstation hint sits under the toolbar instead of breaking it."
+  ],
+  "uk": [
+   "Сторінки предметів: натисніть назву предмета («Ресурси», інгредієнти рецептів, «Виживання»), щоб побачити все про нього в одній панелі: вартість, хто купує й продає, дію при використанні, як виготовити, лут, квести й посилання на потрібні вкладки.",
+   "«Ресурси»: 📍 біля кожної крамниці показує її на карті, а також «Усі крамниці на карті» й «Місця луту на карті».",
+   "Рецепти: новим відвідувачам угорі більше не показуються золоті речі, які продаються лише із сертифікатом (фільтр-чіп, один клік — і вони знову видні).",
+   "Дрібний текст трохи більший; підказка про верстати тепер під панеллю інструментів і не ламає її."
+  ],
+  "fi": [
+   "Esinesivut: napsauta esineen nimeä (Resurssit, reseptien ainekset, Selviytyminen) nähdäksesi kaiken siitä yhdessä paneelissa: arvo, kuka ostaa ja myy, vaikutukset käytettäessä, valmistus, loot, tehtävät ja linkit oikeille välilehdille.",
+   "Resurssit: 📍 jokaisen kaupan vieressä näyttää sen kartalla, lisäksi ”Kaikki kaupat kartalla” ja ”Lootpaikat kartalla”.",
+   "Reseptit: uudet kävijät eivät enää näe ylimpänä kultaesineitä, jotka myydään vain sertifikaatilla (suodatinsiru, yksi napsautus näyttää ne).",
+   "Pieni teksti on hieman isompaa; työpistevihje on nyt työkalurivin alla eikä riko sitä."
+  ]
+ },
+ {
   "version": "2.0.4",
   "date": "2026-12-07",
   "game": "0.5.19",
