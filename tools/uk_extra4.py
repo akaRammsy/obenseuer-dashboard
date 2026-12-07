@@ -1,6 +1,12 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+"The game’s own blueprint drawings. Click a floor in the building view, then click a level (I, II, III…) to plan it and the levels before it; the Plan ticks below follow. Click the highest planned level again to un-plan it. Mark finished upgrades as Done in the planner below.": "Власні креслення гри. Клацніть поверх у вигляді будинку, потім клацніть рівень (I, II, III…), щоб запланувати його й попередні рівні; позначки «План» нижче оновляться самі. Клацніть найвищий запланований рівень ще раз, щоб зняти план. Готові покращення позначайте «Готово» в планувальнику нижче.",
+"The game’s blueprint of the building at the top: each floor is coloured by your progress. Open a floor and click a level to plan it; the planner below ticks it for you.": "Креслення будинку зверху: кожен поверх розфарбовано за вашим поступом. Відкрийте поверх і клацніть рівень, щоб запланувати його; планувальник нижче поставить позначку сам.",
+"click to plan": "клацніть, щоб запланувати",
+"planned; click to un-plan": "заплановано; клацніть, щоб зняти",
+"done": "готово",
+
 "Fill in your skills, learned recipes, inventory and money from a save. Pick": "Заповніть навички, вивчені рецепти, інвентар і гроші зі збереження. Виберіть",
 "Globals.tnmt": "Globals.tnmt",
 "sheet narrow": "sheet narrow",

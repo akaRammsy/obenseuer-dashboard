@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.8.1",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Tenement blueprint: click a level (I, II, III…) next to the drawing to plan it and the levels before it. The page no longer jumps down; the Plan ticks in the planner below follow. Click the highest planned level again to un-plan."
+  ],
+  "uk": [
+   "Креслення будинку: клацніть рівень (I, II, III…) біля креслення, щоб запланувати його й попередні рівні. Сторінка більше не стрибає вниз; позначки «План» у планувальнику нижче оновлюються самі. Клацніть найвищий запланований рівень ще раз, щоб зняти план."
+  ],
+  "fi": [
+   "Talon pohjapiirros: napsauta tasoa (I, II, III…) piirroksen vieressä suunnitellaksesi sen ja edeltävät tasot. Sivu ei enää hyppää alas; alla olevan suunnittelijan Suunnitelma-rastit päivittyvät. Napsauta korkeinta suunniteltua tasoa uudelleen poistaaksesi suunnitelman."
+  ]
+ },
+ {
   "version": "2.8.0",
   "date": "2026-12-07",
   "game": "0.5.19",

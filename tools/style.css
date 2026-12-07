@@ -664,10 +664,9 @@ body.tabdrag .nav a{cursor:grabbing}
 .bpband.s-done rect{fill:rgba(47,158,68,.28)}.bpband.s-plan rect{fill:rgba(28,126,214,.3)}.bpband.s-avail rect{fill:rgba(245,159,0,.22)}.bpband.s-lock rect{fill:rgba(255,255,255,.04)}
 .bpband:hover rect,.bpband:focus rect{stroke:#ffd43b}
 .bpside h3{margin:0 0 6px}
-.bpg{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;margin:0 0 6px;color:var(--ink);cursor:pointer;font:inherit}
-.bpg:hover{border-color:var(--acc)}
-.bppips{display:flex;gap:4px;flex-wrap:wrap}.bppips i{font-style:normal;font-size:.72rem;font-weight:700;min-width:26px;text-align:center;padding:1px 4px;color:#fff}
-.bppips i.s-avail{color:var(--on-acc)}
+.bpg{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;margin:0 0 6px;color:var(--ink);font:inherit}
+.bppips{display:flex;gap:4px;flex-wrap:wrap}.bppips button{border:0;cursor:pointer;border-radius:3px;font-family:inherit;line-height:1.4}.bppips button:hover{outline:2px solid var(--acc);outline-offset:1px}.bppips button.s-done{cursor:default}.bppips i,.bppips button{font-style:normal;font-size:.72rem;font-weight:700;min-width:26px;text-align:center;padding:1px 4px;color:#fff}
+.bppips i.s-avail,.bppips button.s-avail{color:var(--on-acc)}
 tr.cat.rflash td{outline:2px solid var(--acc);outline-offset:-2px}
 @media (max-width:900px){.bpwrap{grid-template-columns:1fr}}
 /* 2.3.1 floating sections + top */
