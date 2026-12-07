@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.5.2",
+  "date": "2026-12-07",
+  "game": "0.5.19",
+  "en": [
+   "Ukrainian and Finnish: the Live window, two map layers, the map's zoom buttons and a few help terms were still in English. Now translated."
+  ],
+  "uk": [
+   "Українська й фінська: вікно Live, два шари карти, кнопки масштабу карти та кілька термінів у довідці ще були англійською. Тепер перекладено."
+  ],
+  "fi": [
+   "Ukraina ja suomi: Live-ikkuna, kaksi karttatasoa, kartan zoomauspainikkeet ja muutama ohjeen termi olivat vielä englanniksi. Nyt käännetty."
+  ]
+ },
+ {
   "version": "2.5.1",
   "date": "2026-12-07",
   "game": "0.5.19",

@@ -666,7 +666,7 @@
  </ol>
  <h4>Words used here</h4>
  <dl>
-  <dt>Fail</dt><dd>The chance that a craft gives a failure result.</dd>
+  <dt>Fail chance</dt><dd>The chance that a craft gives a failure result.</dd>
   <dt>Spoil speed</dt><dd>How fast a packed item goes bad.</dd>
  </dl>
  <h4>Common mistakes</h4>
@@ -892,7 +892,7 @@
  </ol>
  <h4>Words used here</h4>
  <dl>
-  <dt>closed</dt><dd>Shut that day.</dd>
+  <dt>Closed</dt><dd>Shut that day.</dd>
  </dl>
  <h4>Common mistakes</h4>
  <ul>
@@ -1100,9 +1100,9 @@
   <h2 id="lvH">Live: the dashboard follows your game</h2>
   <p>With the small <b>Obenseuer Live</b> plugin, the dashboard knows where you are and what time it is in the game. Then it shows:</p>
   <ul>
-   <li>a “you are here” dot on the maps, and a map that follows you;</li>
-   <li>the walking time to each shop, and whether it is still open when you get there;</li>
-   <li>opening hours set to the game clock, so “open now” really means now;</li>
+   <li>a “you are here” dot on the maps, and a map that follows you.</li>
+   <li>the walking time to each shop, and whether it is still open when you get there.</li>
+   <li>opening hours set to the game clock, so “open now” really means now.</li>
    <li>a map-only window you can put on a second screen while you play.</li>
   </ul>
   <p class="note">The plugin only reads. It changes nothing in the game or your saves, and it talks only to this computer (127.0.0.1). Nothing goes to the internet. Walking times are estimates in game minutes: a straight line plus a bit for streets.</p>
@@ -1167,7 +1167,7 @@
  <span data-k="lvlate">closes before you arrive</span>
  <span data-k="lvshut">closed then</span>
  <span data-k="lvother">on the other map</span>
- <span data-k="lvinside">inside</span>
+ <span data-k="lvinside">in a building</span>
  <span data-k="lvnear">Nearest shops</span>
  <span data-k="lvme">You are here</span>
  <span data-k="lvpromoh">Where am I?</span>
@@ -1224,7 +1224,7 @@
  <span data-k="bpper">per apartment</span>
  <span data-k="gs_help">Help centre</span>
  <span data-k="gs_station">crafting station</span>
- <span data-k="gs_guide">guide</span>
+ <span data-k="gs_guide">help guide</span><span data-k="zoomin">Zoom in</span><span data-k="zoomout">Zoom out</span><span data-k="attrib">Map credits</span>
  <span data-k="gs_pages">Pages</span>
  <span data-k="gs_items">Items</span>
  <span data-k="gs_recipes">Recipes</span>
@@ -1799,7 +1799,7 @@ function showMap(){
       src.addFeature(f); }
     layers.push(new ol.layer.Vector({source:src}));
     const pop=new ol.Overlay({element:$("mpop"),offset:[10,-10],positioning:"bottom-left"});
-    olMap=new ol.Map({target:el,layers,overlays:[pop],view:new ol.View({projection:proj,extent:M.extent,constrainOnlyCenter:true,resolutions:M.res.concat([M.res[M.res.length-1]/2]),enableRotation:false})});
+    olMap=new ol.Map({target:el,layers,overlays:[pop],controls:olCtl(),view:new ol.View({projection:proj,extent:M.extent,constrainOnlyCenter:true,resolutions:M.res.concat([M.res[M.res.length-1]/2]),enableRotation:false})});
     const ext=src.getExtent();
     if(src.getFeatures().length) olMap.getView().fit(ol.extent.buffer(ext, Math.max(ol.extent.getWidth(ext),ol.extent.getHeight(ext),20)*0.35),{maxZoom:4});
     else olMap.getView().fit(M.extent);
@@ -1814,6 +1814,7 @@ function showMap(){
   });
 }
 
+const olCtl = () => ol.control.defaults.defaults({rotate:false, zoomOptions:{zoomInTipLabel:L("zoomin"),zoomOutTipLabel:L("zoomout")}, attributionOptions:{tipLabel:L("attrib")}});   // map buttons in the page language
 // ---------- recipe detail page ----------
 const stepsDone = load("steps", {});
 // ---------- craft list: recipes × batches → one shopping list ----------
@@ -3125,7 +3126,7 @@ function gmDraw(){
       gmLay[k]=lay; layers.push(lay);
     }
     const pop=new ol.Overlay({element:$("gpop"),offset:[10,-10],positioning:"bottom-left",autoPan:{animation:{duration:150},margin:12}});
-    gmMap=new ol.Map({target:el,layers,overlays:[pop],view:new ol.View({projection:proj,extent:M.extent,constrainOnlyCenter:true,resolutions:M.res.concat([M.res[M.res.length-1]/2]),enableRotation:false})});
+    gmMap=new ol.Map({target:el,layers,overlays:[pop],controls:olCtl(),view:new ol.View({projection:proj,extent:M.extent,constrainOnlyCenter:true,resolutions:M.res.concat([M.res[M.res.length-1]/2]),enableRotation:false})});
     gmMap.getView().fit(M.extent);
     for(const k of Object.keys(gmLay)) gmRefresh(k);
     gmFitPend();

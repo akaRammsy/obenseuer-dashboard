@@ -1175,7 +1175,7 @@
  "not sold": "ei myynnissä",
  "machine: shop or in the world": "laite: kauppa tai maailmassa",
  "Fail chance follows the game’s own rule. Each skill level above a recipe’s minimum lowers it by 3 points × the recipe’s skill factor; below the minimum it rises fast. A better machine lowers it too. An empty skill means exactly the recipe’s minimum. Assumes you are sober. A machine picked in a recipe’s panel overrides the one here for that recipe.": "Epäonnistumisen todennäköisyys noudattaa pelin omaa sääntöä. Jokainen taitotaso reseptin minimin yli laskee sitä 3 prosenttiyksikköä × reseptin taitokerroin; minimin alapuolella se nousee nopeasti. Parempi laite laskee sitä myös. Tyhjä taito tarkoittaa täsmälleen reseptin minimiä. Oletuksena olet selvin päin. Reseptin paneelissa valittu laite korvaa tässä valitun kyseiselle reseptille.",
- "Fail chance": "Epäonnistumisriski",
+ "Fail chance": "Epäonnistumisen todennäköisyys",
  "Machines and fail chance: the fail rule (Recipe.CurrentFailChance), each machine’s quality, the furniture shops that sell machines and the machines placed in the world come from the game files (0.5.19). Machines inside a building are shown at its door on the map.": "Laitteet ja epäonnistuminen: epäonnistumissääntö (Recipe.CurrentFailChance), kunkin laitteen laatu, laitteita myyvät huonekalukaupat ja maailmaan sijoitetut laitteet ovat pelin tiedostoista (0.5.19). Rakennuksen sisällä olevat laitteet näytetään kartalla sen oven kohdalla.",
  "🛠 Machines": "🛠 Laitteet",
  "Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.": "Valitse laite jokaiselle työpisteelle: kaikkien sen reseptien voitto, epäonnistumisriski ja aika seuraavat. Yksittäisen reseptin paneelissa valittu laite korvautuu tällä.",
@@ -2626,9 +2626,6 @@
  "With the small": "Pienen",
  "Obenseuer Live": "Obenseuer Live",
  "plugin, the dashboard knows where you are and what time it is in the game. Then it shows:": "-lisäosan avulla kojelauta tietää, missä olet ja paljonko pelissä on kello. Silloin se näyttää:",
- "a “you are here” dot on the maps, and a map that follows you;": "”olet tässä” -pisteen kartoilla ja kartan, joka seuraa sinua;",
- "the walking time to each shop, and whether it is still open when you get there;": "kävelyajan jokaiseen kauppaan ja onko se vielä auki, kun ehdit perille;",
- "opening hours set to the game clock, so “open now” really means now;": "aukioloajat pelin kellon mukaan, joten ”auki nyt” tarkoittaa todella nyt;",
  "a map-only window you can put on a second screen while you play.": "pelkän kartan ikkunan, jonka voit siirtää toiselle näytölle pelatessasi.",
  "The plugin only reads. It changes nothing in the game or your saves, and it talks only to this computer (127.0.0.1). Nothing goes to the internet. Walking times are estimates in game minutes: a straight line plus a bit for streets.": "Lisäosa vain lukee. Se ei muuta mitään pelissä eikä tallennuksissa, ja se puhuu vain tämän tietokoneen kanssa (127.0.0.1). Mitään ei lähetetä internetiin. Kävelyajat ovat arvioita pelin minuuteissa: suora viiva ja vähän lisää katuja varten.",
  "1. Install (Windows, once)": "1. Asennus (Windows, kerran)",
@@ -2990,5 +2987,13 @@
  "Shopping list": "Ostoslista",
  "Raw resources for every recipe on the list, grouped by where to buy them. It follows your prices and your “Ingredients I craft myself” choices.": "Kaikkien listan reseptien raaka-aineet ryhmiteltynä ostopaikan mukaan. Käyttää omia hintojasi ja ”Ainesosat, jotka valmistan itse” -valintojasi.",
  "batches: {0}": "eriä: {0}",
- "On the craft list: click to remove": "Valmistuslistalla: poista napsauttamalla"
+ "On the craft list: click to remove": "Valmistuslistalla: poista napsauttamalla",
+ "a “you are here” dot on the maps, and a map that follows you.": "”olet tässä” -pisteen kartoilla ja kartan, joka seuraa sinua.",
+ "the walking time to each shop, and whether it is still open when you get there.": "kävelyajan jokaiseen kauppaan ja onko se vielä auki, kun ehdit perille.",
+ "opening hours set to the game clock, so “open now” really means now.": "aukioloajat pelin kellon mukaan, joten ”auki nyt” tarkoittaa todella nyt.",
+ "in a building": "rakennuksessa",
+ "help guide": "ohje",
+ "Zoom in": "Lähennä",
+ "Zoom out": "Loitonna",
+ "Map credits": "Kartan lähteet"
 }
