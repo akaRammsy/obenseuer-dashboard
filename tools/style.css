@@ -787,3 +787,7 @@ body.mapfull .fab{display:none}
 .verdict{margin:10px 0 6px;padding:10px 14px;border:1px solid var(--line-s);border-left:4px solid currentColor;font-size:1rem;line-height:1.4}
 .verdict.ok{color:var(--pos)}.verdict.no{color:var(--neg)}.verdict b{font-size:1.15rem}
 .planbar[hidden]{display:none}.planbar{padding-right:150px!important;position:sticky;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0;padding:8px 12px;background:var(--bg2,var(--bg));border:1px solid var(--line-s);box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+dialog.lpbar{position:fixed;inset:auto auto 16px 16px;margin:0;z-index:150;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 32px);padding:8px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line-s);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+dialog.lpbar h2{font-size:.85rem;margin:0}dialog.lpbar .lpgrid{display:flex;gap:6px;margin:0}dialog.lpbar .lpx{order:9}
+.favb{background:none;border:0;cursor:pointer;color:var(--ink2);font-size:1rem;line-height:1;padding:2px 4px;margin-right:2px;vertical-align:middle}
+.favb[aria-pressed="true"]{color:var(--accent)}.favb:hover{color:var(--accent)}.iconbtn.favb{font-size:1.05rem}

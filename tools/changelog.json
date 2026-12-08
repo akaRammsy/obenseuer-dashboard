@@ -1,5 +1,25 @@
 [
  {
+  "version": "2.9.5",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "★ Favourites: star any recipe in the list or in its panel, then show only favourites with the ★ Favourites filter. Ctrl+K with an empty search lists them.",
+   "📋 Copy for Discord: the recipe or item panel copies a short summary (station, inputs, outputs, profit, fail chance, time, link) ready to paste.",
+   "Shared links open straight away: the first-visit language picker now shows as a small bar instead of blocking the page."
+  ],
+  "uk": [
+   "★ Обране: позначте будь-який рецепт зірочкою у списку або в його панелі, а фільтр ★ Обране покаже лише їх. Ctrl+K з порожнім пошуком теж показує обране.",
+   "📋 Копіювати для Discord: панель рецепта чи предмета копіює короткий опис (станція, інгредієнти, результат, прибуток, шанс провалу, час, посилання), готовий до вставлення.",
+   "Посилання відкриваються одразу: вибір мови під час першого відвідування тепер є невеликою смужкою і не закриває сторінку."
+  ],
+  "fi": [
+   "★ Suosikit: merkitse mikä tahansa resepti tähdellä listassa tai sen paneelissa, ja ★ Suosikit -suodatin näyttää vain ne. Ctrl+K tyhjällä haulla listaa ne.",
+   "📋 Kopioi Discordiin: reseptin tai esineen paneeli kopioi lyhyen yhteenvedon (asema, ainekset, tuotokset, voitto, epäonnistumisen mahdollisuus, aika, linkki) liitettäväksi.",
+   "Jaetut linkit aukeavat heti: ensimmäisen käynnin kielivalinta näkyy nyt pienenä palkkina eikä peitä sivua."
+  ]
+ },
+ {
   "version": "2.9.4",
   "date": "2026-12-08",
   "game": "0.5.19",

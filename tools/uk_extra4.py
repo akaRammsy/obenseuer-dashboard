@@ -1,6 +1,22 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+ "OC / batch ·": "OC / партія ·",
+ "OC (": "OC (",
+ "★ Favourites": "★ Обране",
+ "Copy for Discord": "Скопіювати для Discord",
+ "Add to favourites": "Додати в обране",
+ "Remove from favourites": "Прибрати з обраного",
+ "Added to favourites": "Додано в обране",
+ "Removed from favourites": "Прибрано з обраного",
+ "Favourites": "Обране",
+ "Copied for Discord: paste it into a message": "Скопійовано для Discord: вставте в повідомлення",
+ "Needs": "Потрібно",
+ "Makes": "Робить",
+ "Profit": "Прибуток",
+ "fail": "провал",
+ "Buy": "Купити",
+ "Sell": "Продати",
  "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Неможливо на: {0}. Гра дозволяє цей рецепт лише на машинах відповідного типу.",
  "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Прибрати з плану всі {0} запланованих покращень? Позначені «Готово» лишаться готовими.",
  "Plan cleared": "План очищено",

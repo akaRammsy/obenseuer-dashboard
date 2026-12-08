@@ -3138,5 +3138,17 @@
  "Plan cleared": "Suunnitelma tyhjennetty",
  "Clear plan": "Tyhjennä suunnitelma",
  "✕ Clear plan": "✕ Tyhjennä suunnitelma",
- "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Ei onnistu: {0}. Peli sallii tämän reseptin vain oikeanlaisilla koneilla."
+ "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Ei onnistu: {0}. Peli sallii tämän reseptin vain oikeanlaisilla koneilla.",
+ "★ Favourites": "★ Suosikit",
+ "Copy for Discord": "Kopioi Discordiin",
+ "Add to favourites": "Lisää suosikkeihin",
+ "Remove from favourites": "Poista suosikeista",
+ "Added to favourites": "Lisätty suosikkeihin",
+ "Removed from favourites": "Poistettu suosikeista",
+ "Favourites": "Suosikit",
+ "Copied for Discord: paste it into a message": "Kopioitu Discordiin: liitä viestiin",
+ "Needs": "Tarvitsee",
+ "fail": "epäonnistuu",
+ "OC / batch ·": "OC / erä ·",
+ "OC (": "OC ("
 }
