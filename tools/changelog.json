@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.9.3",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "Tenement: a “Clear plan” button on the blueprint and in the plan bar removes every planned upgrade at once, after a yes/no question. Upgrades marked Done stay done."
+  ],
+  "uk": [
+   "Будинок: кнопка «Очистити план» на кресленні й у панелі плану прибирає всі заплановані покращення одразу, після запитання так/ні. Позначені «Готово» лишаються готовими."
+  ],
+  "fi": [
+   "Vuokratalo: ”Tyhjennä suunnitelma” -painike pohjapiirroksessa ja suunnitelmapalkissa poistaa kaikki suunnitellut parannukset kerralla kyllä/ei-kysymyksen jälkeen. Valmiiksi merkityt pysyvät valmiina."
+  ]
+ },
+ {
   "version": "2.9.2",
   "date": "2026-12-08",
   "game": "0.5.19",

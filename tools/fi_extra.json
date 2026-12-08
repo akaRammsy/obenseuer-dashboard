@@ -3133,5 +3133,9 @@
  "can build now": "voi rakentaa nyt",
  "needs something first": "vaatii ensin muuta",
  "Click a level to plan it (blue), click it again to remove it from the plan.": "Napsauta tasoa suunnitellaksesi sen (sininen), napsauta uudelleen poistaaksesi sen suunnitelmasta.",
- "Click a level to plan up to it (blue). Click a planned level to remove it and every level above it.": "Napsauta tasoa suunnitellaksesi siihen asti (sininen). Napsauta suunniteltua tasoa poistaaksesi sen ja kaikki ylemmät tasot."
+ "Click a level to plan up to it (blue). Click a planned level to remove it and every level above it.": "Napsauta tasoa suunnitellaksesi siihen asti (sininen). Napsauta suunniteltua tasoa poistaaksesi sen ja kaikki ylemmät tasot.",
+ "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Poistetaanko kaikki {0} suunniteltua parannusta suunnitelmasta? Valmiiksi merkityt pysyvät valmiina.",
+ "Plan cleared": "Suunnitelma tyhjennetty",
+ "Clear plan": "Tyhjennä suunnitelma",
+ "✕ Clear plan": "✕ Tyhjennä suunnitelma"
 }

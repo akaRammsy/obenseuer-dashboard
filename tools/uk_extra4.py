@@ -1,6 +1,10 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+ "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Прибрати з плану всі {0} запланованих покращень? Позначені «Готово» лишаться готовими.",
+ "Plan cleared": "План очищено",
+ "Clear plan": "Очистити план",
+ "✕ Clear plan": "✕ Очистити план",
  "Click a level to plan up to it (blue). Click a planned level to remove it and every level above it.": "Клацніть рівень, щоб запланувати все до нього (синій). Клацніть запланований рівень, щоб прибрати його й усі рівні вище.",
  "Click a level to plan it (blue), click it again to remove it from the plan.": "Клацніть рівень, щоб запланувати (синій), клацніть ще раз, щоб прибрати з плану.",
  "done": "виконано",
