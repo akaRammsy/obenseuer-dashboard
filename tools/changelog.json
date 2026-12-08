@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.9.1",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "Tenement blueprint: levels you can build now are drawn as an outline instead of solid yellow, so it is clear that only blue means planned. A hint says: click a level to plan it, click again to remove it.",
+   "Fixed: the Tenement plan bar showed “0 upgrades” when nothing was planned."
+  ],
+  "uk": [
+   "Креслення будинку: рівні, які можна будувати зараз, тепер обведені контуром, а не залиті жовтим, тож зрозуміло, що заплановане — лише синє. Підказка: клацніть рівень, щоб запланувати, ще раз — щоб прибрати.",
+   "Виправлено: панель плану будинку показувала «0 покращень», коли нічого не заплановано."
+  ],
+  "fi": [
+   "Vuokratalon pohjapiirros: nyt rakennettavissa olevat tasot näytetään ääriviivana eikä keltaisena, joten vain sininen tarkoittaa suunniteltua. Vihje: napsauta tasoa suunnitellaksesi, uudelleen poistaaksesi.",
+   "Korjattu: suunnitelmapalkki näytti ”0 parannusta”, kun mitään ei ollut suunniteltu."
+  ]
+ },
+ {
   "version": "2.9.0",
   "date": "2026-12-08",
   "game": "0.5.19",

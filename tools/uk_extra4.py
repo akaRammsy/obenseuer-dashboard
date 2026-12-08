@@ -1,6 +1,11 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+ "Click a level to plan it (blue), click it again to remove it from the plan.": "Клацніть рівень, щоб запланувати (синій), клацніть ще раз, щоб прибрати з плану.",
+ "done": "виконано",
+ "planned (click again to remove)": "заплановано (клацніть ще раз, щоб прибрати)",
+ "can build now": "можна будувати зараз",
+ "needs something first": "спершу потрібне інше",
  "Cheapest shop price for 10 points of hunger": "Найдешевша ціна в крамниці за 10 пунктів голоду",
  "OC per 10 hunger": "OC за 10 голоду",
  "Cheapest shop price for 10 points of thirst": "Найдешевша ціна в крамниці за 10 пунктів спраги",

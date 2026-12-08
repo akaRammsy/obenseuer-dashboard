@@ -3128,5 +3128,9 @@
  "{0} OC a day": "{0} OC päivässä",
  "{0}% chance your account freezes today": "{0} % mahdollisuus, että tilisi jäädytetään tänään",
  "within your crime limit (safe up to {0} letters a day)": "rikosrajasi sisällä (turvallista enintään {0} kirjettä päivässä)",
- "over your crime limit (safe up to {0} letters a day)": "yli rikosrajasi (turvallista enintään {0} kirjettä päivässä)"
+ "over your crime limit (safe up to {0} letters a day)": "yli rikosrajasi (turvallista enintään {0} kirjettä päivässä)",
+ "planned (click again to remove)": "suunniteltu (poista napsauttamalla uudelleen)",
+ "can build now": "voi rakentaa nyt",
+ "needs something first": "vaatii ensin muuta",
+ "Click a level to plan it (blue), click it again to remove it from the plan.": "Napsauta tasoa suunnitellaksesi sen (sininen), napsauta uudelleen poistaaksesi sen suunnitelmasta."
 }
