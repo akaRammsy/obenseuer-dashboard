@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.9.4",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "Machines now follow the game's machine conditions (a player report): forged certificates, counterfeit money, bank and mining forms and other special paperwork can only be made on the Printing press, not on a typewriter, printer or copy machine. The same rule now applies to every station (for example smoked fish only in the Smoker, some recipes not on makeshift or crude machines).",
+   "Recipe panel: only machines that can make the recipe are listed, with a note naming the ones that cannot. Fail chance, time and profit use an allowed machine even if another one is picked for the station."
+  ],
+  "uk": [
+   "Машини тепер враховують умови машин із гри (повідомлення гравця): підроблені сертифікати, фальшиві гроші, банківські й гірничі бланки та інші особливі папери можна зробити лише на друкарському верстаті, а не на друкарській машинці, принтері чи копіювальному апараті. Те саме правило тепер діє для всіх верстатів (наприклад, копчена риба — лише в коптильні, деякі рецепти — не на саморобних чи грубих машинах).",
+   "Панель рецепта: показано лише машини, на яких рецепт можна зробити, з приміткою про ті, на яких не можна. Шанс провалу, час і прибуток рахуються для дозволеної машини, навіть якщо для верстата вибрано іншу."
+  ],
+  "fi": [
+   "Koneet noudattavat nyt pelin koneehtoja (pelaajan ilmoitus): väärennetyt sertifikaatit, väärennetty raha, pankki- ja kaivoslomakkeet ja muut erikoispaperit voi tehdä vain painokoneella, ei kirjoituskoneella, tulostimella tai kopiokoneella. Sama sääntö koskee nyt kaikkia työpisteitä (esimerkiksi savukala vain savustimessa, osa resepteistä ei onnistu tilapäis- tai alkeellisilla koneilla).",
+   "Reseptipaneeli: näytetään vain koneet, joilla resepti onnistuu, ja huomautus koneista, joilla ei. Epäonnistumisen todennäköisyys, aika ja voitto lasketaan sallitulla koneella, vaikka työpisteelle olisi valittu toinen."
+  ]
+ },
+ {
   "version": "2.9.3",
   "date": "2026-12-08",
   "game": "0.5.19",

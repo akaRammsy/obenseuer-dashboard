@@ -56,7 +56,7 @@ for m in MAC:
             if re.search(r'Test|Debug', sc): continue
             if k in world: world[k][1] += 1
             else: world[k] = [k, 1] + mappos(sc, p.get('pos')) + [sc]
-    MI.append({'n': m['name'], 'q': m['q'], 'buy': m.get('buy', []), 'shops': [[a, b] + v for (a, b), v in sorted(shops.items())], 'world': sorted(world.values())})
+    MI.append({'n': m['name'], 'q': m['q'], 'buy': m.get('buy', []), 'shops': [[a, b] + v for (a, b), v in sorted(shops.items())], 'world': sorted(world.values()), **({'mods': m['mods']} if m.get('mods') else {})})
 # output quality (game: PlayerStats.SkillQuality, ItemQualityData.ApplyQuality): items with a non-fixed quality get q=1, q=2 when it changes their value
 b_ = open(os.path.join(GD, 'Items.json'), 'rb').read(); enc_ = 'utf-16' if b_[:2] in (bytes([255, 254]), bytes([254, 255])) else 'utf-8-sig'
 ITJ = json.loads(b_.decode(enc_)); ITJ = ITJ if isinstance(ITJ, list) else next(v for v in ITJ.values() if isinstance(v, list))
@@ -69,7 +69,10 @@ for it in ITJ:
             e['q'] = 2 if 'Value' in (m.get('modifies') or '') else 1
 for r in D['recipes']:
     g = BY.get(r['id']); ms_ = (g or {}).get('metaSettings') or {}
-    r.pop('qf', None); r.pop('fq', None)
+    r.pop('qf', None); r.pop('fq', None); r.pop('rc', None); r.pop('xc', None)
+    # machine conditions (RecipeInfoUI.CheckModifiers): the machine needs every RequiredConditions entry and none of the ExcludingConditions
+    if g and g.get('RequiredConditions'): r['rc'] = g['RequiredConditions']
+    if g and g.get('ExcludingConditions'): r['xc'] = g['ExcludingConditions']
     if ms_.get('qualityFactor', 1) != 1: r['qf'] = ms_['qualityFactor']
     if ms_.get('useFixedQuality'): r['fq'] = ms_.get('fixedQuality', 1)
 mach = {}

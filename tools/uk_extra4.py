@@ -1,6 +1,7 @@
 # Ukrainian text for the 2026-12 tabs (Skills, Survival, Money, Quests, Map, planner additions), written by hand (no machine translation).
 # UI: exact English span -> Ukrainian. LITS: code literals. DATA: display names. FEAT: display strings inside data2.json feat.
 UI = {
+ "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Неможливо на: {0}. Гра дозволяє цей рецепт лише на машинах відповідного типу.",
  "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Прибрати з плану всі {0} запланованих покращень? Позначені «Готово» лишаться готовими.",
  "Plan cleared": "План очищено",
  "Clear plan": "Очистити план",

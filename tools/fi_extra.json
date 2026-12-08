@@ -3137,5 +3137,6 @@
  "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Poistetaanko kaikki {0} suunniteltua parannusta suunnitelmasta? Valmiiksi merkityt pysyvät valmiina.",
  "Plan cleared": "Suunnitelma tyhjennetty",
  "Clear plan": "Tyhjennä suunnitelma",
- "✕ Clear plan": "✕ Tyhjennä suunnitelma"
+ "✕ Clear plan": "✕ Tyhjennä suunnitelma",
+ "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Ei onnistu: {0}. Peli sallii tämän reseptin vain oikeanlaisilla koneilla."
 }
