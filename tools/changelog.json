@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.9.2",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "Tenement blueprint: clicking any planned level now removes it and every level above it in one click (click I to clear the whole row). Before, you had to remove levels one by one from the top."
+  ],
+  "uk": [
+   "Креслення будинку: клік на будь-якому запланованому рівні тепер прибирає його й усі рівні вище одним кліком (клік на I очищає весь рядок). Раніше рівні треба було знімати по одному згори."
+  ],
+  "fi": [
+   "Vuokratalon pohjapiirros: minkä tahansa suunnitellun tason napsautus poistaa nyt sen ja kaikki ylemmät tasot kerralla (napsauta I tyhjentääksesi koko rivin). Ennen tasot piti poistaa yksi kerrallaan ylhäältä."
+  ]
+ },
+ {
   "version": "2.9.1",
   "date": "2026-12-08",
   "game": "0.5.19",
