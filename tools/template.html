@@ -32,6 +32,7 @@
   </nav>
   <div class="navmore" id="navMore" hidden><button type="button" class="navmore-b" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">More <span aria-hidden="true">▾</span></button><div class="navmenu" id="navMenu" role="menu" aria-label="More sections" hidden></div></div>
   <div class="tb-r">
+   <a class="verchip" id="verChip" href="#/about"></a>
    <span class="lglobe" aria-hidden="true">🌐</span><div class="langsw"><b>EN</b><a id="langLink" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div>
    <button type="button" class="iconbtn wide" id="uaBtn" aria-haspopup="dialog" aria-controls="uaDlg" title="Game in Ukrainian: translation mod"><span class="lbl">UA mod</span></button>
    <button type="button" class="iconbtn wide" id="liveBtn" aria-haspopup="dialog" aria-controls="liveDlg" data-st="off" title="Live: sync with the running game"><span class="ldot" aria-hidden="true"></span><span class="lbl">Live</span><span class="lnew" id="liveNew" hidden>New</span></button>
@@ -65,7 +66,7 @@
     <label class="toggle"><input type="checkbox" id="invOnly"> From my inventory</label>
     <button type="button" class="btn" id="invBtn" aria-haspopup="dialog" aria-controls="invDlg">🎒 Inventory <span class="cnt" id="invCnt" hidden></span></button>
     <button type="button" class="btn" id="clBtn" aria-haspopup="dialog" aria-controls="clDlg">🧺 Craft list <span class="cnt" id="clCnt" hidden></span></button>
-    <select id="sortSel" aria-label="Sort by"></select>
+    <select id="sortSel" aria-label="Sort by"></select><button type="button" class="btn sortdir" id="sortDir"></button>
   </div>
   <button type="button" class="hintbtn" id="ownHint" hidden>Tick your workstations in ⚙ Settings to make this exact</button>
   <div class="machbar" id="machBar" hidden></div>
@@ -120,6 +121,7 @@
       <th class="n">Materials (OC)</th><th class="n">Advance (OC)</th><th class="n">Final (RM)</th><th class="n">Total (OC)</th><th class="n">Value added</th><th class="n">Takes</th><th class="n">Unlock step</th></tr></thead><tbody id="rbody"></tbody></table></div>
   </div>
   <h3 class="sh">Shopping list for planned upgrades</h3>
+  <div class="planbar" id="planBar" hidden></div>
   <div id="shop"></div>
   <h3 class="sh">Does the plan pay for itself? <span class="est">est.</span></h3>
   <div class="controls">
@@ -213,7 +215,8 @@
       <label class="inl">Max bounty I carry <input type="number" id="sc_lim" value="300" min="1" step="10"> points</label>
       <select id="sc_settle" aria-label="Settle"><option value="fine">Settle each day: pay fine (RM)</option><option value="bribe">Settle each day: bribe (OC, can fail)</option><option value="none">Don't settle</option></select>
     </div>
-    <div class="calc" id="scamOut" aria-live="polite"></div>
+    <div class="verdict" id="scamVerdict" aria-live="polite"></div>
+    <div class="calc" id="scamOut"></div>
     <details class="more"><summary>Notes</summary><div id="scamNote"></div></details>
     <h3 class="sh">Expensive goods — make or find, certify, sell to the Gold Jewellery Store (Bazaar, 0.5.x)</h3>
     <div class="controls"><label class="inl">Quality of your item <select id="fq">
@@ -364,7 +367,7 @@
     <select id="vEff" aria-label="Effect"><option value="">Any effect</option><option value="heal">Heals</option><option value="mood">Improves mood</option><option value="drunk">Makes you drunk</option><option value="addict">Builds an addiction</option><option value="smvup">Raises fungal disease</option><option value="smvdown">Lowers fungal disease</option></select>
   </div>
   <div class="status" id="vStatus" role="status"></div>
-  <div class="panel"><div class="tablewrap"><table class="sortable cards" id="vtbl" style="min-width:1180px"><thead><tr><th>Item</th><th>Type</th><th class="n">Fills hunger</th><th class="n">Quenches thirst</th><th class="n">Health</th><th class="n">Mood (− is better)</th><th class="n">Drunk</th><th class="n">High</th><th>Addiction</th><th class="n">Fungal disease</th><th>Other</th><th class="n">Value (OC)</th></tr></thead><tbody id="vbody"></tbody></table></div>
+  <div class="panel"><div class="tablewrap"><table class="sortable cards" id="vtbl" style="min-width:1340px"><thead><tr><th>Item</th><th>Type</th><th class="n">Fills hunger</th><th class="n">Quenches thirst</th><th class="n" title="Cheapest shop price for 10 points of hunger">OC per 10 hunger</th><th class="n" title="Cheapest shop price for 10 points of thirst">OC per 10 thirst</th><th class="n">Health</th><th class="n">Mood (− is better)</th><th class="n">Drunk</th><th class="n">High</th><th>Addiction</th><th class="n">Fungal disease</th><th>Other</th><th class="n">Value (OC)</th></tr></thead><tbody id="vbody"></tbody></table></div>
     <div class="legend"><span>Per use, at normal quality; quality scales value, health, mood and fungal effects. Mood: a negative number lifts it, a positive one lowers it. Packs show how many uses they hold.</span></div></div>
 
   <h3 class="sh">Fungal disease (S.M.V.)</h3>
@@ -556,6 +559,7 @@
     <input type="search" id="hq" placeholder="Search shop, trader or place…" aria-label="Search shops and traders">
     <label class="inl">In-game day <select id="hDay"></select></label>
     <label class="inl">Time <select id="hHour"></select></label>
+    <span class="hsteps"><button type="button" class="btn" data-hstep="-1">−1 h</button><button type="button" class="btn" data-hstep="1">+1 h</button><button type="button" class="btn" data-hstep="3">+3 h</button><button type="button" class="btn" data-hstep="live" hidden>⏱ Game clock</button></span>
     <label class="toggle"><input type="checkbox" id="hOpen"> Open now only</label>
   </div>
   <div class="status" id="hstatus" role="status"></div>
@@ -1091,7 +1095,7 @@
 
 <!-- ===== Recipe side panel ===== -->
 <dialog id="detail" class="sheet" aria-labelledby="dH">
- <div class="sh-head"><span class="t" id="dTitle" aria-hidden="true"></span><span class="lglobe" aria-hidden="true">🌐</span><div class="langsw"><b>EN</b><a id="langLink2" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></div>
+ <div class="sh-head"><span class="t" id="dTitle" aria-hidden="true"></span><span class="lglobe" aria-hidden="true">🌐</span><div class="langsw"><b>EN</b><a id="langLink2" href="obenseuer-dashboard-uk.html" title="Українська версія">УКР</a><a href="obenseuer-dashboard-fi.html" title="Suomeksi">FI</a></div><button type="button" class="iconbtn" id="dLink" aria-label="Copy a link to this page" title="Copy a link to this page">🔗</button><button type="button" class="iconbtn" data-close aria-label="Close">✕</button></div>
  <div class="sh-body" id="dBody"></div>
 </dialog>
 
@@ -1174,6 +1178,7 @@
  </div>
 </dialog>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div><div class="vh" id="srAnn" role="status" aria-live="polite"></div>
 <div class="tipbox" id="tipBox" role="dialog" aria-live="polite" hidden></div>
 <dialog id="gsDlg" class="gsdlg" aria-label="Search everything">
  <div class="gsbox"><span aria-hidden="true">⌕</span><input type="search" id="gsQ" role="combobox" aria-expanded="false" aria-controls="gsList" aria-autocomplete="list" autocomplete="off" placeholder="Search items, recipes, stations, traders, people, pages…" aria-label="Search everything"><kbd>Esc</kbd></div>
@@ -1315,7 +1320,7 @@
  <span data-k="notes">Recipe note for exactly this recipe:</span><span data-k="books">Recipe book, teaches {0} random recipe(s) from a pool of {1}:</span>
  <span data-k="nosrc">Must be learned, but no source was found in the game files (maybe a quest or a person).</span><span data-k="sv_bad">This is not an Obenseuer Globals.tnmt save file.</span><span data-k="sv_from">{0} · saved {1} · game {2}</span><span data-k="sv_sk">Skills ({0})</span><span data-k="sv_lr">Learned recipes ({0})</span><span data-k="sv_inv">Inventory: {0} kinds of items (replaces your list)</span><span data-k="sv_money">Money for the day plan: {0} OC</span><span data-k="sv_apply">Apply</span><span data-k="sv_cancel">Cancel</span><span data-k="sv_done">Loaded from your save.</span><span data-k="sv_head">Load from a save</span><span data-k="lrn_yes">Your save: learned</span><span data-k="lrn_no">Your save: not learned yet</span><span data-k="bp_doplan">click to plan</span><span data-k="bp_unplan">planned; click to un-plan</span><span data-k="bp_isdone">done</span><span data-k="failch">fail chance {0}</span><span data-k="nomaker">Recipes in this game version use it, but none makes it: likely a gap in the game data, not in this guide.</span><span data-k="mustlearn">must learn</span>
  <span data-k="note1">Recipe note</span><span data-k="book1">Recipe book</span><span data-k="learnmap">learn the recipe</span><span data-k="nrec">{0} recipes</span><span data-k="nreno">{0} upgrades</span><span data-k="ntr">{0} traders</span><span data-k="offline">Works offline</span>
- <span data-k="tplan">Tenement plan</span><span data-k="ndone">{0} of {1} done</span><span data-k="bestnow">Best profit now</span><span data-k="avail">Available now</span><span data-k="planned">Planned</span><span data-k="locked">Locked</span><span data-k="onfail">On fail</span><span data-k="rk_on">Click: show only recipes with this risk</span><span data-k="rk_off">Click: show all recipes again</span><span data-k="chipitem">Open the item: {0}</span><span data-k="chipgo">Open the recipe: {0}</span><span data-k="chipuse">Use it in: {0}</span><span data-k="failx">Fail {0}%</span><span data-k="failbase">(base {0}%)</span><span data-k="machh">Machine</span><span data-k="machnote">Pick the machine you use for this recipe; the choice is saved for this recipe until you change it. Fail chance also uses your skill levels from ⚙ Settings. Shop stock changes from day to day.</span><span data-k="machc">Machine</span><span data-k="qualc">Machine quality</span><span data-k="failc">Fail chance</span><span data-k="buyc">Buy</span><span data-k="worldc">In the world</span><span data-k="notsold">not sold</span><span data-k="machmap">machine: shop or in the world</span><span data-k="andmore">+{0} more</span><span data-k="qspread">Item quality and price count in the game’s random spread of quality (±0.2 around the expected value, then kept between 0.05 and 2) as an average.</span><span data-k="iqual">Item quality {0} on average (price ×{1})</span><span data-k="iqualc">Item quality</span><span data-k="timec">Craft time</span><span data-k="machbarnote">Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.</span><span data-k="machnone">This workstation has only one machine.</span><span data-k="machown">{0} recipes have their own machine</span><span data-k="hclosed">day off</span><span data-k="h24">open 24 h</span><span data-k="hnone">no hours in the game files</span><span data-k="hcloses">closes at {0}</span><span data-k="hopens">opens at {0}</span><span data-k="hopensd">opens {0} at {1}</span><span data-k="hnever">never open</span><span data-k="hopen">Open</span><span data-k="hshut">Closed</span><span data-k="hcount">{0} of {1} open on {2} at {3}</span><span data-k="hnomatch">No shop or trader matches.</span><span data-k="hhead">Opening hours</span><span data-k="chipna">No recipe page for this item</span><span data-k="nomatch">No recipes match.</span><span data-k="kshown">{0} recipes unlocked at this level, best {1} shown</span><span data-k="kall">Show all</span><span data-k="knone">No crafts for this skill at this level.</span><span data-k="kcap">Level {0} is the cap: crafts give no more skill.</span><span data-k="kmore">{0} more recipes unlock at higher levels.</span><span data-k="vshown">{0} of {1} items shown</span><span data-k="vnone">No item matches.</span><span data-k="shshown">{0} of {1} perishables shown</span><span data-k="shownof">{0} of {1} shown</span><span data-k="mjobs">{0} work places in {1} kinds of job</span>
+ <span data-k="tplan">Tenement plan</span><span data-k="ndone">{0} of {1} done</span><span data-k="bestnow">Best profit now</span><span data-k="avail">Available now</span><span data-k="planned">Planned</span><span data-k="locked">Locked</span><span data-k="onfail">On fail</span><span data-k="rk_on">Click: show only recipes with this risk</span><span data-k="rk_off">Click: show all recipes again</span><span data-k="sc_net">{0} OC a day</span><span data-k="sc_frz">{0}% chance your account freezes today</span><span data-k="sc_in">within your crime limit (safe up to {0} letters a day)</span><span data-k="sc_over">over your crime limit (safe up to {0} letters a day)</span><span data-k="bestval">Best value: cheapest per 10 points from a shop</span><span data-k="pb_plan">Plan: {0} upgrades</span><span data-k="pb_days">{0} contractor days</span><span data-k="pb_list">Shopping list</span><span data-k="ver_chip">Data {0}</span><span data-k="ver_tip">Game data version {0}, read from the game files on {1}. Click for what changed.</span><span data-k="ver_old">This offline copy is {0} days old: the online version may be newer.</span><span data-k="lk_ok">Link copied</span><span data-k="lk_fail">Could not copy: copy the address from the address bar</span><span data-k="nf_t">Not found</span><span data-k="nf_b">This link points to something that is not in the game data of version {0}. It may have been renamed or removed in a game update.</span><span data-k="nf_search">Search instead</span><span data-k="nf_recipes">Open Recipes</span><span data-k="sort_asc">Ascending: click to reverse</span><span data-k="sort_desc">Descending: click to reverse</span><span data-k="gs_uses">uses {0}</span><span data-k="gs_makes">makes {0}</span><span data-k="chipitem">Open the item: {0}</span><span data-k="chipgo">Open the recipe: {0}</span><span data-k="chipuse">Use it in: {0}</span><span data-k="failx">Fail {0}%</span><span data-k="failbase">(base {0}%)</span><span data-k="machh">Machine</span><span data-k="machnote">Pick the machine you use for this recipe; the choice is saved for this recipe until you change it. Fail chance also uses your skill levels from ⚙ Settings. Shop stock changes from day to day.</span><span data-k="machc">Machine</span><span data-k="qualc">Machine quality</span><span data-k="failc">Fail chance</span><span data-k="buyc">Buy</span><span data-k="worldc">In the world</span><span data-k="notsold">not sold</span><span data-k="machmap">machine: shop or in the world</span><span data-k="andmore">+{0} more</span><span data-k="qspread">Item quality and price count in the game’s random spread of quality (±0.2 around the expected value, then kept between 0.05 and 2) as an average.</span><span data-k="iqual">Item quality {0} on average (price ×{1})</span><span data-k="iqualc">Item quality</span><span data-k="timec">Craft time</span><span data-k="machbarnote">Pick the machine for each workstation: profit, fail chance and time of all its recipes follow. A machine picked in one recipe’s panel is replaced by this.</span><span data-k="machnone">This workstation has only one machine.</span><span data-k="machown">{0} recipes have their own machine</span><span data-k="hclosed">day off</span><span data-k="h24">open 24 h</span><span data-k="hnone">no hours in the game files</span><span data-k="hcloses">closes at {0}</span><span data-k="hopens">opens at {0}</span><span data-k="hopensd">opens {0} at {1}</span><span data-k="hnever">never open</span><span data-k="hopen">Open</span><span data-k="hshut">Closed</span><span data-k="hcount">{0} of {1} open on {2} at {3}</span><span data-k="hnomatch">No shop or trader matches.</span><span data-k="hhead">Opening hours</span><span data-k="chipna">No recipe page for this item</span><span data-k="nomatch">No recipes match.</span><span data-k="kshown">{0} recipes unlocked at this level, best {1} shown</span><span data-k="kall">Show all</span><span data-k="knone">No crafts for this skill at this level.</span><span data-k="kcap">Level {0} is the cap: crafts give no more skill.</span><span data-k="kmore">{0} more recipes unlock at higher levels.</span><span data-k="vshown">{0} of {1} items shown</span><span data-k="vnone">No item matches.</span><span data-k="shshown">{0} of {1} perishables shown</span><span data-k="shownof">{0} of {1} shown</span><span data-k="mjobs">{0} work places in {1} kinds of job</span>
 </div>
 <script>
 const D = /*DATA*/;
@@ -1666,6 +1671,7 @@ let _enh=0; new MutationObserver(()=>{ if(!_enh) _enh=requestAnimationFrame(()=>
 // ---------- recipe table ----------
 const GROUPS = ["All", ...new Set(R.map(r=>r.g0))];   // canonical (English) category keys; GL[g] is the display name
 if(!GROUPS.includes(st.grp)) st.grp="All";   // settings are shared by all languages; category names differ per language
+const sdir0 = k => ["name","cost","f","t"].includes(k) ? 1 : -1;   // first-click direction: names A-Z, costs/fail/time low first, gains high first
 const COLS = [["name","Recipe"],["ing","Ingredients",0,1],["y","Makes",1],["sell","Sell each",1],["cost","Cost",1],["profit","Profit / batch",1],
   ["roi","ROI",1],["f","Fail",1],["t","Time",1],["hour","Profit / game hour",1]];
 const grpTxt = k => { const g=IT[k]&&IT[k].grp; if(!g||!g.length) return ""; const m=grpCands(IT[k]).slice().sort((a,b)=>unitCost(a)-unitCost(b)).map(nm);
@@ -1704,8 +1710,9 @@ function renderTable(){
   const q=st.q.trim().toLowerCase();
   let rows=all.filter(o=>(st.grp==="All"||o.r.g0===st.grp)&&(!st.stn||o.r.st0===st.stn)
     &&(!q||(o.r.n+" "+rn(o.r)+" "+ingText(o.r)+" "+o.r.st+" "+o.r.o.map(x=>nm(x[0])).join(" ")).toLowerCase().includes(q))&&(!st.hide||o.profit!=null)&&(!st.shop||canMake(o))&&(!st.rmo||rmBuyerOf(o.main))&&(!(st.bud>0)||o.cost<=st.bud)&&(!st.inv||invBatches(o.r)>0)&&(!st.risk||(st.risk==="none"?!o.r.risk:st.risk==="any"?!!o.r.risk:st.risk==="nocert"?!(o.r.risk||[]).includes("valuable"):(o.r.risk||[]).includes(st.risk))));
-  const cmp=(a,b)=>{ const x=val(a,st.sort), y=val(b,st.sort); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (typeof x==="string"?x.localeCompare(y):x-y)*st.dir; };
+  const cmp=(a,b)=>{ const x=val(a,st.sort), y=val(b,st.sort); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (typeof x==="string"?x.localeCompare(y):x-y)*st.dir || (b.hour??-1e9)-(a.hour??-1e9) || (b.profit??-1e9)-(a.profit??-1e9) || rn(a.r).localeCompare(rn(b.r)); };
   $("head").innerHTML = COLS.map(([k,l,num,ns])=>`<th class="${num?"n":""}"${ns?"":` aria-sort="${st.sort===k?(st.dir>0?"ascending":"descending"):"none"}"`}>${ns?l:`<button type="button" class="thb" data-k="${k}">${l}<span class="ar" aria-hidden="true">${st.sort===k?(st.dir>0?"▲":"▼"):""}</span></button>`}${k==="profit"?" "+$("tplProfit").innerHTML:""}</th>`).join("");
+  $("sortDir").textContent = st.dir>0?"▲":"▼"; $("sortDir").title = $("sortDir").ariaLabel = L(st.dir>0?"sort_asc":"sort_desc");
   $("sortSel").innerHTML = COLS.filter(c=>!c[3]).map(([k,l])=>`<option value="${k}" ${st.sort===k?"selected":""}>${L("sortby")} ${l}</option>`).join("");
   renderStatus(rows.length);
   const max=Math.max(1,...rows.map(o=>Math.abs(o.profit||0)));
@@ -2085,7 +2092,7 @@ function learnPoints(r){ // map markers for recipe notes and books; magazines ar
 }
 function renderDetail(rid){
   cache={}; vcache={};
-  const r=R.find(x=>x.id==rid); if(!r){ location.hash=""; return; }
+  const r=R.find(x=>x.id==rid); if(!r){ notFoundPanel(); return; }
   const o=calc(r), steps=[], raw={};
   for(const [k,q] of netIns(r)) expand(k,q,steps,raw);
   steps.sort((a,b)=>b.d-a.d);
@@ -2158,7 +2165,15 @@ function showTab(t){
   TABS.forEach(k=>{ $("tab-"+k).hidden = k!==t; });
   document.querySelectorAll("#nav a").forEach(a=>{ const on=a.dataset.tab===t; a.setAttribute("aria-selected",on); a.tabIndex=on?0:-1; });
   fitNav(); flushTab(); applyLangView();
+  if(!$("detail").open){ const a=document.querySelector(`#nav a[data-tab="${t}"]`), n=a?a.textContent.trim():""; if(n){ document.title=n+" · "+BASE_TITLE; annSay(n); } }
 }
+const BASE_TITLE=document.title;
+let annT=null; function annSay(t){ clearTimeout(annT); annT=setTimeout(()=>{ $("srAnn").textContent=t; },250); }
+let toastT=null; function toast(t){ const b=$("toast"); b.textContent=t; b.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{ b.hidden=true; },2200); }
+function copyText(t){ const fb=()=>{ const a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); return ok?Promise.resolve():Promise.reject(); };
+  return (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t).catch(fb):fb()); }
+function notFoundPanel(){ $("dTitle").textContent=L("nf_t");
+  $("dBody").innerHTML=`<h2 id="dH" tabindex="-1">${esc(L("nf_t"))}</h2><p>${esc(L("nf_b",GV||"0.5.19"))}</p><p><button type="button" class="btn primary" data-gsgo>⌕ ${esc(L("nf_search"))}</button> <a class="btn" href="#/recipes">${esc(L("nf_recipes"))}</a></p>`; }
 function applyRoute(){
   const h=location.hash, m=h.match(/^#\/r\/(-?\d+)$/);
   if(m){ if(!/^#\/[rimc]\//.test(prevHash) || !$("detail").open) pushedPanel = booted; prevHash=h; showTab(curTab); openDetail(m[1]); return; }
@@ -2183,10 +2198,12 @@ function openDetail(rid, item){
   curRid=item?null:rid; if(item==="m") renderMach(+rid); else if(item==="c") renderCLPage(); else if(item) renderItem(rid); else renderDetail(rid); $("dBody").scrollTop=0;
   document.querySelectorAll("#body tr").forEach(tr=>{ const a=tr.querySelector("a.nm"); tr.classList.toggle("sel", !!a && a.getAttribute("href")==="#/r/"+rid); });
   const hh=$("dH"); if(hh) hh.focus({preventScroll:true});
+  const dt=$("dTitle").textContent.trim(); if(dt){ document.title=dt+" · "+BASE_TITLE; annSay(dt); }
 }
 $("detail").addEventListener("close", ()=>{
   document.body.classList.remove("split"); document.querySelectorAll("#body tr.sel").forEach(x=>x.classList.remove("sel"));
   if(/^#\/[rimc]\//.test(location.hash)){ if(pushedPanel){ pushedPanel=false; history.back(); } else history.replaceState(null,"","#/"+curTab); prevHash="#/"+curTab; }
+  { const a=document.querySelector(`#nav a[data-tab="${curTab}"]`); document.title=(a?a.textContent.trim()+" · ":"")+BASE_TITLE; }
   let f=opener && opener.isConnected ? opener : document.querySelector(`#body a[href="#/r/${curRid}"]`);
   if(f) f.focus({preventScroll:false});
   curRid=null;
@@ -2410,6 +2427,8 @@ function renderReno(){
   renderPayback(mc0(need)+cash+rm*st.rm, planned.length);
   const mc=Object.entries(need).reduce((a,[id,q])=>a+(isNaN(+id)?0:unitCost(+id)*q),0);
   const tile=(k,v,d)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`;
+  $("planBar").hidden=!planned.length;
+  $("planBar").innerHTML=`<span><b>${esc(L("pb_plan",planned.length))}</b> · ${fmt(mc+cash+rm*st.rm)} OC · ${esc(L("pb_days",fmt(hrs/24)))}</span><button type="button" class="btn" data-pbgo>${esc(L("pb_list"))} ↓</button>`;
   $("rtiles").innerHTML=tile("Done",`${nd} / ${RN.length}`,"upgrades ticked done")+tile("Available now",na,"all prerequisites done")+
     tile("Planned",planned.length,`${fmt(hrs/24)} contractor days in total`)+tile("Plan total",fmt(mc+cash+rm*st.rm)+" OC",`${fmt(mc)} materials + ${fmt(cash)} OC + ${fmt(rm)} RM`);
   const blocked=planned.filter(k=>RN[k].pi.some(p=>!rDone[p]&&!rPlan[p]));
@@ -2497,7 +2516,7 @@ function weekRow(t, d=hnow.d, buttons){   // 7 day cells; the picked day is high
 }
 function renderHours(){
   const q=($("hq").value||"").trim().toLowerCase(), only=$("hOpen").checked;
-  $("hDay").value=hnow.d; $("hHour").value=hnow.h;
+  $("hDay").value=hnow.d; $("hHour").value=hnow.h; { const b=document.querySelector('[data-hstep="live"]'); if(b) b.hidden=!(LIV.ok&&LIV.clk); }
   document.querySelectorAll("#htbl th.hd").forEach(th=>{ const i=+th.dataset.d; th.classList.toggle("today", i===hnow.d); const b=th.querySelector(".thb"); (b||th).textContent=DAYS[i]; });
   const rows=TR.map(t=>({t,s:hstate(t)})).filter(({t,s})=>(!q || (t.n+" "+t.loc).toLowerCase().includes(q)) && (!only || s.open));
   rows.sort((a,b)=>a.s.key-b.s.key || a.t.n.localeCompare(b.t.n));
@@ -2573,6 +2592,9 @@ function renderCrime(){
   const settleOC = how==="fine" ? pts*fine*st.rm : how==="bribe" ? pts*bribe : 0;
   const net=incomeOC-matOC-settleOC, safeN=Math.floor(lim/Math.max(cp,1e-9));
   const card=(k,v,d="")=>`<div><div class="k">${k}</div><div class="v">${v}</div>${d?`<div class="note">${d}</div>`:""}</div>`;
+  const frzP=Math.round((1-Math.pow(1-g("sc_frz")/100,n))*100);
+  $("scamVerdict").className="verdict "+(net>=0&&pts<=lim?"ok":"no");
+  $("scamVerdict").innerHTML=`<b>${esc(L("sc_net",sgn(net)))}</b> · ${esc(L("sc_frz",frzP))} · ${esc(L(pts<=lim?"sc_in":"sc_over",safeN))}`;
   $("scamOut").innerHTML = card("Materials / letter",fmt(per)+" OC",`stamps + paper + envelope, ${Math.round((sr?sr.f:0)*100)}% craft fail`)+
     card("Income / day",fmt(n*pay)+" RM",`= ${fmt(incomeOC)} OC, into your bank`)+
     card("Crime points / day",fmt(pts),pts>lim?'<span class="no">over your limit</span>':'<span class="ok">within your limit</span>')+
@@ -2752,16 +2774,19 @@ function renderConsum(){
   rows.sort((a,b)=>fnm(a.i).localeCompare(fnm(b.i)));
   const cs=(v,good)=>v==null?"":v*good>0?"ok":"no";
   const nc=(v,cls)=>`<td class="n" data-sort="${v==null?"":v}">${v==null?"—":`<span class="${cls||""}">${snx(v)}</span>`}</td>`;
+  const per10=(x,f)=>{ const s=shopPrice(x.i); return s&&x[f]>0 ? s.v*st.buyMod*10/x[f] : null; };
+  const best={fo:Math.min(...all.map(x=>per10(x,"fo")).filter(v=>v!=null)), dr:Math.min(...all.map(x=>per10(x,"dr")).filter(v=>v!=null))};
+  const pv=(x,f)=>{ const v=per10(x,f); return `<td class="n" data-sort="${v??""}">${v==null?"—":(v===best[f]?`<b class="ok" title="${esc(L("bestval"))}">${fmt(v)} ★</b>`:fmt(v))}</td>`; };
   $("vStatus").innerHTML = `<span>${esc(L("vshown",rows.length,all.length))}</span>`;
   $("vbody").innerHTML = rows.map(x=>{
     const add=[x.aa&&`Alcohol habit ${nx(x.aa)}`, x.am&&`Mushroom habit ${nx(x.am)}`, x["as"]&&`Smoking habit ${nx(x["as"])}`].filter(Boolean).join(", "), asum=(x.aa||0)+(x.am||0)+(x["as"]||0);
     const oth=[x.hy!=null&&`Hygiene ${snx(x.hy)}`, x.ti!=null&&`Tiredness ${snx(x.ti)}`, x.ni!=null&&`Nicotine ${snx(x.ni)}`, x.bl!=null&&`Bleeding ${snx(x.bl)}`, x.sp&&`${SPECL[x.sp[0]]||x.sp[0]} ${snx(x.sp[1])}`].filter(Boolean).join(", ");
     return `<tr><td>${ico(x.i,22)}<b>${itemA(x.i,esc(fnm(x.i)))}</b>${x.u?` <span class="muted small">Uses: ${x.u}</span>`:""}</td><td class="small">${esc(TYPEL[typeOf(x)]||x.y)}</td>
-      <td class="n" data-sort="${x.fo??""}">${x.fo==null?"—":nx(x.fo)}</td><td class="n" data-sort="${x.dr??""}">${x.dr==null?"—":nx(x.dr)}</td>${nc(x.hp,cs(x.hp,1))}${nc(x.dp,cs(x.dp,-1))}
+      <td class="n" data-sort="${x.fo??""}">${x.fo==null?"—":nx(x.fo)}</td><td class="n" data-sort="${x.dr??""}">${x.dr==null?"—":nx(x.dr)}</td>${pv(x,"fo")}${pv(x,"dr")}${nc(x.hp,cs(x.hp,1))}${nc(x.dp,cs(x.dp,-1))}
       <td class="n" data-sort="${x["in"]??""}">${x["in"]==null?"—":nx(x["in"])}</td><td class="n" data-sort="${x.hi??""}">${x.hi==null?"—":nx(x.hi)}</td><td class="small" data-sort="${asum||""}">${esc(add)||"—"}</td>
       <td class="n" data-sort="${x.sm??""}">${x.sm==null&&x.sr==null?"—":`<span class="${cs(x.sm!=null?x.sm:x.sr,-1)}">${x.sm!=null?snx(x.sm)+" %":""}</span>${x.sr!=null?` <span class="muted small">${snx(x.sr)}/h</span>`:""}`}</td>
       <td class="small">${esc(oth)||"—"}</td><td class="n" data-sort="${x.v??""}">${x.v==null?"—":fmt(x.v)}</td></tr>`; }).join("")
-    || `<tr><td colspan="12" class="muted" data-l="">${esc(L("vnone"))}</td></tr>`;
+    || `<tr><td colspan="14" class="muted" data-l="">${esc(L("vnone"))}</td></tr>`;
   document.querySelectorAll("#vtbl th").forEach(h=>h.setAttribute("aria-sort","none"));
 }
 function renderSmv(){
@@ -3084,12 +3109,19 @@ document.addEventListener("click", e=>{
   const hd=e.target.closest("#mpop [data-hday]"); if(hd){ setHnow(+hd.dataset.hday, null); return; }
   if(e.target.closest("#machBtn")){ store("machbar", !load("machbar",false)); renderMachBar(); return; }
   if(e.target.closest("#moreBtn")){ LIMIT+=200; renderTable(); return; }
+  if(e.target.closest("#dLink")){ copyText(location.href).then(()=>toast(L("lk_ok")),()=>toast(L("lk_fail"))); return; }
+  const hs=e.target.closest("[data-hstep]"); if(hs){ const v=hs.dataset.hstep;
+    if(v==="live"){ if(LIV.ok&&LIV.clk) setHnow(LIV.clk.d, Math.floor(LIV.clk.h)); return; }
+    const t=(hnow.d*24+hnow.h+(+v)+168)%168; setHnow(Math.floor(t/24), t%24); return; }
+  if(e.target.closest("[data-pbgo]")){ const h=$("shop"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(e.target.closest("[data-gsgo]")){ $("detail").close(); gsOpen(); return; }
+  if(e.target.closest("#sortDir")){ st.dir*=-1; saveSt(); render(false); return; }
   const rkf=e.target.closest("[data-rkf]"); if(rkf){ const k=rkf.dataset.rkf; st.risk=st.risk===k?"":k; $("riskSel").value=st.risk; saveSt(); render(false); return; }
   const row=e.target.closest("#body tr"); if(row && !e.target.closest("a,button,input,select,label,.tipw")){ const a=row.querySelector("a.nm"); if(a){ a.focus({preventScroll:true}); location.hash=a.getAttribute("href"); } return; }
   const t=e.target.closest("[data-g],[data-k],[data-ra],#craftAll,#craftNone,#planAvail,#planClear");
   if(!t) return;
   if(t.dataset.g){ st.grp=t.dataset.g; st.stn=""; }
-  else if(t.dataset.k){ const k=t.dataset.k; if(k==="ing") return; if(st.sort===k) st.dir*=-1; else { st.sort=k; st.dir=k==="name"?1:-1; } }
+  else if(t.dataset.k){ const k=t.dataset.k; if(k==="ing") return; if(st.sort===k) st.dir*=-1; else { st.sort=k; st.dir=sdir0(k); } }
   else if(t.dataset.ra){ rArea=t.dataset.ra; renderReno(); return; }
   else if(t.id==="craftAll"){ for(const id in MAKES) craft[id]={on:true,opt:optOf(+id)}; store("craft",craft); }
   else if(t.id==="craftNone"){ for(const id in MAKES) craft[id]={on:!shopPrice(+id),opt:optOf(+id)}; store("craft",craft); }
@@ -3113,7 +3145,7 @@ document.addEventListener("change", e=>{
     store("machines",mch); refail(); renderSkills(); }
   else if(d.rmach){ const r=R.find(x=>x.id==d.rmach), m=r && MA_ST[r.st0]; if(m && t.value===stDefKey(m)) delete rmach[d.rmach]; else rmach[d.rmach]=t.value; store("rmach",rmach); refail(); }
   else if(d.own){ if(t.checked) own.add(+d.own); else own.delete(+d.own); store("own",[...own]); render(false); }
-  else if(t.id==="sortSel"){ st.sort=t.value; st.dir=t.value==="name"?1:-1; saveSt(); render(false); }
+  else if(t.id==="sortSel"){ st.sort=t.value; st.dir=sdir0(t.value); saveSt(); render(false); }
   else if(t.id==="failOn"){ st.fail=t.checked; saveSt(); render(); }
   else if(t.id==="hideUnpriced"){ st.hide=t.checked; saveSt(); render(false); }
   else if(t.id==="packSel"){ st.pack=t.value; saveSt(); render(); }
@@ -3687,6 +3719,11 @@ function renderWdSkillWhy(){
 function renderWdSurv(){ renderWdMood(); renderWdSauna(); }
 
 // ----- about: game version, data changes between versions, changelog
+function renderVerChip(){ const c=$("verChip"); if(!c||!VD) return;
+  const age=VD.read?Math.floor((Date.now()-Date.parse(VD.read))/864e5):0, old=location.protocol==="file:"&&age>60;
+  c.textContent=L("ver_chip",GV); c.classList.toggle("old",old);
+  c.title=L("ver_tip",GV,VD.read||"?")+(old?" "+L("ver_old",age):""); }
+setTimeout(renderVerChip,0);
 function renderAbout(){
   if(VD) $("aboutBuild").textContent=`Game version ${GV}, read from the game files${VD.read?` on ${VD.read}`:""}.`;
   const d=VD&&VD.diff;
@@ -3936,7 +3973,7 @@ function machAllPoints(i){
   return pts;
 }
 function renderMach(i){
-  const info=MI[i]; if(!info){ $("dBody").innerHTML=""; return; }
+  const info=MI[i]; if(!info){ notFoundPanel(); return; }
   const sts=machStations(i), rs=machRecipes(i), buy=(info.buy||[]).map(mprice).join("; ");
   const shops=[...new Map((info.shops||[]).map(x=>[x[0]+x[1],x])).values()];
   const wl=(info.world||[]).slice().sort((a,b)=>b[1]-a[1]);
@@ -3983,7 +4020,8 @@ function gsIndex(){
   document.querySelectorAll("#nav a[data-tab]").forEach(a=>add("pg",a.textContent.trim(),"",{h:a.getAttribute("href")}));
   add("pg",L("gs_help"),"",{h:"#/help"});
   for(const id of Object.keys(IT)) if(IT[id].n) add("it",nm(id),"",{h:"#/i/"+id},IT[id].n);
-  R.forEach(r=>add("rc",rn(r),r.st+" · "+r.i.slice(0,2).map(([k])=>nm(k)).join(" + ")+(r.i.length>2?" …":""),{h:"#/r/"+r.id},r.n));
+  R.forEach(r=>{ add("rc",rn(r),r.st+" · "+r.i.slice(0,2).map(([k])=>nm(k)).join(" + ")+(r.i.length>2?" …":""),{h:"#/r/"+r.id},r.n);
+    const x=out[out.length-1]; x.ins=r.i.map(([k])=>nm(k)); x.outs=r.o.map(([k])=>nm(k)); x.m=gsNorm(x.ins.join(" ")+" "+x.outs.join(" ")); });
   MI.forEach((m,i)=>add("st",m.n,L("gs_station"),{h:"#/m/"+i},m.n0));
   if(MLD) try{ for(const x of gmIndex()) add("pl",x.label,"",{map:x.label}); }catch(e){}
   document.querySelectorAll("#tab-help .hcard").forEach(c=>{ const h=c.querySelector("h3"); if(h) add("hp",h.textContent.trim(),L("gs_guide"),{h:"#/help/"+c.id.slice(2)}); });
@@ -3992,16 +4030,18 @@ function gsIndex(){
 const GSG=[["pg","gs_pages"],["it","gs_items"],["rc","gs_recipes"],["st","gs_stations"],["pl","gs_places"],["hp","gs_helps"]];
 function gsSearch(q){
   const n=gsNorm(q).trim(); if(!n) return [];
-  const words=n.split(/\s+/), sc=x=>{ if(!words.every(w=>x.n.includes(w))) return -1; const l=gsNorm(x.label); return l===n?0:l.startsWith(n)?1:l.split(/[\s(—-]+/).some(w=>w.startsWith(words[0]))?2:3; };
+  const words=n.split(/\s+/), sc=x=>{ if(!words.every(w=>x.n.includes(w))){ if(!x.m||!words.every(w=>x.n.includes(w)||x.m.includes(w))) return -1;
+      const hit=x.ins.find(t=>words.some(w=>gsNorm(t).includes(w))); x.sub2=hit?L("gs_uses",hit):L("gs_makes",x.outs.find(t=>words.some(w=>gsNorm(t).includes(w)))||x.outs[0]); return 4; }
+    x.sub2=""; const l=gsNorm(x.label); return l===n?0:l.startsWith(n)?1:l.split(/[\s(—-]+/).some(w=>w.startsWith(words[0]))?2:3; };
   const by={}; for(const x of gsIndex()){ const s2=sc(x); if(s2<0) continue; (by[x.g] ||= []).push([s2,x]); }
-  const res=[]; for(const [g] of GSG){ const l=(by[g]||[]).sort((a,b)=>a[0]-b[0]||a[1].label.length-b[1].label.length).slice(0,g==="pg"||g==="hp"?3:6); l.forEach(([,x])=>res.push(x)); }
+  const res=[]; for(const [g] of GSG){ const l=(by[g]||[]).sort((a,b)=>a[0]-b[0]||a[1].label.length-b[1].label.length).slice(0,g==="pg"||g==="hp"?3:g==="rc"?8:6); l.forEach(([,x])=>res.push(x)); }
   return res;
 }
 function gsRender(){
   const q=$("gsQ").value; gsRes=gsSearch(q); gsSel=Math.min(gsSel,Math.max(0,gsRes.length-1));
   $("gsHelp").hidden=!!q.trim(); $("gsQ").setAttribute("aria-expanded",gsRes.length?"true":"false");
   let h="", last=""; gsRes.forEach((x,i)=>{ if(x.g!==last){ h+=`<div class="gsg" role="presentation">${esc(L(GSG.find(g=>g[0]===x.g)[1]))}</div>`; last=x.g; }
-    h+=`<div class="gso${i===gsSel?" on":""}" role="option" id="gso${i}" aria-selected="${i===gsSel}" data-gsi="${i}">${x.g==="it"||x.g==="rc"&&false?"":""}<span>${esc(x.label)}</span>${x.sub?`<span class="muted">${esc(x.sub)}</span>`:""}</div>`; });
+    h+=`<div class="gso${i===gsSel?" on":""}" role="option" id="gso${i}" aria-selected="${i===gsSel}" data-gsi="${i}">${x.g==="it"||x.g==="rc"&&false?"":""}<span>${esc(x.label)}</span>${x.sub2||x.sub?`<span class="muted">${esc(x.sub2||x.sub)}</span>`:""}</div>`; });
   $("gsList").innerHTML = h || (q.trim()?`<p class="note gsnone">${esc(L("gs_none"))}</p>`:"");
   $("gsQ").setAttribute("aria-activedescendant", gsRes.length?"gso"+gsSel:"");
   const on=$("gso"+gsSel); if(on) on.scrollIntoView({block:"nearest"});
@@ -4023,7 +4063,7 @@ $("gsDlg").addEventListener("click", e=>{ if(e.target===$("gsDlg")){ $("gsDlg").
   const c=e.target.closest("[data-gsx]"); if(c){ $("gsQ").value=c.dataset.gsx; gsSel=0; gsRender(); $("gsQ").focus(); } });
 document.addEventListener("click", e=>{ if(e.target.closest("#gsBtn")) gsOpen(); });
 function renderItem(id){
-  const it=IT[id]; if(!it){ location.hash=""; return; }
+  const it=IT[id]; if(!it){ notFoundPanel(); return; }
   $("dTitle").textContent=nm(id);
   const sv=SVD ? SVD.items.find(x=>x.i==id) : null, go=[];
   const facts=[`<span>${esc(L("ivalue",fmt(it.v)))}</span>`, RENO_USED.has(+id)?`<span>${esc(L("ireno"))}</span>`:"", sv?`<span>${esc(TYPEL[typeOf(sv)]||sv.y)}</span>`:""].filter(Boolean).join("");

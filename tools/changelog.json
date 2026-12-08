@@ -1,5 +1,43 @@
 [
  {
+  "version": "2.9.0",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "Search (Ctrl+K) now also finds recipes by ingredient or result: type “juniper” to see every recipe that uses it.",
+   "Sorting: each column sorts the useful way on the first click (cost, fail and time low first; profit high first), equal rows are ordered by profit per hour, and a ▲▼ button next to the sort menu reverses the order.",
+   "🔗 button in every recipe and item panel copies a link to it, ready for Discord.",
+   "A “Data 0.5.19” chip in the top bar shows which game version the numbers come from; old links to removed things show a “Not found” page with a search button.",
+   "The browser tab title now names the page or item you are on, and screen readers hear the page change.",
+   "Scam calculator: one clear verdict line on top (net OC a day, freeze chance, crime limit).",
+   "Tenement: a plan bar stays at the bottom while you plan (upgrades, total OC, contractor days) with a jump to the shopping list.",
+   "Hours: −1 h / +1 h / +3 h buttons, and a Game clock button in Live mode.",
+   "Survival: new columns OC per 10 hunger and OC per 10 thirst, with the best value marked ★."
+  ],
+  "uk": [
+   "Пошук (Ctrl+K) тепер знаходить рецепти й за інгредієнтом чи результатом: введіть «ялівець», щоб побачити всі рецепти з ним.",
+   "Сортування: кожен стовпець за першим кліком сортує корисно (вартість, провал і час — від меншого; прибуток — від більшого), рівні рядки впорядковано за прибутком за годину, а кнопка ▲▼ біля меню сортування змінює порядок.",
+   "Кнопка 🔗 у кожній панелі рецепта й предмета копіює посилання на неї — одразу для Discord.",
+   "Мітка «Дані 0.5.19» вгорі показує, з якої версії гри взято числа; старі посилання на вилучене відкривають сторінку «Не знайдено» з кнопкою пошуку.",
+   "Заголовок вкладки браузера тепер називає сторінку чи предмет, а екранні зчитувачі озвучують зміну сторінки.",
+   "Калькулятор шахрайства: зверху один чіткий підсумок (чистий OC на день, шанс заморозки, ліміт злочинності).",
+   "Будинок: під час планування внизу тримається панель плану (покращення, загалом OC, дні підрядника) з переходом до списку покупок.",
+   "Години: кнопки −1 год / +1 год / +3 год і кнопка «Час гри» в режимі Live.",
+   "Виживання: нові стовпці «OC за 10 голоду» й «OC за 10 спраги», найвигідніше позначено ★."
+  ],
+  "fi": [
+   "Haku (Ctrl+K) löytää nyt reseptit myös ainesosan tai tuloksen mukaan: kirjoita ”kataja” nähdäksesi kaikki sitä käyttävät reseptit.",
+   "Lajittelu: jokainen sarake lajittelee ensimmäisellä napsautuksella hyödyllisesti (hinta, epäonnistuminen ja aika pienimmästä; voitto suurimmasta), tasatilanteet järjestetään tuntivoiton mukaan, ja lajitteluvalikon vieressä oleva ▲▼-painike kääntää järjestyksen.",
+   "🔗-painike jokaisessa resepti- ja esinepaneelissa kopioi linkin siihen, valmiina Discordiin.",
+   "Yläpalkin ”Data 0.5.19” kertoo, mistä pelin versiosta luvut ovat; vanhat linkit poistettuihin asioihin avaavat ”Ei löytynyt” -sivun hakupainikkeella.",
+   "Selaimen välilehden otsikko kertoo nyt sivun tai esineen, ja ruudunlukijat kuulevat sivun vaihtuvan.",
+   "Huijauslaskuri: ylhäällä yksi selkeä tulosrivi (netto-OC päivässä, jäädytyksen todennäköisyys, rikosraja).",
+   "Vuokratalo: suunnitellessa alareunassa pysyy suunnitelmapalkki (parannukset, OC yhteensä, urakoitsijapäivät) ja hyppy ostoslistaan.",
+   "Aukioloajat: −1 h / +1 h / +3 h -painikkeet ja Live-tilassa pelin kello -painike.",
+   "Selviytyminen: uudet sarakkeet OC / 10 nälkää ja OC / 10 janoa, paras hinta merkitty ★."
+  ]
+ },
+ {
   "version": "2.8.3",
   "date": "2026-12-08",
   "game": "0.5.19",
