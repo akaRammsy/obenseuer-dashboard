@@ -1,5 +1,25 @@
 [
  {
+  "version": "2.8.3",
+  "date": "2026-12-08",
+  "game": "0.5.19",
+  "en": [
+   "New UA mod page (button at the top, or the About page): download and install the Ukrainian translation of the game, with step-by-step instructions.",
+   "Risk tags in the recipe list (Green mushrooms, Alcohol…) are now filters: click one to show only those recipes, click again to show all. Before, the click opened the recipe.",
+   "Ingredient chips in a recipe now open the item's page (where to buy, find or make it) instead of jumping to a recipe that only makes it as a side product."
+  ],
+  "uk": [
+   "Нова сторінка «UA mod» (кнопка вгорі або сторінка «Про сайт»): завантаження й встановлення українського перекладу гри з покроковою інструкцією.",
+   "Мітки ризиків у списку рецептів (зелені гриби, алкоголь…) тепер фільтри: клік показує лише такі рецепти, повторний клік — усі. Раніше клік відкривав рецепт.",
+   "Інгредієнти в рецепті тепер відкривають сторінку предмета (де купити, знайти чи зробити), а не рецепт, де він лише побічний продукт."
+  ],
+  "fi": [
+   "Uusi UA mod -sivu (painike ylhäällä tai Tietoja-sivu): lataa ja asenna pelin ukrainankielinen käännös vaiheittaisin ohjein.",
+   "Reseptilistan riskimerkit (vihreät sienet, alkoholi…) ovat nyt suodattimia: napsautus näyttää vain ne reseptit, uusi napsautus kaikki. Ennen napsautus avasi reseptin.",
+   "Reseptin ainesosat avaavat nyt esineen sivun (mistä ostaa, löytää tai valmistaa) eikä reseptiä, jossa se on vain sivutuote."
+  ]
+ },
+ {
   "version": "2.8.2",
   "date": "2026-12-07",
   "game": "0.5.19",

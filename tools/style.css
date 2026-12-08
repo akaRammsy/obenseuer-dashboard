@@ -252,6 +252,7 @@ a.lnk:hover{color:var(--accent)}
 .tree li{padding:2px 0}
 .rk{display:inline-block;font:600 .72rem/1.5 var(--f-data);border-radius:2px;padding:0 6px;margin:3px 4px 0 0;border:1px solid var(--line-s);color:var(--ink2);white-space:nowrap}
 .rk::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:0;border:1px solid currentColor}
+button.rk{background:none;cursor:pointer}button.rk:hover{border-color:currentColor}button.rk[aria-pressed="true"]{background:var(--line-s);color:var(--ink)}
 .rk.s3{border-color:var(--neg);color:var(--neg)}.rk.s3::before{background:currentColor}
 .rk.s2{border-color:var(--warn);color:var(--warn)}.rk.s2::before{background:repeating-linear-gradient(135deg,currentColor 0 2px,transparent 2px 3px)}
 .rk.s1{border-color:var(--line-s);color:var(--ink2)}
