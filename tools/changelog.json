@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.10.3",
+  "date": "2026-12-09",
+  "game": "0.5.19",
+  "en": [
+   "Shared links now show a preview card with a picture and a short description (LinkedIn, Discord, Facebook and others), in the page's language. The guide also has its own icon in browser tabs and bookmarks."
+  ],
+  "uk": [
+   "Поширені посилання тепер показують картку з малюнком і коротким описом (LinkedIn, Discord, Facebook та інші) мовою сторінки. Довідник також має власну іконку у вкладках і закладках браузера."
+  ],
+  "fi": [
+   "Jaetut linkit näyttävät nyt esikatselukortin, jossa on kuva ja lyhyt kuvaus (LinkedIn, Discord, Facebook ym.), sivun kielellä. Oppaalla on myös oma kuvake selaimen välilehdissä ja kirjanmerkeissä."
+  ]
+ },
+ {
   "version": "2.10.2",
   "date": "2026-12-09",
   "game": "0.5.19",

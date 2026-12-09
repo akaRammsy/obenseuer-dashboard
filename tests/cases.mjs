@@ -233,6 +233,21 @@ export const TESTS = [
   const r = await t.ev(probe); if (r.lost.length) bad.push('control: ' + r.lost.join(' '));
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'share-preview-and-favicon', bug: 'B22', run: async t => {
+  // link cards (LinkedIn, Discord...) need og:title/description/image with a full https address; tabs need a favicon
+  const probe = src => `const d = ${src ? `new DOMParser().parseFromString(await (await fetch("${src}")).text(), "text/html")` : 'document'};
+    const m=n=>(d.querySelector('meta[property="'+n+'"]')||{}).content||"", img=m("og:image"), rel=img.split("/").slice(4).join("/");
+    const icon=d.querySelector('link[rel="icon"]'), ok=async u=>{ try{ const r=await fetch(u); return r.ok && (r.headers.get("content-type")||"").startsWith("image/"); }catch(e){ return false; } };
+    return {title:m("og:title"), desc:m("og:description"), abs:img.startsWith("https://"), dup:d.querySelectorAll('meta[property="og:image"]').length,
+      img:await ok(rel), icon:!!icon && await ok(icon.getAttribute("href"))}`;
+  const bad = [];
+  for (const pg of PAGES) { await t.open(pg, '#/recipes', { wait: 600 });
+    const r = await t.ev(probe()); if (!r.title || !r.desc || !r.abs || r.dup !== 1 || !r.img || !r.icon) bad.push(pg + ' ' + JSON.stringify(r)); }
+  const r0 = await t.ev(probe('obenseuer/site/index.html')); if (!r0.title || !r0.abs || r0.dup !== 1 || !r0.img || !r0.icon) bad.push('start page ' + JSON.stringify(r0));
+  await t.brk('document.querySelectorAll(\'meta[property="og:image"], link[rel="icon"]\').forEach(e=>e.remove())');
+  const r = await t.ev(probe()); if (!r.abs || !r.icon) bad.push('control: ' + JSON.stringify(r));
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'ui-page-width', run: async t => {
   const bad = [];
   for (const w of [1920, 1366, 375]) { await t.size(w);

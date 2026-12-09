@@ -47,3 +47,6 @@ Rules:
   - UI check per release: first the measured tests (page width, fixed elements covering content, contrast), then a read-only review of the screenshots.
   - Every bug gets a number, a test before the fix, and a line in the review checklist.
   - Changelog lines are checked against the code before publishing: running, set up, or planned.
+
+13. Link preview picture: python make_og.py (headless Chrome screenshot + title band -> obenseuer/pwa/og.png). Rerun when the look changes.
+    make_pwa.py also writes the preview tags (og:*), the favicons and the start page (obenseuer/site/index.html -> repo index.html).

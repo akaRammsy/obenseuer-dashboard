@@ -1,6 +1,6 @@
 // Obenseuer dashboard: offline cache (built by make_pwa.py)
-const CACHE = "ob-d47c5bb536";
-const PRE = ["obenseuer-dashboard.html", "obenseuer-dashboard-uk.html", "obenseuer-dashboard-fi.html", "obenseuer/lib/ol.css", "obenseuer/lib/ol.js", "obenseuer/fonts/NotoSans-Bold.ttf", "obenseuer/maps/mines.jpg", "obenseuer/maps/town.jpg", "obenseuer/pwa/icon-192.png", "obenseuer/pwa/icon-512.png", "obenseuer/pwa/icon-maskable-512.png"];
+const CACHE = "ob-bde2ac3632";
+const PRE = ["obenseuer-dashboard.html", "obenseuer-dashboard-uk.html", "obenseuer-dashboard-fi.html", "obenseuer/lib/ol.css", "obenseuer/lib/ol.js", "obenseuer/fonts/NotoSans-Bold.ttf", "obenseuer/maps/mines.jpg", "obenseuer/maps/town.jpg", "obenseuer/pwa/apple-touch-icon.png", "obenseuer/pwa/favicon-32.png", "obenseuer/pwa/icon-192.png", "obenseuer/pwa/icon-512.png", "obenseuer/pwa/icon-maskable-512.png", "obenseuer/pwa/og.png"];
 const OWN = p => PRE.includes(p) || p.startsWith("obenseuer/") || p === "" || p === "index.html";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ob-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
