@@ -1,0 +1,29 @@
+{
+ "name": "Obenseuer — Crafting, Tenement & Sourcing",
+ "short_name": "Obenseuer guide",
+ "start_url": "./obenseuer-dashboard.html",
+ "id": "./obenseuer-dashboard.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1b1e22",
+ "theme_color": "#1b1e22",
+ "icons": [
+  {
+   "src": "obenseuer/pwa/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "obenseuer/pwa/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "obenseuer/pwa/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

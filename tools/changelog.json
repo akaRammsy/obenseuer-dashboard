@@ -1,5 +1,34 @@
 [
  {
+  "version": "2.10.0",
+  "date": "2026-12-09",
+  "game": "0.5.19",
+  "en": [
+   "📲 Install as an app: Chrome and Edge can install the guide (the button appears in the top bar when the browser offers it). After the first visit it also works without internet.",
+   "Item pages: a “Ways to get it” line sums up every source (shops with the lowest price, markets, loot, crafting, growing, dismantling); click one to jump to the details.",
+   "Item pages now show shelf life (shelf, fridge, freezer) and, for crafted items, where to learn the recipe.",
+   "Survival: the effect filter has more choices (fills hunger, quenches thirst, less tired, better hygiene, stops bleeding, gets you high, lowers radiation).",
+   "Search (Ctrl+K): with an empty search it also lists the recipes and items you viewed last.",
+   "Fixes: on phones the top bar no longer makes the page wider than the screen; better contrast for planned, done and available levels in the tenement planner."
+  ],
+  "uk": [
+   "📲 Встановлення як застосунок: Chrome та Edge можуть встановити довідник (кнопка з’являється у верхній панелі, коли браузер це пропонує). Після першого відкриття він працює й без інтернету.",
+   "Сторінки предметів: рядок «Як отримати» підсумовує всі джерела (крамниці з найнижчою ціною, ринки, лут, виготовлення, вирощування, розбирання); клацніть, щоб перейти до подробиць.",
+   "Сторінки предметів тепер показують термін зберігання (полиця, холодильник, морозилка), а для виготовлених предметів — де вивчити рецепт.",
+   "Виживання: у фільтрі ефектів більше варіантів (втамовує голод, спрагу, менше втоми, краща гігієна, зупиняє кровотечу, дає кайф, знижує радіацію).",
+   "Пошук (Ctrl+K): з порожнім запитом показує також нещодавно переглянуті рецепти й предмети.",
+   "Виправлення: на телефонах верхня панель більше не робить сторінку ширшою за екран; кращий контраст для запланованих, готових і доступних рівнів у плані будинку."
+  ],
+  "fi": [
+   "📲 Asenna sovellukseksi: Chrome ja Edge voivat asentaa oppaan (painike näkyy yläpalkissa, kun selain tarjoaa sitä). Ensimmäisen käynnin jälkeen se toimii myös ilman verkkoa.",
+   "Esinesivut: rivi ”Mistä saa” kokoaa kaikki lähteet (kaupat halvimmalla hinnalla, torit, saalis, valmistus, kasvatus, purkaminen); napsauta siirtyäksesi tietoihin.",
+   "Esinesivut näyttävät nyt säilyvyyden (hylly, jääkaappi, pakastin) ja valmistetuille esineille, mistä reseptin oppii.",
+   "Selviytyminen: vaikutussuodattimessa on enemmän valintoja (vie nälän, janon, vähemmän väsynyt, parempi hygienia, tyrehdyttää verenvuodon, pöllyttää, laskee säteilyä).",
+   "Haku (Ctrl+K): tyhjällä haulla näkyvät myös viimeksi katsotut reseptit ja esineet.",
+   "Korjauksia: puhelimissa yläpalkki ei enää tee sivusta näyttöä leveämpää; parempi kontrasti suunnitelluille, valmiille ja saatavilla oleville tasoille talon suunnittelussa."
+  ]
+ },
+ {
   "version": "2.9.6",
   "date": "2026-12-09",
   "game": "0.5.19",

@@ -3,3 +3,4 @@ __pycache__/
 *.log
 tools/extracted/
 gamedata/
+tests/out/

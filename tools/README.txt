@@ -32,3 +32,18 @@ After a game update: redo steps 1-8; new items/recipes appear in English on the 
 
 11. Fonts: venv_unity\Scripts\python -I game_fonts.py GAME writes Noto Sans Bold (SIL OFL, licence in the font metadata) to ..\fonts. Headings use system typewriter fonts.
 6h. World features (feat_ask_world.py writes extracted\feat_ask_world.json: mood, npcs, recipe_rules, timed, sauna, safe_codes, prison, tenement_gates, golden_ore); build_features.py compacts it into feat.ask_world (build_world). Page: Survival (mood, sauna), Map layers People / Ore deposits / Safe and door codes (spoilers, off by default, codes hidden until revealed; list under the map), Quests and Tenement person -> map links, Hours (timed places), Crime (Jail), Tenement (contractor gates), recipe panel box "Why can't I make this?" and the Skills explainer. Text marked "derived" in the json is shown as est.
+
+12. Install-as-app files (manifest, offline cache, app icons): venv_unity\Scripts\python -I make_pwa.py   (after every build; the cache name changes when a page changes)
+
+TESTS (required before every publish)
+  node tests/run.mjs           all tests, then every positive control; needs Node 22+ and an installed Chrome or Edge, nothing else
+  node tests/run.mjs --quick   tests only;  --only name1,name2  selected tests
+  Prints only red and skipped results and a summary; full log in tests/out/log.txt, screenshots (1920/1366/375 px) in tests/out/shots/.
+Rules:
+  - Every feature or fix comes with its test in the same commit.
+  - Positive control: each test breaks its feature once on purpose (t.brk) and must then turn red; a control that stays green fails the run.
+  - Skipped is not passed: a skipped test is reported with its reason and counts as not run.
+  - A red test or a green control blocks the publish.
+  - UI check per release: first the measured tests (page width, fixed elements covering content, contrast), then a read-only review of the screenshots.
+  - Every bug gets a number, a test before the fix, and a line in the review checklist.
+  - Changelog lines are checked against the code before publishing: running, set up, or planned.

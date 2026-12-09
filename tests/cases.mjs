@@ -1,0 +1,260 @@
+// Test cases. Each test calls t.brk(snippet) once: in control runs the snippet breaks the feature, and the test must then fail.
+// bug: the number in the local bug register. Keep page snippets small; the page's own globals (IT, R, MAKES, FAV, …) are reachable.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const PAGES = ['obenseuer-dashboard.html', 'obenseuer-dashboard-uk.html', 'obenseuer-dashboard-fi.html'];
+const rows = 'document.querySelectorAll("#body tr a.nm").length';
+
+export const TESTS = [
+{ name: 'boot-all-languages', run: async t => {
+  for (const pg of PAGES) { await t.open(pg, '#/recipes');
+    t.ok(await t.ev('typeof D==="object" && R.length>100'), pg + ': data not loaded');
+    t.ok(await t.ev(rows) > 0 || await t.ev('document.querySelector("#rstatus")!=null'), pg + ': recipe list missing'); }
+  await t.brk('setTimeout(()=>{ throw new Error("control") },0)'); await t.sleep(100); } },
+
+{ name: 'risk-tag-filters', bug: 'B1', run: async t => {
+  await t.open(undefined, '#/recipes');
+  const k = await t.ev('const b=document.querySelector("#body [data-rkf]"); return b && b.dataset.rkf'); t.ok(k, 'no risk tag in the list');
+  await t.brk('document.querySelectorAll("#body [data-rkf]").forEach(b=>b.removeAttribute("data-rkf"))');
+  await t.ev('document.querySelector("#body .rk").click(); return 1'); await t.sleep(200);
+  t.eq(await t.ev('location.hash'), '#/recipes', 'risk tag left the page');
+  t.eq(await t.ev('st.risk'), k, 'risk filter not set');
+  t.ok(await t.ev(`[...document.querySelectorAll("#body tr")].filter(tr=>tr.querySelector("a.nm")).every(tr=>tr.querySelector('[data-rkf="${k}"]'))`), 'list shows rows without that risk'); } },
+
+{ name: 'chip-opens-item', bug: 'B2', run: async t => {
+  await t.open(undefined, '#/recipes');
+  const r = await t.ev('const w=+Object.keys(IT).find(k=>IT[k].n==="Dirty Water"); const r=R.find(r=>r.i.some(([k])=>k===w)); return r && [r.id,w]');
+  t.ok(r, 'no recipe with Dirty Water'); await t.ev(`location.hash="#/r/${r[0]}"; return 1`); await t.sleep(700);
+  await t.brk(`document.querySelectorAll('#dBody a.fchip[href="#/i/${r[1]}"]').forEach(a=>a.setAttribute("href","#/r/1"))`);
+  t.ok(await t.ev(`!!document.querySelector('#dBody a.fchip[href="#/i/${r[1]}"]')`), 'Dirty Water chip does not open the item page');
+  t.ok(await t.ev(`[...document.querySelectorAll('#dBody a.fchip[href^="#/r/"]')].every(a=>{ const m=R.find(x=>x.id==a.getAttribute("href").slice(4)); return m && m.o.length; })`), 'a chip links to a recipe that does not exist'); } },
+
+{ name: 'planbar-hidden-when-empty', bug: 'B3', run: async t => {
+  await t.open(undefined, '#/tenement');
+  await t.brk('document.getElementById("planBar").hidden=false; document.getElementById("planBar").style.display="flex"');
+  t.ok(await t.ev('const b=document.getElementById("planBar"); return !b || getComputedStyle(b).display==="none"'), 'plan bar visible with an empty plan'); } },
+
+{ name: 'pip-unplans-upward', bug: 'B6', run: async t => {
+  await t.open(undefined, '#/tenement');
+  const g = await t.ev('const g=document.querySelector("[data-bpg]"); return [...g.querySelectorAll("[data-bpk]")].map(b=>+b.dataset.bpk)');
+  t.ok(g.length >= 3, 'first group has fewer than 3 levels');
+  await t.ev(`document.querySelector('[data-bpk="${g[2]}"]').click(); return 1`); await t.sleep(200);
+  t.ok(await t.ev(`${JSON.stringify(g.slice(0, 3))}.every(k=>rPlan[k])`), 'clicking level 3 did not plan levels 1-3');
+  await t.brk(`document.querySelector('[data-bpk="${g[0]}"]').removeAttribute("data-bpk")`);
+  await t.ev(`const b=document.querySelector('[data-bpk="${g[0]}"]')||document.querySelector("[data-bpg] button"); b.click(); return 1`); await t.sleep(200);
+  t.ok(await t.ev(`${JSON.stringify(g)}.every(k=>!rPlan[k])`), 'clicking planned level 1 did not remove it and the levels above'); } },
+
+{ name: 'plan-prune-auto', bug: 'B10', run: async t => {
+  await t.open(undefined, '#/tenement');
+  const k = await t.ev('const g=x=>document.querySelector(`[data-bpk="${x}"]`)?.closest("[data-bpg]")?.dataset.bpg; return RN.findIndex((x,i)=>g(i)&&x.pi.some(j=>g(j)&&g(j)!==g(i)))');
+  t.ok(k >= 0, 'no upgrade with a prerequisite in another row');
+  await t.ev(`document.querySelector('[data-bpk="${k}"]').click(); return 1`); await t.sleep(200);
+  const n = await t.ev('Object.keys(rPlan).length'); t.ok(n > 1, 'prerequisites were not pulled in');
+  await t.brk('planPrune=()=>0');
+  await t.ev(`document.querySelector('[data-bpk="${k}"]').click(); return 1`); await t.sleep(200);
+  t.eq(await t.ev('Object.keys(rPlan).length'), 0, 'auto-added prerequisites stayed planned'); } },
+
+{ name: 'machine-conditions', bug: 'B7', run: async t => {
+  await t.open(undefined, '#/recipes');
+  const id = await t.ev('const r=R.find(r=>r.o.some(([k])=>IT[k]&&IT[k].n==="Certificate of Authenticity")); return r&&r.id'); t.ok(id, 'no certificate recipe');
+  await t.brk(`R.find(r=>r.id===${id}).rc=[]`);
+  const names = await t.ev(`const r=R.find(r=>r.id===${id}); return mFor(r.st0,r).map(e=>(MI[e[2]]||{}).n)`);
+  t.ok(names.length && names.every(n => /printing press/i.test(n)), 'certificate can be made on: ' + names.join(', '));
+  t.ok(await t.ev('R.filter(r=>(r.rc||[]).length||(r.xc||[]).length).every(r=>{ const l=mFor(r.st0,r); return !l.some(e=>mOK(e,r)) || l.every(e=>mOK(e,r)); })'), 'a recipe lists a machine its conditions exclude'); } },
+
+{ name: 'deeplink-langbar-nonmodal', bug: 'B8', run: async t => {
+  await t.open(undefined, '#/i/10620', { fresh: true, wait: 1500 });
+  await t.brk('const d=document.getElementById("lpDlg"); if(d){ d.close(); d.showModal(); }');
+  const lp = await t.ev('const d=document.getElementById("lpDlg"); return d ? {open:d.open, modal:d.matches(":modal"), cls:d.className, hash:location.hash, ls:Object.keys(localStorage)} : {none:1, hash:location.hash, ls:Object.keys(localStorage)}');
+  t.ok(lp.open && !lp.modal, 'language picker on a deep link: ' + JSON.stringify(lp));
+  t.ok(await t.ev('document.getElementById("detail").open'), 'item panel did not open'); } },
+
+{ name: 'discord-no-null', bug: 'B9', run: async t => {
+  await t.open(undefined, '#/recipes');
+  await t.brk('discordText=k=>"Profit null"');
+  const bad = await t.ev('const ks=R.map(r=>"r:"+r.id).concat(Object.keys(IT).slice(0,300).map(k=>"i:"+k)); return ks.map(k=>[k,discordText(k)]).filter(([,s])=>/\\b(null|undefined|NaN)\\b/.test(s)).slice(0,3)');
+  t.eq(bad.length, 0, 'Copy for Discord prints null/undefined/NaN, e.g. ' + JSON.stringify(bad[0])); } },
+
+{ name: 'fatal-banner', bug: 'B11', allowErrors: true, run: async t => {
+  await t.open(undefined, '#/recipes');
+  await t.brk('const x=document.createElement("div"); x.id="fatalBar"; x.hidden=true; document.body.appendChild(x)');
+  await t.ev('setTimeout(()=>{ throw new Error("test error") },0); return 1'); await t.sleep(300);
+  t.ok(await t.ev('const b=document.getElementById("fatalBar"); return !!b && !b.hidden && !!b.querySelector("button.btn")'), 'no reset banner after a script error'); } },
+
+{ name: 'favourites-filter', run: async t => {
+  await t.open(undefined, '#/recipes');
+  await t.ev('document.querySelector("#body tr .favb").click(); return 1'); await t.sleep(200);
+  await t.brk('FAV.clear()');
+  await t.ev('const c=document.getElementById("favOnly"); c.click(); return 1'); await t.sleep(300);
+  t.eq(await t.ev(rows), 1, 'favourites filter row count'); } },
+
+{ name: 'filter-counts-match', run: async t => {
+  await t.open(undefined, '#/recipes');
+  const k = await t.ev('document.querySelector("#body [data-rkf]").dataset.rkf');
+  await t.ev('document.querySelector("#body .rk").click(); return 1'); await t.sleep(300);
+  await t.brk('const tr=document.querySelector("#body tr"); tr.after(tr.cloneNode(true))');
+  const [shown, n] = await t.ev(`[+document.querySelector("#rstatus b").textContent.replace(/\\D/g,""), ${rows}]`);
+  t.eq(n, shown, 'status count and visible rows differ under the ' + k + ' filter'); } },
+
+{ name: 'item-ways-to-get', run: async t => {
+  await t.open(undefined, '#/i/10620', { wait: 1500 });
+  const w = await t.ev('[...document.querySelectorAll("#dBody [data-waygo]")].map(b=>b.dataset.waygo)');
+  t.ok(['shop', 'loot', 'make'].every(x => w.includes(x)), 'Apple ways: ' + w.join(','));
+  await t.brk('document.querySelectorAll("#dBody [data-way]").forEach(x=>x.removeAttribute("data-way"))');
+  t.ok(await t.ev('[...document.querySelectorAll("#dBody [data-waygo]")].every(b=>document.querySelector(`#dBody [data-way="${b.dataset.waygo}"]`))'), 'a ways chip has no box to jump to');
+  t.ok(!(await t.ev('document.querySelector(".ways").innerText')).match(/undefined|NaN|null/), 'ways line prints undefined'); } },
+
+{ name: 'item-shelf-and-learn', run: async t => {
+  await t.open(undefined, '#/recipes');
+  await t.brk('SVD.shelf.p=[]; LEARN={}');
+  await t.ev('location.hash="#/i/10620"; return 1'); await t.sleep(900);
+  t.ok(await t.ev('[...document.querySelectorAll("#dBody .ref h3")].some(h=>h.textContent.startsWith("Shelf life"))'), 'Apple shows no shelf life');
+  const id = await t.ev('Object.keys(MAKES).find(k=>IT[k]&&!IT[k].grp&&(LEARN[MAKES[k][0].id]||[]).some(e=>e[0]==="book"))');
+  t.ok(id, 'no item whose recipe comes from a book');
+  await t.ev(`location.hash="#/i/${id}"; return 1`); await t.sleep(900);
+  t.ok(await t.ev('[...document.querySelectorAll("#dBody .ref h3")].some(h=>h.textContent.startsWith("Learn the recipe"))'), 'crafted item shows no "Learn the recipe"'); } },
+
+{ name: 'effect-filter', run: async t => {
+  await t.open(undefined, '#/survival', { wait: 1500 });
+  const opts = await t.ev('[...document.querySelectorAll("#vEff option")].map(o=>o.value).filter(Boolean)');
+  await t.brk('document.querySelector("#vEff option[value=bleed]").value=""');
+  for (const v of ['hunger', 'thirst', 'bleed', 'rad']) {
+    t.ok(opts.includes(v), 'missing effect option ' + v);
+    await t.ev(`const s=document.getElementById("vEff"); s.value="${v}"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1`); await t.sleep(150);
+    const [n, all] = await t.ev('const m=document.getElementById("vStatus").innerText.match(/(\\d+)\\D+(\\d+)/); return [+m[1],+m[2]]');
+    t.ok(n > 0 && n < all, `effect ${v}: ${n} of ${all}`); } } },
+
+{ name: 'recently-viewed', run: async t => {
+  await t.open(undefined, '#/i/10620');
+  await t.ev('location.hash="#/i/10000"; return 1'); await t.sleep(700);
+  await t.brk('RECENT.length=0');
+  await t.ev('document.getElementById("detail").close(); document.getElementById("gsBtn").click(); return 1'); await t.sleep(300);
+  const txt = await t.ev('document.getElementById("gsList").innerText');
+  t.ok(/Recently viewed/i.test(txt) && txt.includes('Apple') && txt.includes('Wine'), 'recently viewed not in Ctrl+K: ' + txt.slice(0, 80)); } },
+
+{ name: 'search-speed', run: async t => {
+  await t.open(undefined, '#/recipes');
+  await t.brk('const o=gsSearch; gsSearch=q=>{ const e=performance.now()+40; while(performance.now()<e); return o(q); }');
+  const m = await t.ev(`gsIdx=null; let a=performance.now(); gsIndex(); const build=performance.now()-a; const qs=["app","beer","wine bottle","iron","copper wire","forge","mush","x","ra","printing"]; const ts=[];
+    for(const q of qs){ a=performance.now(); gsSearch(q); ts.push(performance.now()-a); } ts.sort((x,y)=>x-y); return {build, med:ts[5], max:ts[9]}`);
+  t.ok(m.build < 400, `search index build ${m.build.toFixed(0)} ms (limit 400)`);
+  t.ok(m.med < 25 && m.max < 80, `search ${m.med.toFixed(1)} ms median, ${m.max.toFixed(1)} ms max (limits 25 / 80)`); } },
+
+{ name: 'offline-app', timeout: 90000, run: async t => {
+  if (!fs.existsSync(path.join(HERE, '..', 'sw.js')) && !fs.existsSync(path.join(HERE, '..', '..', 'sw.js'))) return { skip: 'sw.js not built (run make_pwa.py)' };
+  await t.open(undefined, '#/recipes');
+  const ok = await t.ev('if(!navigator.serviceWorker) return false; await navigator.serviceWorker.ready; for(let i=0;i<100&&!navigator.serviceWorker.controller;i++) await new Promise(r=>setTimeout(r,100)); return !!navigator.serviceWorker.controller');
+  t.ok(ok, 'service worker did not take control');
+  t.ok(await t.ev('(await caches.keys()).some(k=>k.startsWith("ob-"))'), 'no offline cache');
+  t.ok(await t.ev('!!document.querySelector(\'link[rel=manifest]\')'), 'no manifest link');
+  await t.brk('for(const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for(const k of await caches.keys()) await caches.delete(k)');
+  await t.offline(true); await t.reload(1500);
+  const up = await t.ev('typeof D==="object" && R.length>100').catch(() => false); await t.offline(false);
+  t.ok(up, 'page does not load offline'); } },
+
+{ name: 'level-states-not-colour-only', run: async t => {
+  await t.open(undefined, '#/tenement');
+  await t.ev('const ks=[...document.querySelectorAll("[data-bpg]")[0].querySelectorAll("[data-bpk]")].map(b=>b.dataset.bpk); localStorage.setItem("ob-rdone",JSON.stringify({[ks[0]]:true})); localStorage.setItem("ob-rplan",JSON.stringify({[ks[1]]:true})); return 1');
+  await t.reload();
+  await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.bppips button::after{content:none!important}.bppips button{outline:none!important}</style>")');
+  const r = await t.ev('const d=document.querySelector(".bppips button.s-done"), p=document.querySelector(".bppips button.s-plan"); return [d&&getComputedStyle(d,"::after").content, p&&getComputedStyle(p).outlineStyle]');
+  t.ok(r[0] && r[0].includes('✓'), 'done level has no check mark: ' + r[0]);
+  t.eq(r[1], 'dashed', 'planned level outline'); } },
+
+{ name: 'hidden-buttons-hide', bug: 'B14', run: async t => {
+  await t.open(undefined, '#/i/10620');
+  await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.iconbtn[hidden]{display:grid!important}</style>")');
+  const vis = await t.ev('[...document.querySelectorAll(".topbar [hidden], #detail [hidden]")].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.id||e.className)');
+  t.eq(vis.length, 0, 'elements marked hidden are still shown: ' + vis.join(', ')); } },
+
+{ name: 'learn-box-any-maker', bug: 'B16', run: async t => {
+  await t.open(undefined, '#/recipes');
+  const id = await t.ev('Object.keys(MAKES).find(k=>IT[k]&&!IT[k].grp&&MAKES[k].length>1&&!(LEARN[MAKES[k][0].id]||[]).some(e=>e[0]!=="known")&&!MAKES[k][0].req&&MAKES[k].some(r=>(LEARN[r.id]||[]).some(e=>e[0]!=="known")))');
+  if (!id) return { skip: 'no item whose first recipe is known and a later one must be learned' };
+  await t.brk('LEARN={}');
+  await t.ev(`location.hash="#/i/${id}"; return 1`); await t.sleep(900);
+  t.ok(await t.ev('[...document.querySelectorAll("#dBody .ref h3")].some(h=>h.textContent.startsWith("Learn the recipe"))'), 'no "Learn the recipe" box for item ' + id); } },
+
+{ name: 'bad-saved-lists', bug: 'B17', run: async t => {
+  await t.open(undefined, '#/recipes'); await t.ev(`localStorage.setItem("ob-recent","{}"); localStorage.setItem("ob-fav","{}"); return 1`);
+  await t.open(undefined, '#/i/10620');
+  await t.brk('setTimeout(()=>{ throw new Error("control") },0)');
+  await t.ev('document.getElementById("detail").close(); document.getElementById("gsBtn").click(); return 1'); await t.sleep(300);
+  t.ok(await t.ev('document.getElementById("gsList").innerText.includes("Apple")'), 'recently viewed broken after bad saved data'); } },
+
+{ name: 'manifest-per-language', bug: 'B18', run: async t => {
+  if (!fs.existsSync(path.join(HERE, '..', 'manifest-uk.webmanifest')) && !fs.existsSync(path.join(HERE, '..', '..', 'manifest-uk.webmanifest'))) return { skip: 'manifests not built (run make_pwa.py)' };
+  for (const [pg, want] of [['obenseuer-dashboard.html', 'obenseuer-dashboard.html'], ['obenseuer-dashboard-uk.html', 'obenseuer-dashboard-uk.html'], ['obenseuer-dashboard-fi.html', 'obenseuer-dashboard-fi.html']]) {
+    await t.open(pg, '#/recipes');
+    if (pg.includes('-fi')) await t.brk('document.querySelector("link[rel=manifest]").href="manifest.webmanifest"');
+    const su = await t.ev('const m=await (await fetch(document.querySelector("link[rel=manifest]").href)).json(); return m.start_url');
+    t.ok(su.endsWith(want), `${pg}: the installed app would open ${su}`); } } },
+
+{ name: 'ctrl-k-opens-search', run: async t => {
+  await t.open(undefined, '#/recipes');
+  await t.brk('document.addEventListener("keydown",e=>e.stopImmediatePropagation(),true)');
+  await t.ev('document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"k",code:"KeyK",ctrlKey:true,bubbles:true})); return 1'); await t.sleep(300);
+  t.ok(await t.ev('document.getElementById("gsDlg").open'), 'Ctrl+K (promised in the tips and the button title) does not open search'); } },
+
+{ name: 'ui-page-width', run: async t => {
+  const bad = [];
+  for (const w of [1920, 1366, 375]) { await t.size(w);
+    for (const h of ['#/recipes', '#/tenement', '#/survival', '#/traders', '#/i/10620']) {
+      await t.open(undefined, h, { wait: 1100 }); await t.shot(`w${w}-${h.replace(/[#/]/g, '_')}`);
+      const sw = await t.ev('document.documentElement.scrollWidth'); if (sw > w + 1) bad.push(`${h} at ${w}px is ${sw}px wide`); } }
+  await t.size(375); await t.open(undefined, '#/recipes');
+  await t.brk('document.body.insertAdjacentHTML("beforeend","<div style=\\"width:2000px;height:2px\\"></div>")');
+  const sw = await t.ev('document.documentElement.scrollWidth'); if (sw > 376) bad.push(`#/recipes control check ${sw}px`);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'ui-fixed-overlap', run: async t => {
+  const bad = [];
+  const probe = `scrollTo(0, document.documentElement.scrollHeight); await new Promise(r=>setTimeout(r,250));
+    const fx=[...document.querySelectorAll("body *")].filter(e=>{ const c=getComputedStyle(e); return (c.position==="fixed"||c.position==="sticky")&&e.getClientRects().length&&c.display!=="none"&&c.visibility!=="hidden"&&!e.closest(".topbar,thead,dialog:not(.lpbar),.dmap,#rmap,td"); });
+    const R=fx.map(e=>[e,e.getBoundingClientRect()]).filter(([,r])=>r.width&&r.height&&r.top>innerHeight*0.5);
+    const out=[]; const tgt=[...document.querySelectorAll("main a, main button, main input, main select, main p, main li, footer *")].filter(e=>{ const r=e.getBoundingClientRect(); return r.width&&r.height&&r.bottom<=innerHeight&&r.top>innerHeight-260&&!fx.some(f=>f.contains(e)); });
+    for(const e of tgt){ const r=e.getBoundingClientRect(); const x=r.left+r.width/2, y=r.top+r.height/2, top=document.elementFromPoint(x,y); const f=R.find(([f])=>f.contains(top)); if(f) out.push((e.id||e.tagName)+" under "+(f[0].id||f[0].className)); }
+    return out.slice(0,3)`;
+  for (const w of [1920, 1366, 375]) { await t.size(w);
+    for (const h of ['#/recipes', '#/tenement', '#/survival']) { await t.open(undefined, h, { wait: 1100 });
+      if (h === '#/tenement') { await t.ev('document.querySelector("[data-bpk]").click(); return 1'); await t.sleep(300); }
+      const o = await t.ev(probe); if (o.length) bad.push(`${h} at ${w}px: ${o.join(', ')}`); } }
+  await t.size(1366); await t.open(undefined, '#/survival', { wait: 1100 });
+  await t.brk('const f=document.querySelector(".fab"); f.style.cssText="position:fixed;left:0;right:0;bottom:0;height:300px;background:#000;z-index:99"');
+  const o = await t.ev(probe); if (o.length) bad.push('control: ' + o[0]);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'ui-contrast', run: async t => {
+  const bad = [];
+  const probe = `const lum=c=>{ let m=c.match(/[\\d.]+/g).map(Number); if(c.startsWith("color(")) m=[m[0]*255,m[1]*255,m[2]*255,m[3]]; const f=v=>{ v/=255; return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4; }; return [0.2126*f(m[0])+0.7152*f(m[1])+0.0722*f(m[2]), m[3]??1]; };
+    const bgOf=e=>{ for(let x=e;x;x=x.parentElement){ const c=getComputedStyle(x).backgroundColor; const m=c.match(/[\\d.]+/g); if(m&&(m[3]===undefined||+m[3]>0.5)) return c; } return "rgb(255,255,255)"; };
+    const out=[]; const els=[...document.querySelectorAll("main .ok, main .no, main .muted, main .note, main a.lnk, main button, main td, main .badge, main label, footer, .topbar a, .topbar button")].filter(e=>e.offsetParent&&e.textContent.trim()).slice(0,400);
+    for(const e of els){ const cs=getComputedStyle(e); if(+cs.opacity<1) continue; const [a]=lum(cs.color), [b]=lum(bgOf(e)); const r=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+      const big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.6&&+cs.fontWeight>=700); if(r<(big?3:4.5)) out.push((e.className||e.tagName)+" "+r.toFixed(2)+" ("+cs.color+" on "+bgOf(e)+"): "+e.textContent.trim().slice(0,20)); }
+    return [...new Set(out)].slice(0,4)`;
+  for (const th of ['dark', 'light']) {
+    await t.open(undefined, '#/recipes'); await t.ev(`localStorage.setItem("ob-theme",'"${th}"'); localStorage.setItem("ob-rdone",'{"0":true}'); localStorage.setItem("ob-rplan",'{"1":true}'); return 1`);
+    for (const h of ['#/recipes', '#/survival', '#/tenement']) { await t.open(undefined, h, { wait: 1100 }); const o = await t.ev(probe); if (o.length) bad.push(`${th} ${h}: ${o.join(' | ')}`); } }
+  await t.brk('document.head.insertAdjacentHTML("beforeend","<style>main .muted,main .note{color:#777!important}main td{color:#666!important}</style>")');
+  const o = await t.ev(probe); if (o.length && t.control) bad.push('control: ' + o[0]);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'repo-hygiene', run: async t => {
+  const list = [path.join(HERE, '..', 'qa', 'forbidden.txt'), path.join(HERE, '..', '..', 'obenseuer', 'qa', 'forbidden.txt')].find(p => fs.existsSync(p));
+  if (!list) return { skip: 'forbidden-word list is local only (qa/forbidden.txt)' };
+  const words = fs.readFileSync(list, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
+  const root = [path.join(HERE, '..'), path.join(HERE, '..', '..')].find(p => fs.existsSync(path.join(p, 'obenseuer-dashboard.html')));
+  const tools = path.join(HERE, '..', 'tools');
+  // working copy: only the tool files that are published (the repo copy sits in ../../publish/obenseuer-dashboard)
+  const pub = [path.join(HERE, '..', '..', 'publish', 'obenseuer-dashboard', 'tools')].find(p => fs.existsSync(p));
+  const files = [...['obenseuer-dashboard.html', 'obenseuer-dashboard-uk.html', 'obenseuer-dashboard-fi.html', 'sw.js', 'manifest.webmanifest'].map(f => path.join(root, f)),
+    ...fs.readdirSync(HERE).filter(f => /\.(mjs|js|md)$/.test(f)).map(f => path.join(HERE, f)),
+    ...fs.readdirSync(tools).filter(f => /\.(py|css|html|json|txt|md)$/.test(f) && !f.startsWith('feat_') && (!pub || fs.existsSync(path.join(pub, f)))).map(f => path.join(tools, f))].filter(f => fs.existsSync(f));
+  let text = files.map(f => [f, fs.readFileSync(f, 'utf8')]);
+  if (t.control) text.push(['control', words[0]]);
+  await t.brk('1');
+  const hits = []; for (const [f, s] of text) for (const w of words) if (s.includes(w)) hits.push(`${path.basename(f)}: ${w}`);
+  t.ok(!hits.length, 'forbidden words: ' + hits.slice(0, 6).join(', ')); } },
+];
