@@ -4573,17 +4573,16 @@ let lpOpen=false;
   if(load("langpick",null) || load("tipsoff",false) || load("tipsdone",[]).length) return;   // only a truly new visitor
   const LANGS=[{c:"en",n:"English",f:"obenseuer-dashboard.html"},{c:"uk",n:"Українська",f:"obenseuer-dashboard-uk.html"},{c:"fi",n:"Suomi",f:"obenseuer-dashboard-fi.html"}];
   const HEAD={t:"Language · Мова · Kieli"}, cur=(document.documentElement.lang||"en").slice(0,2), br=(navigator.language||"").slice(0,2).toLowerCase();
-  // a shared deep link (a recipe, item, quest, map…) opens straight away; the language choice is then a small bar, not a pop-up
-  const deep=/^#\/\w/.test(location.hash) && location.hash!=="#/recipes" || location.search.length>1;
-  const d=document.createElement("dialog"); d.id="lpDlg"; d.className=deep?"lpbar":"sheet narrow lpdlg"; d.setAttribute("aria-labelledby","lpH");
-  d.innerHTML=`${deep?'<button type="button" class="iconbtn lpx" data-lp="'+cur+'" aria-label="Close">✕</button>':""}<h2 id="lpH">🌐 ${HEAD.t}</h2><div class="lpgrid">${LANGS.map(l=>`<button type="button" class="btn lpb${l.c===br?" hint":""}" data-lp="${l.c}" lang="${l.c}">${l.n}</button>`).join("")}</div>`;
+  // the language choice is a small bar at the bottom, never a pop-up: the page (or a shared link) opens straight away
+  const d=document.createElement("dialog"); d.id="lpDlg"; d.className="lpbar"; d.setAttribute("aria-labelledby","lpH");
+  d.innerHTML=`${'<button type="button" class="iconbtn lpx" data-lp="'+cur+'" aria-label="Close">✕</button>'}<h2 id="lpH">🌐 ${HEAD.t}</h2><div class="lpgrid">${LANGS.map(l=>`<button type="button" class="btn lpb${l.c===br?" hint":""}" data-lp="${l.c}" lang="${l.c}">${l.n}</button>`).join("")}</div>`;
   document.body.appendChild(d); lpOpen=true;
   const done=c=>{ store("langpick",c); lpOpen=false; d.close(); d.remove(); const l=LANGS.find(x=>x.c===c);
     if(c!==cur){ const href=(document.querySelector('.langsw a[href*="'+(c==="en"?"dashboard.html":"-"+c+".html")+'"]')||{}).getAttribute?.("href")||l.f; location.href=href+location.hash; }
     else setTimeout(tipRun,300); };
   d.addEventListener("click",e=>{ const b=e.target.closest("[data-lp]"); if(b) done(b.dataset.lp); });
   d.addEventListener("cancel",e=>{ e.preventDefault(); done(cur); });
-  if(deep) d.show(); else d.showModal();
+  d.show();
 })();
 setTimeout(tipRun, 900);
 cvFromOC(); loadLangView(); pickDefaults(); renderOwn(); renderSkills(); renderPrices(); renderTraders(); render(); applyRoute(); applyLangView(); booted=true; uimRestore(); restoreLangPos();

@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.10.1",
+  "date": "2026-12-09",
+  "game": "0.5.19",
+  "en": [
+   "First visit: the language choice is now a small bar at the bottom instead of a half-screen panel; the page can be used right away."
+  ],
+  "uk": [
+   "Перше відвідування: вибір мови тепер невелика смужка внизу, а не панель на пів екрана; сторінкою можна користуватися одразу."
+  ],
+  "fi": [
+   "Ensimmäinen käynti: kielen valinta on nyt pieni palkki alareunassa eikä puolen näytön paneeli; sivua voi käyttää heti."
+  ]
+ },
+ {
   "version": "2.10.0",
   "date": "2026-12-09",
   "game": "0.5.19",

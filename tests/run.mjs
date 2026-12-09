@@ -2,6 +2,7 @@
 //   node tests/run.mjs            all tests, then every positive control (each control breaks the feature on purpose and must turn the test red)
 //   node tests/run.mjs --quick    tests only, no controls
 //   node tests/run.mjs --only a,b only the named tests
+//   node tests/run.mjs --base https://host/path   test a deployed copy (after a publish)
 // Prints only red and skipped results plus a summary; the full log goes to tests/out/log.txt, screenshots to tests/out/shots/.
 // Exit code 1 when any test fails or any control stays green.
 import { spawn } from 'node:child_process';
@@ -34,7 +35,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
-const BASE = `http://127.0.0.1:${server.address().port}`;
+// --base URL runs the tests against a deployed copy (e.g. the live site) instead of the local files
+const BASE = args.includes('--base') ? args[args.indexOf('--base') + 1].replace(/\/$/, '') : `http://127.0.0.1:${server.address().port}`;
 
 // ---------- headless Chrome over the DevTools protocol
 const BROWSERS = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',

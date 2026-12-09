@@ -71,6 +71,15 @@ export const TESTS = [
   t.ok(lp.open && !lp.modal, 'language picker on a deep link: ' + JSON.stringify(lp));
   t.ok(await t.ev('document.getElementById("detail").open'), 'item panel did not open'); } },
 
+{ name: 'first-visit-langbar-nonmodal', bug: 'B20', run: async t => {
+  await t.size(1366);
+  await t.open(undefined, '#/recipes', { fresh: true, wait: 1500 });
+  await t.brk('const d=document.getElementById("lpDlg"); if(d){ d.close(); d.showModal(); }');
+  const lp = await t.ev('const d=document.getElementById("lpDlg"); return d ? {open:d.open, modal:d.matches(":modal"), h:Math.round(d.getBoundingClientRect().height), w:Math.round(d.getBoundingClientRect().width)} : null');
+  t.ok(lp && lp.open && !lp.modal, 'first-visit language picker is missing or blocks the page: ' + JSON.stringify(lp));
+  t.ok(lp.h < 140 && lp.w < 1366 * 0.8, 'language bar too big: ' + JSON.stringify(lp));
+  t.ok(await t.ev('document.querySelectorAll("#body tr a.nm").length > 0'), 'recipe list not shown behind the bar'); } },
+
 { name: 'discord-no-null', bug: 'B9', run: async t => {
   await t.open(undefined, '#/recipes');
   await t.brk('discordText=k=>"Profit null"');
