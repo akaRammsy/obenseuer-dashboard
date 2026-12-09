@@ -2293,9 +2293,16 @@ function fitNav(){
   if(nav.scrollWidth<=nav.clientWidth+1){ menu.innerHTML=""; navMenu(false); return; }
   more.hidden=false;
   const gap=parseFloat(getComputedStyle(nav).columnGap)||0, w=as.map(a=>a.getBoundingClientRect().width+gap), sel=as.findIndex(a=>a.getAttribute("aria-selected")==="true");
-  const PIN=innerWidth>760?4:0;   // desktop: the first 4 tabs (in the user's order) never go into More
+  const PIN=0;   // no tab is pinned: tabs fill the bar in the user's order and whatever does not fit goes into More (pinning hid tabs when the bar was crowded)
   let room=nav.clientWidth-w.slice(0,PIN).reduce((x,y)=>x+y,0)-(sel>=PIN?w[sel]:0), full=false;
   as.forEach((a,i)=>{ if(i<PIN||i===sel) return; if(!full && w[i]<=room) room-=w[i]; else { full=true; a.classList.add("ov"); } });
+  // check the real layout: any tab that still sticks out (fonts, badges, rounding) also goes into More; the open tab stays
+  const edge=()=>nav.getBoundingClientRect().right+1;
+  for(let k=0;k<as.length;k++){ const vis=as.filter(a=>!a.classList.contains("ov")); if(!vis.some(a=>a.getBoundingClientRect().right>edge())) break;
+    const drop=vis.reverse().find(a=>as.indexOf(a)!==sel); if(!drop) break; drop.classList.add("ov"); }
+  // very narrow: even the open tab does not fit, so every tab goes into the menu and the button names the open section
+  const mb=$("navMoreBtn"); if(mb.dataset.lbl==null) mb.dataset.lbl=mb.firstChild.textContent;
+  const cur=sel>=0 && as[sel]; if(cur && !cur.classList.contains("ov") && cur.getBoundingClientRect().right>edge()){ cur.classList.add("ov"); mb.firstChild.textContent=cur.textContent.trim()+" "; } else mb.firstChild.textContent=mb.dataset.lbl;
   const ov=as.filter(a=>a.classList.contains("ov"));
   menu.innerHTML=ov.map((a,i)=>`${i&&a.classList.contains("gs")?'<hr role="separator">':""}<a role="menuitem" tabindex="-1" href="${a.getAttribute("href")}">${a.innerHTML}</a>`).join("");
 }
@@ -2312,7 +2319,7 @@ $("navMenu").addEventListener("keydown", e=>{ const it=[...$("navMenu").querySel
   const j = e.key==="ArrowDown"?(i+1)%it.length : e.key==="ArrowUp"?(i-1+it.length)%it.length : e.key==="Home"?0 : e.key==="End"?it.length-1 : -1;
   if(j>=0){ e.preventDefault(); it[j].focus(); } });
 document.addEventListener("click", e=>{ if(!$("navMenu").hidden && !e.target.closest("#navMore")) navMenu(false); });
-new ResizeObserver(()=>fitNav()).observe(document.querySelector(".tb-in"));
+{ let fq=0; const ro=new ResizeObserver(()=>{ if(!fq) fq=requestAnimationFrame(()=>{ fq=0; fitNav(); }); }); ro.observe(document.querySelector(".tb-in")); ro.observe(document.querySelector(".tb-r")); }   // the right-hand buttons can grow later (Live state, badges): refit then too
 if(document.fonts) document.fonts.ready.then(fitNav);
 // language switch: keep the open recipe or tab, and the scroll position inside the tab
 // Filter and view state that is not already saved in "ob-st"/"ob-*" is handed over to the other language page under language-independent keys

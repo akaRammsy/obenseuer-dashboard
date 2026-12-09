@@ -56,7 +56,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-1)/1.5 var(--f
 .navmenu{position:absolute;right:0;top:100%;z-index:50;min-width:220px;max-height:calc(100dvh - 120px);overflow:auto;background:var(--band);border:1px solid var(--line-s);border-radius:0 0 var(--r) var(--r);box-shadow:0 10px 24px rgba(0,0,0,.45);padding:6px 0}
 .navmenu[hidden]{display:none}
 .navmenu a{display:block;padding:11px 16px;color:var(--ink);text-decoration:none;font:700 .8rem/1.2 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.navmenu a:hover,.navmenu a:focus{background:var(--surface2);outline:none;box-shadow:inset 3px 0 var(--acc)}
+.navmenu a:hover,.navmenu a:focus-visible{background:var(--surface2);outline:none;box-shadow:inset 3px 0 var(--acc)}
 .navmenu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .tb-r{display:flex;align-items:center;gap:8px;margin-left:auto}
 .langsw{display:flex;gap:0;border:1px solid var(--line-s);border-radius:var(--r);overflow:hidden}
@@ -794,8 +794,10 @@ dialog.lpbar h2{font-size:.85rem;margin:0}dialog.lpbar .lpgrid{display:flex;gap:
 .fatalbar{position:fixed;left:12px;right:12px;top:12px;z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:8px;background:#5a1d1d;color:#fff;border:1px solid #c0504d;box-shadow:0 4px 16px rgba(0,0,0,.4)}.fatalbar span{flex:1;min-width:200px}
 .ways{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 10px}.wchip{font:inherit;font-size:.9em;padding:3px 10px;border-radius:999px;border:1px solid var(--line,#444);background:transparent;color:var(--ink);cursor:pointer}.wchip:hover,.wchip:focus-visible{border-color:var(--acc);color:var(--acc)}.ref.flash{animation:wflash 1.4s ease-out}@keyframes wflash{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
 /* phones: the top-bar buttons wrap instead of widening the page (found by the 375 px width test) */
-@media (max-width:480px){.tb-r{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;max-width:100%;min-width:0}#lglobe{display:none}}
+@media (max-width:480px){.tb-r{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;max-width:100%;min-width:0}.lglobe{display:none}}
 /* level states not only by colour: done gets a check mark, planned a dashed edge */
 .bppips button.s-done::after,.bppips i.s-done::after{content:" ✓"}.bppips button.s-plan,.bppips i.s-plan{box-shadow:inset 0 0 0 1.5px #fff;outline:1.5px dashed #74c0fc;outline-offset:1px}
 /* buttons with their own display rule still obey [hidden] (found by review: the install button never hid) */
 .iconbtn[hidden],.btn[hidden]{display:none!important}
+/* mid-size windows: the top bar leaves room for the section tabs (data version is in About, the Live badge in the promo strip) */
+@media (max-width:1365px){.verchip{display:none}.lglobe{display:none}#liveBtn .lnew{display:none}}

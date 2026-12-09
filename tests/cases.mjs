@@ -207,6 +207,32 @@ export const TESTS = [
   await t.ev('document.body.dispatchEvent(new KeyboardEvent("keydown",{key:"k",code:"KeyK",ctrlKey:true,bubbles:true})); return 1'); await t.sleep(300);
   t.ok(await t.ev('document.getElementById("gsDlg").open'), 'Ctrl+K (promised in the tips and the button title) does not open search'); } },
 
+{ name: 'all-tabs-reachable', bug: 'B21', timeout: 200000, run: async t => {
+  // every section is either fully visible in the top bar or listed under More, at every window width
+  const probe = `const nav=document.getElementById("nav"), nr=nav.getBoundingClientRect(), all=[...nav.querySelectorAll("a")].map(a=>a.getAttribute("href"));
+    const shown=[...nav.querySelectorAll("a")].filter(a=>!a.classList.contains("ov")).filter(a=>{const r=a.getBoundingClientRect(); return r.width>0 && r.right<=nr.right+1 && r.left>=nr.left-1;}).map(a=>a.getAttribute("href"));
+    const menu=[...document.querySelectorAll("#navMenu a")].map(a=>a.getAttribute("href"));
+    const box=e=>e&&!e.hidden&&e.getBoundingClientRect().width?e.getBoundingClientRect():null, mb=box(document.getElementById("navMore")), rb=box(document.querySelector(".tb-r"));
+    const lastTab=[...nav.querySelectorAll("a")].filter(a=>!a.classList.contains("ov")).map(box).filter(Boolean).pop();
+    const hit=(x,y)=>x&&y&&x.right>y.left+1&&x.left<y.right-1&&x.bottom>y.top+1&&x.top<y.bottom-1, rbs=[...document.querySelectorAll(".tb-r > *")].map(box).filter(Boolean);
+    const overlap=(rbs.some(r=>hit(mb,r))?"More under right buttons ":"")+(hit(lastTab,mb)?"tab under More":"");
+    return {overlap, lost: all.filter(h=>!shown.includes(h)&&!menu.includes(h)).map(h=>{const a=nav.querySelector("a[href='"+h+"']").getBoundingClientRect(); return h+"("+Math.round(a.right-nr.right)+"px)";}), shown: shown.length}`;
+  const bad = [];
+  for (const pg of PAGES) for (const w of [1920, 1366, 1143, 1024, 800, 375]) { await t.size(w);
+    for (const h of pg === PAGES[0] ? ['#/recipes', '#/survival', '#/i/10620'] : ['#/survival']) {   // UA/FI: one page per width (time limit)
+      await t.open(pg, h, { wait: 900 });
+      const r = await t.ev(probe); if (r.lost.length) bad.push(`${pg} ${h} at ${w}px: unreachable ${r.lost.join(' ')}`);
+      if (r.overlap) bad.push(`${pg} ${h} at ${w}px: ${r.overlap}`);
+      if (w >= 1143 && r.shown < 3) bad.push(`${pg} ${h} at ${w}px: only ${r.shown} tabs in the bar`); } }
+  // sweep 1000-1400 px in all languages, with the Live button in its widest state too
+  for (const pg of PAGES) for (const w of [1000, 1100, 1200, 1280, 1400]) { await t.size(w); await t.open(pg, '#/recipes', { wait: 700 });
+    for (const st of ['off', 'wide']) { if (st === 'wide') { await t.ev('const b=document.querySelector("#liveBtn .lbl"); b.textContent=b.textContent+" · 23:59 · connected"; return 1'); await t.sleep(250); }
+      const r = await t.ev(probe); if (r.overlap || r.lost.length) bad.push(`${pg} at ${w}px (${st}): ${r.overlap} ${r.lost.join(' ')}`); } }
+  await t.size(1143); await t.open(undefined, '#/survival', { wait: 900 });
+  await t.brk('const a=[...document.querySelectorAll("#nav a")].filter(a=>!a.classList.contains("ov")).pop(); a.style.marginLeft="2000px"');
+  const r = await t.ev(probe); if (r.lost.length) bad.push('control: ' + r.lost.join(' '));
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'ui-page-width', run: async t => {
   const bad = [];
   for (const w of [1920, 1366, 375]) { await t.size(w);

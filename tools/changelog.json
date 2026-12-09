@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.10.2",
+  "date": "2026-12-09",
+  "game": "0.5.19",
+  "en": [
+   "Fix: in mid-size windows some sections (Resources, Map, Traders, Survival) were neither in the top bar nor in the More menu. Every section is now in one of the two at any window width; in narrow windows the menu button shows the open section."
+  ],
+  "uk": [
+   "Виправлено: у вікнах середньої ширини деякі розділи (Ресурси, Мапа, Торговці, Виживання) не було ні у верхній панелі, ні в меню «Більше». Тепер кожен розділ є в одному з двох за будь-якої ширини; у вузьких вікнах кнопка меню показує відкритий розділ."
+  ],
+  "fi": [
+   "Korjattu: keskikokoisissa ikkunoissa osa osioista (Resurssit, Kartta, Kauppiaat, Selviytyminen) ei ollut yläpalkissa eikä Lisää-valikossa. Nyt jokainen osio on toisessa niistä kaikilla ikkunan leveyksillä; kapeissa ikkunoissa valikkopainike näyttää avoimen osion."
+  ]
+ },
+ {
   "version": "2.10.1",
   "date": "2026-12-09",
   "game": "0.5.19",
