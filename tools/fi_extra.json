@@ -3150,5 +3150,9 @@
  "Needs": "Tarvitsee",
  "fail": "epäonnistuu",
  "OC / batch ·": "OC / erä ·",
- "OC (": "OC ("
+ "OC (": "OC (",
+ "Also removed {0} prerequisites that were planned only for it": "Poistettiin myös {0} esivaatimusta, jotka oli suunniteltu vain sitä varten",
+ "Something went wrong on this page. If it keeps happening, reset the settings saved in this browser.": "Tällä sivulla tapahtui virhe. Jos se toistuu, nollaa tähän selaimeen tallennetut asetukset.",
+ "Reset saved settings": "Nollaa tallennetut asetukset",
+ "This clears your plans, favourites, prices and other settings saved in this browser, then reloads the page. Continue?": "Tämä poistaa suunnitelmasi, suosikkisi, hinnat ja muut tähän selaimeen tallennetut asetukset ja lataa sivun uudelleen. Jatketaanko?"
 }

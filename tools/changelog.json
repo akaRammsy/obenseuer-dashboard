@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.9.6",
+  "date": "2026-12-09",
+  "game": "0.5.19",
+  "en": [
+   "Tenement plan: removing an upgrade also removes the prerequisites that were added only for it (a toast says how many). Upgrades you picked yourself, or that another planned upgrade still needs, stay planned.",
+   "If a script error ever breaks the page (for example from old saved settings), a banner now offers to reset the settings saved in this browser."
+  ],
+  "uk": [
+   "План будинку: коли ви прибираєте покращення, зникають і передумови, додані лише для нього (повідомлення каже, скільки). Покращення, які ви вибрали самі або які ще потрібні іншим запланованим, лишаються в плані.",
+   "Якщо помилка скрипту колись зламає сторінку (наприклад, через старі збережені налаштування), з’явиться смужка з кнопкою скинути налаштування, збережені в цьому браузері."
+  ],
+  "fi": [
+   "Talon suunnitelma: kun poistat parannuksen, myös vain sitä varten lisätyt esivaatimukset poistuvat (ilmoitus kertoo montako). Itse valitsemasi parannukset ja ne, joita jokin muu suunniteltu parannus vielä tarvitsee, pysyvät suunnitelmassa.",
+   "Jos skriptivirhe joskus rikkoo sivun (esimerkiksi vanhojen tallennettujen asetusten takia), näkyviin tulee palkki, josta voi nollata tähän selaimeen tallennetut asetukset."
+  ]
+ },
+ {
   "version": "2.9.5",
   "date": "2026-12-08",
   "game": "0.5.19",
