@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.11.0",
+  "date": "2026-12-11",
+  "game": "0.5.19",
+  "en": [
+   "Osrat guide (player request): on the Quests page, what the Osrat needs (AA batteries and the Black Pendant), the quests from the other side, and a new map layer with every red glowing signal spot and encounter read from the game files. What each encounter says is not included yet.",
+   "Item pages: loot sources now have readable names and say whether they are a container or a shop's stock. Example (player tip): the steel cabinets in the mines can drop an Electric Motor."
+  ],
+  "uk": [
+   "Довідка про Osrat (на прохання гравця): на сторінці Квестів — що потрібно для Osrat (батарейки AA і Чорна підвіска), квести з того боку та новий шар мапи з усіма місцями червоного сяйва й зустрічами з файлів гри. Що саме відбувається в кожній зустрічі, поки не додано.",
+   "Сторінки предметів: джерела здобичі тепер мають зрозумілі назви й показують, чи це контейнер, чи товар крамниці. Приклад (порада гравця): сталеві шафи в шахтах можуть містити електродвигун."
+  ],
+  "fi": [
+   "Osrat-opas (pelaajan toive): Tehtävät-sivulla mitä Osrat tarvitsee (AA-paristot ja Black Pendant), tehtävät toiselta puolelta ja uusi karttataso, jossa on jokainen punaisena hehkuva signaalipaikka ja kohtaaminen pelin tiedostoista. Mitä kussakin kohtaamisessa sanotaan, ei ole vielä mukana.",
+   "Esinesivut: saaliin lähteillä on nyt luettavat nimet, ja ne kertovat, onko kyse säiliöstä vai kaupan valikoimasta. Esimerkki (pelaajan vinkki): kaivosten teräskaapeista voi löytyä sähkömoottori."
+  ]
+ },
+ {
   "version": "2.10.4",
   "date": "2026-12-10",
   "game": "0.5.19",

@@ -270,6 +270,35 @@ export const TESTS = [
   if (!c[0] || c[1]) bad.push('control: page without tips / missing target');
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'loot-names-readable', bug: 'B24', run: async t => {
+  // loot sources show readable names and the right kind: container vs shop stock (player report: mine cabinets drop motors)
+  const bad = []; const want = {'obenseuer-dashboard.html': 'Steel cabinet in the mines', 'obenseuer-dashboard-uk.html': 'Сталева шафа в шахтах', 'obenseuer-dashboard-fi.html': 'Teräskaappi kaivoksissa'};
+  for (const pg of PAGES) {
+    await t.open(pg, '#/i/19140', { wait: 1500 });
+    const r = await t.ev(`const b=document.querySelector('[data-way="loot"]'); const cats=Object.values(D.feat.ask_world?D.feat.ask_world.cats||{}:{}); return {txt:b?b.innerText:"", unnamed:(ASK.src.cats||[]).map(c=>c[0]).filter(c=>!LOOTN.names[c]&&!LOOTN.shop[c])}`);
+    if (!r.txt.includes(want[pg])) bad.push(`${pg}: mine cabinet not named (${r.txt.slice(0, 120)})`);
+    if (/MinesSteelCabinet|shop stock or refill/.test(r.txt)) bad.push(`${pg}: raw category name or old label`);
+    if (r.unnamed.length) bad.push(`${pg}: unnamed categories ${r.unnamed.slice(0, 5).join(', ')}`); }
+  await t.brk('LOOTN.names={}; LOOTN.shop={}; location.hash="#/recipes"; setTimeout(()=>location.hash="#/i/19140",50)'); await t.sleep(900);
+  const c = await t.ev(`const b=document.querySelector('[data-way="loot"]'); return b?b.innerText:""`);
+  if (!c.includes(want[PAGES[PAGES.length - 1]])) bad.push('after reload: mine cabinet not named');
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'osrat-layer-and-guide', run: async t => {
+  // Osrat signal spots on the map (player request) and the guide card on Quests with a working map button
+  const bad = [];
+  await t.open(undefined, '#/quests', { wait: 1200 });
+  const r = await t.ev(`const b=document.getElementById("osratBox"); return {shown:!!b&&!b.hidden, links:b?b.querySelectorAll("a.lnk").length:0, total:Object.values(MLD.osrat||{}).flat().length, enc:Object.values(MLD.osrat||{}).flat().filter(x=>x[2]).length}`);
+  if (!r.shown || r.links < 3) bad.push('guide card missing ' + JSON.stringify(r));
+  if (r.total < 20 || r.enc < 5) bad.push('too few Osrat spots ' + JSON.stringify(r));
+  await t.ev('document.getElementById("osratMap").click(); return 1'); await t.sleep(2000);
+  const m = await t.ev(`return {hash:location.hash, on:!!GM.osrat, dots:gmSrc&&gmSrc.osrat?gmSrc.osrat.getFeatures().length:0}`);
+  if (m.hash !== '#/map' || !m.on || m.dots < 10) bad.push('map button did not show the layer ' + JSON.stringify(m));
+  await t.brk('MLD.osrat={}; gmRefresh("osrat")'); await t.sleep(300);
+  const c = await t.ev('return gmSrc.osrat.getFeatures().length');
+  if (c < 10) bad.push('layer not drawn after refresh');
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'ui-page-width', run: async t => {
   const bad = [];
   for (const w of [1920, 1366, 375]) { await t.size(w);

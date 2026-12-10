@@ -3192,5 +3192,20 @@
  "Search quests, achievements and people. The people table has opening hours and a map link.": "Hae tehtäviä, saavutuksia ja henkilöitä. Henkilötaulukossa on aukioloajat ja karttalinkki.",
  "Plan an animal farm: pick an animal, enter your cage slots and growth time, and see what slaughtering gives. The defaults are guesses, so time one litter in your game.": "Suunnittele eläintila: valitse eläin, anna häkkien paikat ja kasvuaika, ja näet mitä teurastus tuottaa. Oletusarvot ovat arvioita, joten ajoita yksi poikue omassa pelissäsi.",
  "Compare scam profit with the risk: pay the fine, bribe or do not settle, and the chance your bank gets frozen.": "Vertaa huijauksen tuottoa riskiin: maksa sakko, lahjo tai älä sovi, ja todennäköisyys, että pankkitilisi jäädytetään.",
- "Jail calculator: enter your crime points and how often you were jailed before to estimate the stay.": "Vankilalaskuri: anna rikospisteesi ja kuinka monesti olet ollut vankilassa arvioidaksesi tuomion pituuden."
+ "Jail calculator: enter your crime points and how often you were jailed before to estimate the stay.": "Vankilalaskuri: anna rikospisteesi ja kuinka monesti olet ollut vankilassa arvioidaksesi tuomion pituuden.",
+ "Stock of {0}": "Kaupan {0} valikoima",
+ "shop stock, refills over time": "kaupan valikoima, täydentyy ajan myötä",
+ "loot container": "ryöstettävä säiliö",
+ "Osrat signals (red glow) and encounters": "Osrat-signaalit (punainen hehku) ja kohtaamiset",
+ "Osrat signals": "Osrat-signaalia",
+ "Red glow: signal from the other side": "Punainen hehku: signaali toiselta puolelta",
+ "Encounter: something happens here with the Osrat": "Kohtaaminen: täällä tapahtuu jotain Osratin kanssa",
+ "signal within {0} m": "signaali {0} m:n säteellä",
+ "You need the Osrat with AA batteries and the Black Pendant to pick these up.": "Näiden havaitsemiseen tarvitset Osratin AA-paristoilla ja Black Pendant -riipuksen.",
+ "Osrat: signals from the other side": "Osrat: signaalit toiselta puolelta",
+ "The {0} picks up signals from the other side. It runs on {1} and only receives with the {2}. Each item page shows how to craft or find it.": "{0} poimii signaaleja toiselta puolelta. Virtalähde: {1}; signaali kuuluu vain, kun mukana on {2}. Jokaisen esineen sivulla näet, miten sen voi valmistaa tai löytää.",
+ "{0} red glowing signal spots and {1} encounters, where something happens:": "{0} punaisena hehkuvaa signaalipaikkaa ja {1} kohtaamista, joissa tapahtuu jotain:",
+ "Quests from the other side:": "Tehtävät toiselta puolelta:",
+ "Show them on the map": "Näytä kartalla",
+ "Read from the game files; what each encounter says is not included yet.": "Luettu pelin tiedostoista; mitä kussakin kohtaamisessa sanotaan, ei ole vielä mukana."
 }

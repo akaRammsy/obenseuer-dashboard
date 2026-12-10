@@ -133,6 +133,7 @@ def key_name(af, pptr):
     return KEYCACHE[ck]
 LOCK_CLASSES = ('Door', 'DoorChangelevel', 'BreakableLock')
 doors = []          # raw lock-bearing objects
+osrat = []          # Osrat signal triggers
 edges = []          # scene graph: (scene, OtherLevel name, pos)
 CLS = {}
 levels = sorted([p for p in glob.glob(os.path.join(D, 'level*')) if re.fullmatch(r'level\d+', os.path.basename(p))], key=lambda p: int(re.sub(r'\D', '', os.path.basename(p))))
@@ -150,7 +151,7 @@ for f in levels:
             if ck not in CLS: CLS[ck] = sp.read().m_ClassName
             cls = CLS[ck]
         except Exception: continue
-        if cls not in LOCK_CLASSES: continue
+        if cls not in LOCK_CLASSES and cls != 'OsratTrigger': continue
         try:
             env.typetree_generator = gen
             t = obj.read_typetree()
@@ -160,6 +161,11 @@ for f in levels:
         go = ''
         try: go = obj.read(check_read=False).m_GameObject.read().m_Name
         except Exception: pass
+        if cls == 'OsratTrigger':   # Osrat signal zones (the red glow the Osrat device picks up); events = a scripted encounter
+            ev = [t.get(k) or {} for k in ('onEnter', 'onExit', 'onWastelandEnter', 'onWastelandExit')] + [e2 for le in (t.get('lightEvents') or []) for e2 in (le.get('onLightOnEvent') or {}, le.get('onLightOffEvent') or {})]
+            osrat.append({'scene': scene, 'go': go, 'pos': pos, 'outer': t.get('outerRadius'), 'inner': t.get('innerRadius'), 'guid': t.get('GUID'),
+                          'disabled': bool(t.get('IsDisabled')), 'encounter': any(e.get('m_PathID') for e in ev)})
+            continue
         lk = t.get('_Lock') or {}
         other = t.get('OtherLevel') if cls == 'DoorChangelevel' else None
         if other: edges.append((scene, other, pos))
@@ -168,7 +174,7 @@ for f in levels:
                           'difficulty': lk.get('Difficulty'), 'lockpickable': bool(lk.get('Lockpickable')),
                           'key': key_name(af, lk.get('keyItem') or {}), 'inc': bool(lk.get('increaseLockDifficulty')),
                           'inc_amount': lk.get('difficultIncreaseAmount'), 'strength': t.get('strength')})
-    print(scene, 'locks', len(doors), 'edges', len(edges), flush=True)
+    print(scene, 'locks', len(doors), 'edges', len(edges), 'osrat', len(osrat), flush=True)
 
 # ---------------------------------------------------------------- interior positions at their building's door
 interior_pos = {}      # scene file -> (map, x, y)
@@ -333,6 +339,15 @@ for p in dedupe(bycls('ParcelLocker'), lambda x: (x['go'], tuple(x['pos'] or ())
     ls = p['data']['lockers']; dim = ls[0]['maxDimensions'] if ls else {}
     add('mail', p['scene'], p['pos'], 'Parcel locker (%d hatches)' % len(ls),
         {'kind': 'parcel locker', 'hatches': len(ls), 'max_size_m': [round(dim.get(k, 0), 2) for k in 'xyz']})
+
+# ---- Osrat signals: one marker per trigger (same GUID in two scenes = the same spot seen from two levels, keep the first)
+seen_g = set()
+for o in osrat:
+    if o['disabled'] or (o['guid'] and o['guid'] in seen_g): continue
+    seen_g.add(o['guid'])
+    enc = o['encounter'] or not o['go'].startswith('WastelandGlowTrigger')
+    det = {'kind': 'encounter' if enc else 'glow', 'object': o['go'], 'radius': o['outer'], 'inner_radius': o['inner']}
+    add('osrat', o['scene'], o['pos'], ('Osrat encounter' if enc else 'Osrat signal (red glow)'), det)
 
 # ---------------------------------------------------------------- summary
 diffs = []

@@ -141,6 +141,6 @@ css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
 data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
 GV = D.get('feat', {}).get('version', {}).get('v') or '0.5.19'
 T = T.replace('0.5.19', GV)   # game version from the data (FI quest text stays English)
-open(os.path.join(ROOT, 'obenseuer-dashboard-fi.html'), 'w', encoding='utf-8').write(T.replace('<!--CREDITS-->', json.load(open(os.path.join(HERE, 'credits.json'), encoding='utf-8'))['fi']).replace('/*CSS*/', css).replace('/*DATA*/', data))
+open(os.path.join(ROOT, 'obenseuer-dashboard-fi.html'), 'w', encoding='utf-8').write(T.replace('<!--CREDITS-->', json.load(open(os.path.join(HERE, 'credits.json'), encoding='utf-8'))['fi']).replace('/*CSS*/', css).replace('/*DATA*/', data).replace('/*LOOTN*/', __import__('lootn').lootn()))
 used = sorted({s['text'] for s in SEG if fi_of(s['text'])})
 print('missing ui', len(missing), missing[:8]); print('ok; game Finnish pairs', len(FI), '| page texts in Finnish', len(used), 'of', len(SEG), '|', used[:40])

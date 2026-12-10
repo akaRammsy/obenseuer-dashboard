@@ -194,7 +194,7 @@ css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
 data = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
 GV = D.get('feat', {}).get('version', {}).get('v') or '0.5.19'
 T = T.replace('0.5.19', GV).replace('const QUK = false;', 'const QUK = true;')   # game version from the data; Ukrainian quest text from the game
-out = T.replace('<!--CREDITS-->', json.load(open(os.path.join(HERE, 'credits.json'), encoding='utf-8'))['uk']).replace('/*CSS*/', css).replace('/*DATA*/', data)
+out = T.replace('<!--CREDITS-->', json.load(open(os.path.join(HERE, 'credits.json'), encoding='utf-8'))['uk']).replace('/*CSS*/', css).replace('/*DATA*/', data).replace('/*LOOTN*/', __import__('lootn').lootn())
 open(os.path.join(ROOT, 'obenseuer-dashboard-uk.html'), 'w', encoding='utf-8').write(out)
 print('ok; ui spans', len(spans), 'missing ui', len(missing), 'names', len(NAMES), 'items with uk name', sum(1 for i in D['items'].values() if 'nd' in i))
 if missing: print('missing sample', missing[:40])
