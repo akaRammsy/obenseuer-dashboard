@@ -235,7 +235,7 @@ export const TESTS = [
 
 { name: 'share-preview-and-favicon', bug: 'B22', run: async t => {
   // link cards (LinkedIn, Discord...) need og:title/description/image with a full https address; tabs need a favicon
-  const probe = src => `const d = ${src ? `new DOMParser().parseFromString(await (await fetch("${src}")).text(), "text/html")` : 'document'};
+  const probe = src => `const d = ${src ? `new DOMParser().parseFromString(await (async()=>{ for (const u of ${JSON.stringify(src)}) { const r=await fetch(u); if (r.ok) return r.text(); } return ""; })(), "text/html")` : 'document'};
     const m=n=>(d.querySelector('meta[property="'+n+'"]')||{}).content||"", img=m("og:image"), rel=img.split("/").slice(4).join("/");
     const icon=d.querySelector('link[rel="icon"]'), ok=async u=>{ try{ const r=await fetch(u); return r.ok && (r.headers.get("content-type")||"").startsWith("image/"); }catch(e){ return false; } };
     return {title:m("og:title"), desc:m("og:description"), abs:img.startsWith("https://"), dup:d.querySelectorAll('meta[property="og:image"]').length,
@@ -243,9 +243,31 @@ export const TESTS = [
   const bad = [];
   for (const pg of PAGES) { await t.open(pg, '#/recipes', { wait: 600 });
     const r = await t.ev(probe()); if (!r.title || !r.desc || !r.abs || r.dup !== 1 || !r.img || !r.icon) bad.push(pg + ' ' + JSON.stringify(r)); }
-  const r0 = await t.ev(probe('obenseuer/site/index.html')); if (!r0.title || !r0.abs || r0.dup !== 1 || !r0.img || !r0.icon) bad.push('start page ' + JSON.stringify(r0));
+  const r0 = await t.ev(probe(['index.html', 'obenseuer/site/index.html']))  /* live site: index.html; local build: the project copy */; if (!r0.title || !r0.abs || r0.dup !== 1 || !r0.img || !r0.icon) bad.push('start page ' + JSON.stringify(r0));
   await t.brk('document.querySelectorAll(\'meta[property="og:image"], link[rel="icon"]\').forEach(e=>e.remove())');
   const r = await t.ev(probe()); if (!r.abs || !r.icon) bad.push('control: ' + JSON.stringify(r));
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'tips-cover-every-page', bug: 'B23', timeout: 120000, run: async t => {
+  // every page (except About and Help) has a tour; every tip points at something on its page and has text in all languages
+  const bad = []; await t.size(1366);
+  for (const pg of PAGES) {
+    await t.open(pg, '#/recipes', { wait: 600 });
+    const info = await t.ev('return {tabs: TABS.filter(x=>x!=="about"&&x!=="help"), tips: TIPS.map(x=>({id:x.id, tab:x.tab||"", sel:x.sel, txt:L(x.k), k:x.k}))}');
+    for (const x of info.tips) if (!x.txt || x.txt === x.k) bad.push(`${pg}: tip ${x.id} has no text`);
+    if (pg !== PAGES[0]) continue;
+    for (const tab of info.tabs) if (!info.tips.some(x => x.tab === tab)) bad.push(`page ${tab} has no tip`);
+    for (const tab of ['', ...info.tabs]) {
+      await t.ev(`location.hash="#/${tab || 'recipes'}"; return 1`); await t.sleep(700);
+      for (const x of info.tips.filter(x => x.tab === tab && x.id !== 'inst'))   /* inst: the button only shows when the browser offers installing */
+        if (!(await t.ev(`const e=document.querySelector(${JSON.stringify(x.sel)}); return !!e && e.getBoundingClientRect().width>0`))) bad.push(`tip ${x.id}: ${x.sel} not found on ${tab || 'recipes'}`); } }
+  await t.open(undefined, '#/help', { wait: 600 });
+  await t.ev('localStorage.removeItem("ob-tipsoff"); document.querySelector(\'[data-tour="survival"]\').click(); return 1'); await t.sleep(1500);
+  const box = await t.ev('const b=document.getElementById("tipBox"); return b && !b.hidden ? b.innerText : ""');
+  if (!/effect/i.test(box)) bad.push('Survival tour did not show its tip: ' + box.slice(0, 80));
+  await t.brk('TIPS.push({id:"broken", tab:"skills", sel:"#noSuchThing", k:"tip_ksk"}); TIPS.splice(TIPS.findIndex(x=>x.tab==="crime"), 99)');
+  const c = await t.ev('return [TIPS.some(x=>x.tab==="crime"), !!document.querySelector("#noSuchThing")]');
+  if (!c[0] || c[1]) bad.push('control: page without tips / missing target');
   t.ok(!bad.length, bad.join('; ')); } },
 
 { name: 'ui-page-width', run: async t => {

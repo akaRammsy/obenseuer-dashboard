@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.10.4",
+  "date": "2026-12-10",
+  "game": "0.5.19",
+  "en": [
+   "Tips now cover every page: new short tours for Survival, Skills, Quests, Animals and Crime, plus tips for search (Ctrl+K), favourites, inventory, the craft list and “Plan my day”, item pages, the Ukrainian game mod and installing the guide as an app. Start any tour from the ? help page."
+  ],
+  "uk": [
+   "Поради тепер є на кожній сторінці: нові короткі огляди для Виживання, Навичок, Квестів, Тварин і Злочинів, а також поради про пошук (Ctrl+K), обране, інвентар, список крафту і «Сплануй мій день», сторінки предметів, український мод гри та встановлення довідника як застосунку. Будь-який огляд можна запустити зі сторінки довідки ?."
+  ],
+  "fi": [
+   "Vinkit kattavat nyt jokaisen sivun: uudet lyhyet esittelyt Selviytymiselle, Taidoille, Tehtäville, Eläimille ja Rikoksille sekä vinkit hausta (Ctrl+K), suosikeista, inventaariosta, valmistuslistasta ja ”Suunnittele päiväni” -toiminnosta, esinesivuista, ukrainankielisestä pelimodista ja oppaan asentamisesta sovellukseksi. Minkä tahansa esittelyn voi aloittaa ?-ohjesivulta."
+  ]
+ },
+ {
   "version": "2.10.3",
   "date": "2026-12-09",
   "game": "0.5.19",
