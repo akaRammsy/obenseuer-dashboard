@@ -134,6 +134,7 @@ def key_name(af, pptr):
 LOCK_CLASSES = ('Door', 'DoorChangelevel', 'BreakableLock')
 doors = []          # raw lock-bearing objects
 osrat = []          # Osrat signal triggers
+containers = []     # Storage objects that spawn loot from a category
 edges = []          # scene graph: (scene, OtherLevel name, pos)
 CLS = {}
 levels = sorted([p for p in glob.glob(os.path.join(D, 'level*')) if re.fullmatch(r'level\d+', os.path.basename(p))], key=lambda p: int(re.sub(r'\D', '', os.path.basename(p))))
@@ -151,7 +152,7 @@ for f in levels:
             if ck not in CLS: CLS[ck] = sp.read().m_ClassName
             cls = CLS[ck]
         except Exception: continue
-        if cls not in LOCK_CLASSES and cls != 'OsratTrigger': continue
+        if cls not in LOCK_CLASSES and cls not in ('OsratTrigger', 'Storage'): continue
         try:
             env.typetree_generator = gen
             t = obj.read_typetree()
@@ -161,6 +162,14 @@ for f in levels:
         go = ''
         try: go = obj.read(check_read=False).m_GameObject.read().m_Name
         except Exception: pass
+        if cls == 'Storage':   # containers (cabinets, lockers, wardrobes...) that fill themselves from a loot category
+            c = (t.get('itemSpawnCategory') or '').strip()
+            if t.get('spawnItemsFromCategory') and c not in ('', 'None'):
+                lk = t.get('_Lock') or {}
+                containers.append({'scene': scene, 'go': go, 'pos': pos, 'cls': 'Storage', 'title': t.get('title') or '',
+                                   'locked': bool(lk.get('Locked')), 'pick': bool(lk.get('Lockpickable')), 'difficulty': lk.get('Difficulty'),
+                                   'data': {'itemSpawnCategory': c, 'spawnSettings': t.get('spawnSettings') or {}, 'rareItemSpawnChance': min(1, (t.get('spawnChanceForRareItems') or 0) / 99)}})   # IL: rare roll per item slot, Random.Range(1,100) <= value -> value/99
+            continue
         if cls == 'OsratTrigger':   # Osrat signal zones (the red glow the Osrat device picks up); events = a scripted encounter
             ev = [t.get(k) or {} for k in ('onEnter', 'onExit', 'onWastelandEnter', 'onWastelandExit')] + [e2 for le in (t.get('lightEvents') or []) for e2 in (le.get('onLightOnEvent') or {}, le.get('onLightOffEvent') or {})]
             osrat.append({'scene': scene, 'go': go, 'pos': pos, 'outer': t.get('outerRadius'), 'inner': t.get('innerRadius'), 'guid': t.get('GUID'),
@@ -285,6 +294,21 @@ for scene, key, v in cluster(spawners, lambda s: s['scene'], lambda s: s['pos'],
     rq = sorted({s['data']['requiredStartSelectionId'] for s in v if s['data']['requiredStartSelectionId']})
     if rq: det['requires_start_choice'] = rq
     add('loot', scene, centroid(v, lambda s: s['pos']), '%s%s' % (key, ' x%d' % len(v) if len(v) > 1 else ''), det)
+# ---- containers: same loot categories as the free spawners, but inside a cabinet/locker (often locked)
+for scene, key, v in cluster(dedupe(containers, lambda x: (x['go'], tuple(x['pos'] or ()))), lambda s: s['scene'], lambda s: s['pos'],
+                             lambda s: (s['data']['itemSpawnCategory'], s['locked'])):
+    cat_name, locked = key; cat = CATS.get(cat_name)
+    st = [s['data']['spawnSettings'] for s in v]
+    on = sum(1 for x in st if x.get('respawnEnabled'))
+    times = collections.Counter(spawn_info(s) for s in v if s['data']['spawnSettings'].get('spawnTime') is not None)
+    det = {'kind': 'locked container' if locked else 'container', 'category': cat_name, 'count': len(v),
+           'respawn': 'on' if on == len(v) else ('off' if on == 0 else 'mixed (%d of %d on)' % (on, len(v))),
+           'spawn_time': [{'name': k[0], 'hours_min': k[1], 'hours_max': k[2], 'n': n} for k, n in times.most_common()],
+           'chance': rng([x.get('spawnChance', 1) for x in st]), 'rare_chance': rng([s['data']['rareItemSpawnChance'] for s in v]),
+           'items': {'common': cat['common'], 'rare': cat['rare']} if cat else {}, 'titles': sorted({s['title'] for s in v if s['title']})[:5]}
+    if locked:
+        det['lockpickable'] = all(s['pick'] for s in v); det['difficulty'] = rng([s['difficulty'] or 0 for s in v])
+    add('loot', scene, centroid(v, lambda s: s['pos']), '%s%s' % (v[0]['title'] or cat_name, ' x%d' % len(v) if len(v) > 1 else ''), det)
 for s in dedupe(bycls('PrefabSpawner'), lambda x: (x['go'], tuple(x['pos'] or ()))):
     st = s['data']['spawnSettings']; lab, lo, hi = spawn_info(s)
     det = {'kind': 'prefab spawner', 'category': re.sub(r'\s*\(\d+\)$', '', s['go']), 'count': 1, 'respawn': 'on' if st['respawnEnabled'] else 'off',
@@ -365,6 +389,7 @@ meta = {'source_files': ['extracted/scan_levels.json (cached)', 'level files (do
         'spawn_time_units': 'game hours, from IL SpawnSettings.SetSpawnTime; enum Default 22-25 h, VeryShort 1-2 h, Short 5-7 h, Long 48-72 h, VeryLong 144-192 h, EveryDay once per game day; then scaled by difficulty respawningTime',
         'difficulty_respawningTime': diffs, 'respawningTime_enum': 'GetRespawningTime multiplier enum: 0 = x1, 1 = off, 2 = x0.25, 3 = x0.5, 4 = x0.75, 5 = x1.25 ... (from discovery_B C14)',
         'interior_sources': {sname(k): v for k, v in sorted(interior_src.items(), key=lambda kv: sidx(kv[0]))},
+        'interior_pos': {sname(k): list(v) for k, v in sorted(interior_pos.items(), key=lambda kv: sidx(kv[0])) if v and v[0]},   # building door per interior scene (map, x, y); used by Live
         'bank_mode_enum': BANK_MODE, 'mailbox_mode_enum': MAIL_MODE, 'notes': ['keypad codes deliberately not included', 'developer test banks (name starts with Test) left out: %d objects' % test_banks_skipped]}
 json.dump({'meta': meta, 'summary': summ, 'loot_categories': CATS, 'markers': markers}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
 print(json.dumps(summ, indent=1, default=str))

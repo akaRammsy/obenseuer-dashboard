@@ -9,7 +9,7 @@ def lootn():
     def walk(o):
         if isinstance(o, dict):
             st = o.get('stock'); c = isinstance(st, dict) and st.get('itemSpawnCategory')
-            if c and c != 'PrisonHole': shop.setdefault(c, o.get('title') or o.get('name') or c)
+            if c and c != 'PrisonHole': shop.setdefault(c, o.get('title') or o.get('name') or (o.get('owner') or {}).get('name') or c)
             for v in o.values(): walk(v)
         elif isinstance(o, list):
             for v in o: walk(v)

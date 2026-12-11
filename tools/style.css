@@ -801,3 +801,25 @@ dialog.lpbar h2{font-size:.85rem;margin:0}dialog.lpbar .lpgrid{display:flex;gap:
 .iconbtn[hidden],.btn[hidden]{display:none!important}
 /* mid-size windows: the top bar leaves room for the section tabs (data version is in About, the Live badge in the promo strip) */
 @media (max-width:1365px){.verchip{display:none}.lglobe{display:none}#liveBtn .lnew{display:none}}
+
+.livepromo[hidden]{display:none}
+
+/* live HUD: compact, foldable; one line per shop */
+.livehud{max-width:320px}
+.livehud.folded{padding:6px 8px}
+.livehud .lvh{display:flex;align-items:center;gap:8px}
+.livehud .lvme{width:12px;height:12px;border-radius:50%;background:#4dabf7;border:2px solid #fff;flex:none}
+.livehud .lvfold{margin-left:auto;flex:none;min-width:28px;min-height:28px;background:none;color:#eee;border:1px solid #666;border-radius:4px;cursor:pointer}
+.livehud .lvfold:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.livehud .lvopts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0}
+.livehud .lvdim{color:#bbb;font-size:13px}
+.livehud .lvnear{list-style:none;margin:4px 0 0;padding:0}
+.livehud .lvnear li{display:flex;align-items:baseline;gap:6px;padding:3px 0;font-size:13px}
+.livehud .lvnear .dot{width:9px;height:9px;border-radius:50%;flex:none;background:#868e96;align-self:center}
+.livehud .lvnear .dot.on{background:#40c057}.livehud .lvnear .dot.off{background:#fa5252}
+.livehud .lvnear a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livehud .lvmin{margin-left:auto;color:#ddd;white-space:nowrap}
+.livehud .lvnote{white-space:nowrap;color:#bbb}.livehud .lvnote.on{color:#69db7c}.livehud .lvnote.off{color:#ff8787}
+.livehud .lvnear li{flex-wrap:wrap}
+.livehud .lvnear a{flex:1 1 0}
+.livehud .lvnote{flex-basis:100%;padding-left:15px;white-space:normal}

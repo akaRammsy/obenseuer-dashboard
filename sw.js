@@ -1,5 +1,5 @@
 // Obenseuer dashboard: offline cache (built by make_pwa.py)
-const CACHE = "ob-5346274dbc";
+const CACHE = "ob-b84e0d5f00";
 const PRE = ["obenseuer-dashboard.html", "obenseuer-dashboard-uk.html", "obenseuer-dashboard-fi.html", "obenseuer/lib/ol.css", "obenseuer/lib/ol.js", "obenseuer/fonts/NotoSans-Bold.ttf", "obenseuer/maps/mines.jpg", "obenseuer/maps/town.jpg", "obenseuer/pwa/apple-touch-icon.png", "obenseuer/pwa/favicon-32.png", "obenseuer/pwa/icon-192.png", "obenseuer/pwa/icon-512.png", "obenseuer/pwa/icon-maskable-512.png", "obenseuer/pwa/og.png"];
 const OWN = p => PRE.includes(p) || p.startsWith("obenseuer/") || p === "" || p === "index.html";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRE)).then(() => self.skipWaiting())); });

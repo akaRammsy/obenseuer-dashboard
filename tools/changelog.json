@@ -1,5 +1,25 @@
 [
  {
+  "version": "2.11.1",
+  "date": "2026-12-11",
+  "game": "0.5.19",
+  "en": [
+   "Loot map: about 5,500 containers (cabinets, lockers, wardrobes, drawers, shop storage) are now on the map, not only the loose loot spawners. Locked ones say so. Example (player tip): the locked steel cabinets in the mines, which can hold an Electric Motor: on the item page the link opens the Mines map with all of them.",
+   "Live mode, tested with the running game: the plugin (now 1.0.2, download it again) follows your character; 1.0.1 kept reporting where you entered the area. Inside buildings it now places you at the building's door almost everywhere (114 of 115 interiors, before 29), including your own apartment, shops and the mines.",
+   "Live panel is easier to read: the 5 nearest shops, one line each, with walking time (🚶) and whether the shop is open when you get there, explained under the list. The panel folds away, can show only shops that are open on arrival, and the map dot points where you look. When the game window is in the background, the panel says the game is paused."
+  ],
+  "uk": [
+   "Мапа здобичі: на мапі тепер близько 5 500 контейнерів (шафи, шафки, гардероби, шухляди, склади крамниць), а не лише окремі точки появи здобичі. Замкнені позначено. Приклад (порада гравця): замкнені сталеві шафи в шахтах, де може бути електродвигун: на сторінці предмета посилання відкриває мапу шахт з усіма ними.",
+   "Режим Live, перевірено з запущеною грою: плагін (тепер 1.0.2, завантажте знову) стежить за вашим персонажем; 1.0.1 показував місце, де ви увійшли в локацію. Усередині будівель тепер майже всюди показує вас біля дверей будівлі (114 із 115 приміщень, раніше 29), зокрема у вашій квартирі, крамницях і шахтах.",
+   "Панель Live читати простіше: 5 найближчих крамниць, по рядку на кожну, з часом ходьби (🚶) і чи буде крамниця відчинена, коли дійдете; пояснення під списком. Панель згортається, може показувати лише відчинені на момент приходу, а точка на мапі показує, куди ви дивитеся. Коли вікно гри у фоні, панель пише, що гру призупинено."
+  ],
+  "fi": [
+   "Saaliskartta: kartalla on nyt noin 5 500 säiliötä (kaapit, lokerikot, vaatekaapit, laatikostot, kauppojen varastot), ei vain irralliset saaliin syntypaikat. Lukitut on merkitty. Esimerkki (pelaajan vinkki): kaivosten lukitut teräskaapit, joista voi löytyä sähkömoottori: esinesivun linkki avaa kaivoskartan, jossa ne kaikki näkyvät.",
+   "Live-tila, testattu käynnissä olevan pelin kanssa: liitännäinen (nyt 1.0.2, lataa uudelleen) seuraa hahmoasi; 1.0.1 näytti paikan, josta tulit alueelle. Rakennusten sisällä se näyttää sinut nyt rakennuksen ovella lähes kaikkialla (114/115 sisätilaa, ennen 29), myös omassa asunnossasi, kaupoissa ja kaivoksissa.",
+   "Live-paneelia on helpompi lukea: 5 lähintä kauppaa, kukin yhdellä rivillä, kävelyaika (🚶) ja onko kauppa auki perille tullessa; selitys listan alla. Paneelin voi taittaa, se voi näyttää vain perillä avoimet kaupat, ja karttapiste osoittaa katseesi suunnan. Kun peli-ikkuna on taustalla, paneeli kertoo pelin olevan tauolla."
+  ]
+ },
+ {
   "version": "2.11.0",
   "date": "2026-12-11",
   "game": "0.5.19",

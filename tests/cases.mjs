@@ -279,6 +279,13 @@ export const TESTS = [
     if (!r.txt.includes(want[pg])) bad.push(`${pg}: mine cabinet not named (${r.txt.slice(0, 120)})`);
     if (/MinesSteelCabinet|shop stock or refill/.test(r.txt)) bad.push(`${pg}: raw category name or old label`);
     if (r.unnamed.length) bad.push(`${pg}: unnamed categories ${r.unnamed.slice(0, 5).join(', ')}`); }
+  // the player's question: are the locked mine cabinets on the loot map? link -> Mines map, locked container, sane rare chance
+  const m = await t.ev(`const b=document.querySelector('[data-way="loot"]'); const a=[...b.querySelectorAll('a')].find(x=>x.dataset.mapcat==="MinesSteelCabinet"); const placed=MAPCATN().get("MinesSteelCabinet"); if(a) a.click(); return {linked:!!a, placed:+placed||0}`);
+  await t.sleep(2500);
+  const mm = await t.ev(`const f=gmSrc.loot?gmSrc.loot.getFeatures():[]; const p=f.length?gmPopup(f.slice(0,1)):""; return {map:gmKey, dots:f.length, locked:p.includes(L("lt_lockc")), pct:Math.max(0,...[...p.matchAll(/([\d.,]+)\s?%/g)].map(x=>parseFloat(x[1].replace(",",""))))}`);
+  if (!m.linked || m.placed < 20) bad.push('mine cabinet not on the loot map ' + JSON.stringify(m));
+  if (mm.map !== 'mines' || mm.dots < 5 || !mm.locked || mm.pct > 100) bad.push('map view wrong ' + JSON.stringify(mm));
+  await t.open(PAGES[PAGES.length - 1], '#/i/19140', { wait: 1500 });
   await t.brk('LOOTN.names={}; LOOTN.shop={}; location.hash="#/recipes"; setTimeout(()=>location.hash="#/i/19140",50)'); await t.sleep(900);
   const c = await t.ev(`const b=document.querySelector('[data-way="loot"]'); return b?b.innerText:""`);
   if (!c.includes(want[PAGES[PAGES.length - 1]])) bad.push('after reload: mine cabinet not named');
@@ -297,6 +304,41 @@ export const TESTS = [
   await t.brk('MLD.osrat={}; gmRefresh("osrat")'); await t.sleep(300);
   const c = await t.ev('return gmSrc.osrat.getFeatures().length');
   if (c < 10) bad.push('layer not drawn after refresh');
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'live-places-every-interior', bug: 'B26', run: async t => {
+  // found with the real game: indoors (own apartment, most shops, all mine buildings) Live had no map position, so no dot and no nearest shops
+  const bad = [];
+  await t.open(undefined, '#/map', { wait: 1200 });
+  const r = await t.ev(`LIV.lastOut=null; const N=(FEAT.live.names||[]).filter(n=>/^Interior /.test(n)&&!/Test|Empty|Player Canal Saunas/.test(n)); const miss=N.filter(n=>{ const w=lvWhere({scene:n,idx:-1,pos:[0,0,0]}); return !w.m; }); return {n:N.length, miss}`);
+  if (r.n < 80 || r.miss.length) bad.push(`${r.miss.length} of ${r.n} interiors unplaced: ${r.miss.slice(0, 6).join(', ')}`);
+  const p = await t.ev(`const e=document.getElementById("livePromo"); e.hidden=true; return e.offsetHeight`);
+  if (p !== 0) bad.push('hidden Live banner still takes space');
+  await t.brk('delete FEAT.live.doors'); 
+  const c = await t.ev(`LIV.lastOut=null; return lvWhere({scene:"Interior Player Tenement",idx:-1,pos:[0,0,0]}).m`);
+  if (!c) bad.push('own apartment not placed');
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'live-hud-readable', bug: 'B29', run: async t => {
+  // tested with the real game: names were squeezed to zero by long notes, "≈2 game min" was unclear, panel could not fold
+  const bad = [];
+  await t.open(undefined, '#/map', { wait: 1200 });
+  const r = await t.ev(`LIV.on=true; LIV.ok=true; LIV.stale=false; LIV.d={ok:true,scene:"Open Sewer Bazaar",idx:-1,pos:[-30,0,18],yaw:90,time:{h:6,m:30,day:9,wd:1,dn:"Tuesday"},run:5,real:1};
+    LIV.where=null; lvApply(); store("lvFold",false); lvHud();
+    const h=document.getElementById("liveHud"), rows=[...h.querySelectorAll(".lvnear li")];
+    return {rows:rows.length, narrow:rows.filter(li=>{ const a=li.querySelector("a"); return a && a.getBoundingClientRect().width<40; }).length,
+      walk:/🚶/.test(h.innerText), leg:!!h.querySelector(".lvleg"), fold:!!h.querySelector("[data-lvfold]")}`);
+  if (r.rows < 3 || r.rows > 5) bad.push('expected 3-5 shop rows, got ' + r.rows);
+  if (r.narrow) bad.push(r.narrow + ' shop names squeezed below 40 px');
+  if (!r.walk || !r.leg) bad.push('walking time not explained');
+  await t.ev('document.querySelector("[data-lvfold]").click(); return 1'); await t.sleep(200);
+  const f = await t.ev('return document.querySelectorAll("#liveHud .lvnear li").length');
+  if (f !== 0) bad.push('fold button did not hide the list');
+  await t.ev('store("lvFold",false); return 1');
+  await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.livehud .lvnote{flex-basis:auto!important;white-space:nowrap!important}.livehud .lvnear li{flex-wrap:nowrap!important}.livehud .lvnear a{flex:0 1 0!important}</style>")');
+  const c = await t.ev(`LIV.ok=true; LIV.d={ok:true,scene:"Open Sewer Bazaar",idx:-1,pos:[-30,0,18],yaw:90,time:{h:6,m:30,day:9,wd:1,dn:"Tuesday"},run:5,real:1}; document.getElementById("liveHud").__h=""; lvHud();
+    return [...document.querySelectorAll("#liveHud .lvnear li")].filter(li=>{ const a=li.querySelector("a"); return a && a.getBoundingClientRect().width<40; }).length`);
+  if (c) bad.push('names squeezed after re-render');
   t.ok(!bad.length, bad.join('; ')); } },
 
 { name: 'ui-page-width', run: async t => {

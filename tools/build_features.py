@@ -366,7 +366,7 @@ def clean_cat(c):
     import re
     if c.startswith('custom: '): return c[8:]
     if c.startswith('RecipeSpawner - '): return 'Recipe spawner: ' + c[16:].replace('_', ' ')
-    return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', c)
+    return c.strip()   # raw game name: the page shows readable names via LOOTN (lootName) and splits CamelCase for the rest
 
 
 def build_maplayers(M):
@@ -399,7 +399,7 @@ def build_maplayers(M):
             key = json.dumps([cat, d['kind'], d['respawn'], sp, d['chance'], d.get('rare_chance'), d['count']], sort_keys=True)
             if key not in gidx:
                 gidx[key] = len(groups)
-                groups.append([cidx[cat], 0 if d['kind'] == 'item spawner' else 1 if d['kind'] == 'prefab spawner' else 2,
+                groups.append([cidx[cat], {'item spawner': 0, 'prefab spawner': 1, 'container': 3, 'locked container': 4}.get(d['kind'], 2),
                                d['respawn'], sp, d['chance'], d.get('rare_chance'), d['count']])
             g = gidx[key]
             if m['map'] not in loot: off['loot'] = off.get('loot', 0) + 1; continue
@@ -763,6 +763,8 @@ if os.path.exists(_ln):
     _b = open(_ln, 'rb').read(); _i, _n = 4, []
     while _i < len(_b): _l = _b[_i]; _n.append(_b[_i + 1:_i + 1 + _l].decode('utf8')); _i += 1 + _l
     feat['live'] = {'names': _n}
+    _ml = load('maplayers')   # door of every interior from the scene graph, so Live can place you indoors (SCENELOC only has 29)
+    if _ml: feat['live']['doors'] = {k: [v[0], round(v[1], 1), round(v[2], 1)] for k, v in (_ml['meta'].get('interior_pos') or {}).items()}
 feat['stations'] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'station_access.json'), encoding='utf-8'))   # find_stations.py summary: scene -> [access kind, note]
 feat['machnames'] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mach_names.json'), encoding='utf-8'))   # station names per language (uk, fi)
 D['feat'] = feat
