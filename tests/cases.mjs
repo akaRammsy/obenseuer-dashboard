@@ -341,6 +341,19 @@ export const TESTS = [
   if (c) bad.push('names squeezed after re-render');
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'livemap-window-usable', bug: 'B30', size: [1900, 980], run: async t => {
+  // user report: the map-only window had no way back to the site and the map stayed tiny
+  const bad = [];
+  await t.open('obenseuer-dashboard.html?view=livemap', '#/map', { wait: 3000 });
+  const r = await t.ev(`const v=gmMap.getView(), sz=gmMap.getSize(), M=MAPS[gmKey].extent, b=document.getElementById("gmBack");
+    return {fill:Math.max((M[2]-M[0])/v.getResolution()/sz[0], (M[3]-M[1])/v.getResolution()/sz[1]), back:!!b&&!b.hidden&&b.getBoundingClientRect().width>0, href:b?b.getAttribute("href"):""}`);
+  if (r.fill < 0.9) bad.push('map fills only ' + Math.round(r.fill * 100) + '% of the window');
+  if (!r.back || /view=livemap/.test(r.href)) bad.push('no way back to the dashboard ' + JSON.stringify(r));
+  await t.brk('document.getElementById("gmBack").hidden=true');
+  const c = await t.ev('const b=document.getElementById("gmBack"); return !!b&&!b.hidden');
+  if (!c) bad.push('back button hidden');
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'ui-page-width', run: async t => {
   const bad = [];
   for (const w of [1920, 1366, 375]) { await t.size(w);

@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.11.2",
+  "date": "2026-12-11",
+  "game": "0.5.19",
+  "en": [
+   "Map-only window (second screen): a \"← Dashboard\" button leads back to the full site, and the map fills the whole window instead of a small square."
+  ],
+  "uk": [
+   "Вікно лише з мапою (другий екран): кнопка «← Довідник» веде назад на повний сайт, а мапа заповнює все вікно, а не маленький квадрат."
+  ],
+  "fi": [
+   "Pelkkä kartta -ikkuna (toinen näyttö): \"← Kojelauta\" -painike vie takaisin koko sivustolle, ja kartta täyttää koko ikkunan pienen neliön sijaan."
+  ]
+ },
+ {
   "version": "2.11.1",
   "date": "2026-12-11",
   "game": "0.5.19",

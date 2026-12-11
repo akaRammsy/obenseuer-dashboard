@@ -20,6 +20,8 @@ UI = {
  "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Неможливо на: {0}. Гра дозволяє цей рецепт лише на машинах відповідного типу.",
  "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Прибрати з плану всі {0} запланованих покращень? Позначені «Готово» лишаться готовими.",
  "Plan cleared": "План очищено",
+ "← Dashboard": "← Довідник",
+ "Open the full dashboard": "Відкрити повний довідник",
  "Shops near you: walking time, and open or closed when you get there": "Крамниці поруч: час ходьби і чи буде відчинено, коли дійдете",
  "closed when you get there, {0}": "зачинено, коли дійдете, {0}",
  "🚶 = walking time on the game clock (1 game minute ≈ {0} real seconds). Green: go, it will be open.": "🚶 = час ходьби за ігровим годинником (1 ігрова хвилина ≈ {0} реальних секунд). Зелене: ідіть, буде відчинено.",
