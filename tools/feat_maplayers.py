@@ -134,6 +134,7 @@ def key_name(af, pptr):
 LOCK_CLASSES = ('Door', 'DoorChangelevel', 'BreakableLock')
 doors = []          # raw lock-bearing objects
 osrat = []          # Osrat signal triggers
+bodies = []         # Osrat: red glowing bodies and touchable red things (GameObjects by name)
 containers = []     # Storage objects that spawn loot from a category
 edges = []          # scene graph: (scene, OtherLevel name, pos)
 CLS = {}
@@ -145,6 +146,17 @@ for f in levels:
     env.typetree_generator = None
     af = list(env.files.values())[0]
     for obj in env.objects:
+        if obj.type.name == 'GameObject':   # Osrat: red glowing bodies (best signal, per the in-game "Osrat device" note) and touchable red things
+            try:
+                g = obj.read(check_read=False); gn = g.m_Name
+                bk = 'body' if gn.startswith('wasteland_red_body_glow') else 'redthing' if gn.startswith('wasteland_glow_001_usable') else None
+                if bk:
+                    for c in g.m_Component:
+                        r = c.component.read()
+                        if r.__class__.__name__ in ('Transform', 'RectTransform'):
+                            x, y, z = world(r); bodies.append({'scene': scene, 'kind': bk, 'pos': [round(x, 1), round(y, 1), round(z, 1)]}); break
+            except Exception: pass
+            continue
         if obj.type.name != 'MonoBehaviour': continue
         try:
             sp = obj.read(check_read=False).m_Script
@@ -183,7 +195,7 @@ for f in levels:
                           'difficulty': lk.get('Difficulty'), 'lockpickable': bool(lk.get('Lockpickable')),
                           'key': key_name(af, lk.get('keyItem') or {}), 'inc': bool(lk.get('increaseLockDifficulty')),
                           'inc_amount': lk.get('difficultIncreaseAmount'), 'strength': t.get('strength')})
-    print(scene, 'locks', len(doors), 'edges', len(edges), 'osrat', len(osrat), flush=True)
+    print(scene, 'locks', len(doors), 'edges', len(edges), 'osrat', len(osrat), 'bodies', len(bodies), flush=True)
 
 # ---------------------------------------------------------------- interior positions at their building's door
 interior_pos = {}      # scene file -> (map, x, y)
@@ -372,6 +384,15 @@ for o in osrat:
     enc = o['encounter'] or not o['go'].startswith('WastelandGlowTrigger')
     det = {'kind': 'encounter' if enc else 'glow', 'object': o['go'], 'radius': o['outer'], 'inner_radius': o['inner']}
     add('osrat', o['scene'], o['pos'], ('Osrat encounter' if enc else 'Osrat signal (red glow)'), det)
+
+# ---- Osrat bodies and red things: glow objects closer than 1.5 m in one scene are one spot
+bseen = set()
+for b in bodies:
+    k = (b['scene'], b['kind'], round(b['pos'][0] / 1.5), round(b['pos'][2] / 1.5))
+    if k in bseen: continue
+    bseen.add(k)
+    add('osrat', b['scene'], b['pos'], 'Red glowing body' if b['kind'] == 'body' else 'Red thing (touch it)', {'kind': b['kind'], 'object': '', 'radius': None, 'inner_radius': None})
+print('osrat bodies', sum(1 for b in bodies if b['kind'] == 'body'), 'red things', sum(1 for b in bodies if b['kind'] == 'redthing'), 'spots', len(bseen), flush=True)
 
 # ---------------------------------------------------------------- summary
 diffs = []

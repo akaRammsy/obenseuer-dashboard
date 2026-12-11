@@ -434,11 +434,11 @@ def build_maplayers(M):
     out['banks'] = [[round(m['x'], 1), round(m['y'], 1), m['details']['name'], m['details']['mode'], m['details']['currencies'], m['details']['kind'], pl(m['place'])]
                     for m in mk if m['layer'] == 'banks' and m['map'] == 'town' and not m['details'].get('test_object')]
     out['mail'] = [[round(m['x'], 1), round(m['y'], 1), m['label'], pl(m['place'])] for m in mk if m['layer'] == 'mail' and m['map'] == 'town']
-    osr = {}   # Osrat signals per map: [x, y, encounter 0/1, place, object name, radius m]
+    osr = {}   # Osrat per map: [x, y, kind 0 signal zone / 1 encounter / 2 red glowing body / 3 red thing, place, object name, radius m]
     for m in mk:
         if m['layer'] != 'osrat': continue
         if not m.get('map'): off['osrat'] = off.get('osrat', 0) + 1; continue
-        d = m['details']; osr.setdefault(m['map'], []).append([round(m['x'], 1), round(m['y'], 1), 1 if d['kind'] == 'encounter' else 0, pl(m['place']), d['object'], d.get('radius')])
+        d = m['details']; osr.setdefault(m['map'], []).append([round(m['x'], 1), round(m['y'], 1), {'glow': 0, 'encounter': 1, 'body': 2, 'redthing': 3}.get(d['kind'], 0), pl(m['place']), d['object'], d.get('radius')])
     out['osrat'] = osr
     out['places'] = places
     for m in mk:

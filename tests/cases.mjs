@@ -354,6 +354,25 @@ export const TESTS = [
   if (!c) bad.push('back button hidden');
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'map-after-start-elsewhere', bug: 'B31', run: async t => {
+  // a returning user whose last page was the map, opening a link to another page: the map stayed blank when they went to it
+  await t.open(undefined, '#/quests', { wait: 1500 });
+  await t.ev('localStorage.setItem("ob-tab", JSON.stringify("map")); return 1');
+  await t.reload(1500);
+  t.ok(await t.ev('return curTab==="quests" && !gmMap'), 'setup: should start on quests with no map yet');
+  await t.brk('dirtyTabs.delete("map")');
+  await t.ev('location.hash="#/map"; return 1'); await t.sleep(2500);
+  t.ok(await t.ev('return !!gmMap && gmMap.getLayers().getLength()>0'), 'map stayed blank after opening it'); } },
+
+{ name: 'osrat-bodies-on-map', bug: 'B32', run: async t => {
+  // player report: the Osrat layer must show the red glowing bodies (best signal), not only 30 trigger zones
+  await t.open(undefined, '#/quests', { wait: 1500 });
+  const r = await t.ev(`const a=Object.values(MLD.osrat).flat(); return {body:a.filter(x=>x[2]===2).length, red:a.filter(x=>x[2]===3).length, txt:document.getElementById("osratBox").innerText}`);
+  t.ok(r.body >= 200 && r.red >= 50, 'too few bodies/red things on the map: ' + r.body + '/' + r.red);
+  await t.brk('MLD.osrat={town:Object.values(MLD.osrat).flat().filter(x=>x[2]<2)}; renderOsrat()');
+  const n = await t.ev('return Object.values(MLD.osrat).flat().filter(x=>x[2]===2).length');
+  t.ok(n >= 200 && /bodies|тіл|ruumi/i.test(await t.ev('return document.getElementById("osratBox").innerText')), 'guide lost the bodies'); } },
+
 { name: 'ui-page-width', run: async t => {
   const bad = [];
   for (const w of [1920, 1366, 375]) { await t.size(w);

@@ -1,5 +1,22 @@
 [
  {
+  "version": "2.11.3",
+  "date": "2026-12-11",
+  "game": "0.5.19",
+  "en": [
+   "Osrat layer now shows what the feature is about: 268 red glowing bodies (the in-game note says the Osrat signal is strongest near the dead) and 108 red things you can touch, besides the 17 signal zones and 13 encounters. The guide on the Quests page explains Osrat as the way to the other side.",
+   "Fixed: the map could stay blank when you opened it from another page, if the map was the last page you used."
+  ],
+  "uk": [
+   "Шар Osrat тепер показує суть функції: 268 тіл з червоним сяйвом (записка в грі каже, що сигнал Osrat найсильніший біля мертвих) і 108 червоних речей, яких можна торкнутися, на додачу до 17 зон сигналу і 13 зустрічей. Довідка на сторінці квестів пояснює Osrat як шлях на той бік.",
+   "Виправлено: мапа могла лишатися порожньою, коли ви відкривали її з іншої сторінки, якщо мапа була останньою відкритою сторінкою."
+  ],
+  "fi": [
+   "Osrat-taso näyttää nyt, mistä ominaisuudessa on kyse: 268 punaisena hehkuvaa ruumista (pelin lappu kertoo Osrat-signaalin olevan vahvin kuolleiden lähellä) ja 108 punaista asiaa, joihin voi koskea, 17 signaalialueen ja 13 kohtaamisen lisäksi. Tehtäväsivun opas selittää Osratin tienä toiselle puolelle.",
+   "Korjattu: kartta saattoi jäädä tyhjäksi, kun avasit sen toiselta sivulta, jos kartta oli viimeksi käyttämäsi sivu."
+  ]
+ },
+ {
   "version": "2.11.2",
   "date": "2026-12-11",
   "game": "0.5.19",
