@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.11.5",
+  "date": "2026-12-14",
+  "game": "0.5.19",
+  "en": [
+   "Map, Osrat layer: four sub-filters (signal zones 17, encounters 13, red bodies 268, red things 108). Zones and encounters show by default; bodies and things on demand, so the 244 bodies in town no longer hide the 17 zones. The count line names each kind."
+  ],
+  "uk": [
+   "Мапа, шар Osrat: чотири підфільтри (зони сигналу 17, зустрічі 13, червоні тіла 268, червоні речі 108). Зони й зустрічі показано одразу, тіла й речі за вибором, тож 244 тіла в місті більше не ховають 17 зон. Рядок підрахунку називає кожен вид."
+  ],
+  "fi": [
+   "Kartta, Osrat-taso: neljä alasuodatinta (signaalialueet 17, kohtaamiset 13, punaiset ruumiit 268, punaiset esineet 108). Alueet ja kohtaamiset näkyvät heti, ruumiit ja esineet valinnan mukaan, joten kaupungin 244 ruumista eivät enää peitä 17:ää aluetta. Laskurivi nimeää jokaisen lajin."
+  ]
+ },
+ {
   "version": "2.11.4",
   "date": "2026-12-14",
   "game": "0.5.19",

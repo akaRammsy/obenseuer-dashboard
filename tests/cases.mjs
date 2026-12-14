@@ -373,6 +373,25 @@ export const TESTS = [
   const n = await t.ev('return Object.values(MLD.osrat).flat().filter(x=>x[2]===2).length');
   t.ok(n >= 200 && /bodies|тіл|ruumi/i.test(await t.ev('return document.getElementById("osratBox").innerText')), 'guide lost the bodies'); } },
 
+{ name: 'osrat-sub-filters', bug: 'B43', run: async t => {
+  // player question: "366 Osrat signals?" The layer mixed 17 signal zones with 244 bodies. Sub-filters: zones and encounters on by default,
+  // bodies and things on demand; the count line names each kind.
+  const bad = [];
+  await t.open(undefined, '#/recipes', { wait: 600 });
+  await t.ev('localStorage.setItem("ob-maplayers", JSON.stringify({shops:0,osrat:1})); return 1');
+  await t.ev('location.hash="#/map"; return 1'); await t.reload(2000);
+  await t.brk('GM.osk=[0,1,2,3]; gmRefresh("osrat")');   // control: everything on, as before
+  const a = await t.ev(`const z=Object.values(MLD.osrat).flat(); return {drawn: gmCount.osrat, zones: (MLD.osrat.town||[]).filter(r=>r[2]<2).length,
+    boxes: document.querySelectorAll("#gmLegend [data-osk]").length, on: [...document.querySelectorAll("#gmLegend [data-osk]")].map(x=>x.checked), st: document.getElementById("gmStatus").innerText}`);
+  if (a.boxes !== 4) bad.push('expected 4 Osrat sub-toggles, got ' + a.boxes);
+  if (JSON.stringify(a.on) !== '[true,true,false,false]') bad.push('default should be zones+encounters only: ' + JSON.stringify(a.on));
+  if (a.drawn !== a.zones) bad.push(`town map draws ${a.drawn} Osrat markers, expected the ${a.zones} zones and encounters`);
+  if (/bod|thing/i.test(a.st) || !/zone/i.test(a.st)) bad.push('count line should name zones/encounters only: ' + a.st);
+  await t.ev('const c=document.querySelector("#gmLegend [data-osk=\'2\']"); c.click(); return 1'); await t.sleep(400);
+  const b = await t.ev('return {drawn: gmCount.osrat, st: document.getElementById("gmStatus").innerText, saved: JSON.parse(localStorage.getItem("ob-maplayers")).osk}');
+  if (b.drawn <= a.drawn + 100 || !/bodies/i.test(b.st) || !b.saved.includes(2)) bad.push('turning on red bodies did not add them: ' + JSON.stringify(b));
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'every-tab-after-fresh-load', bug: 'B31', timeout: 180000, run: async t => {
   // lesson: test the state after a fresh load. The app renders the remembered tab at start-up even when a link opens
   // another one; a tab drawn while hidden must still show its content when the user opens it.
