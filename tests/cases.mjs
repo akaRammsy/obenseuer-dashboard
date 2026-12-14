@@ -392,6 +392,74 @@ export const TESTS = [
   if (b.drawn <= a.drawn + 100 || !/bodies/i.test(b.st) || !b.saved.includes(2)) bad.push('turning on red bodies did not add them: ' + JSON.stringify(b));
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'tables-sortable-by-header', bug: 'B44', run: async t => {
+  // shared pattern: every data table (6+ rows) sorts by header; tables ordered by meaning do not
+  const bad = [];
+  await t.open(undefined, '#/crime', { wait: 1500 });
+  for (const tab of ['sourcing', 'money', 'survival', 'skills', 'crime']) { await t.ev(`location.hash="#/${tab}"; return 1`); await t.sleep(700); }   // tables are drawn when their tab opens
+  await t.brk('tsEnhance=function(){}; document.getElementById("wjObj").closest("table").classList.remove("sortable")');   // control: no helper
+  const want = ['gkBot','gkAlt','mSlotPl','vCure','wdMact','wdMread','wdMbed','wdSaunaBody','wjObj','wjAct','ktbl'];
+  const r = await t.ev(`const tb=id=>{ const e=document.getElementById(id); return e && (e.tagName==="TABLE"?e:e.closest("table")); };
+    return {miss: ${JSON.stringify(want)}.filter(id=>{ const x=tb(id); return !x || !x.classList.contains("sortable"); }),
+            ordered: ["kEx","kLock","vNeeds","vDiff","vStart","wjEx","wdMbars"].filter(id=>{ const x=tb(id); return x && x.classList.contains("sortable"); }),
+            hours: document.querySelectorAll("table.hours.sortable:not(#htbl)").length}`);
+  if (r.miss.length) bad.push('not sortable: ' + r.miss.join(','));
+  if (r.ordered.length || r.hours) bad.push('ordered tables made sortable: ' + r.ordered.join(',') + ' hours:' + r.hours);
+  // click a header: rows follow it, a second click reverses
+  const s = await t.ev(`const th=document.getElementById("wjObj").closest("table").tHead.rows[0].cells[2]; th.click(); const a=[...document.querySelectorAll("#wjObj tr")].map(r=>+r.cells[2].dataset.sort);
+    th.click(); const b=[...document.querySelectorAll("#wjObj tr")].map(r=>+r.cells[2].dataset.sort); return {a:a.slice(0,3), b:b.slice(0,3), s:th.getAttribute("aria-sort")}`);
+  if (!(s.a[0] >= s.a[1] && s.b[0] <= s.b[1] && s.s === 'ascending')) bad.push('header sort/reverse wrong: ' + JSON.stringify(s));
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'table-sort-kept-after-redraw', bug: 'B45', run: async t => {
+  // a search or filter redraws the table; the header sort must stay (memory for this visit only, never localStorage)
+  const bad = [];
+  await t.open(undefined, '#/survival', { wait: 1500 });
+  await t.brk('TS.set=function(){ return TS; }');   // control: no memory
+  await t.ev('const th=[...document.querySelectorAll("#vtbl thead th")].find(h=>/hunger/i.test(h.textContent)); th.click(); return 1'); await t.sleep(200);
+  await t.ev('const q=document.getElementById("vq"); q.value="a"; q.dispatchEvent(new Event("input",{bubbles:true})); return 1'); await t.sleep(600);
+  const r = await t.ev(`const ths=[...document.querySelectorAll("#vtbl thead th")], i=ths.findIndex(h=>/hunger/i.test(h.textContent));
+    const v=[...document.querySelectorAll("#vtbl tbody tr")].map(r=>cellKey(r.cells[i])).filter(x=>typeof x==="number");
+    return {sort: ths[i].getAttribute("aria-sort"), sorted: v.every((x,k)=>!k||v[k-1]>=x), n:v.length, ls: Object.keys(localStorage).filter(k=>/sort|ts/i.test(k))}`);
+  if (r.sort !== 'descending' || !r.sorted || r.n < 5) bad.push('sort lost after redraw: ' + JSON.stringify(r));
+  if (r.ls.length) bad.push('sort saved to localStorage: ' + r.ls);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'table-filter-box', bug: 'B46', run: async t => {
+  // 15+ row tables without their own search get a filter box with "N of M shown" and, where a column is a clear category, a select
+  const bad = [];
+  await t.open(undefined, '#/crime', { wait: 1500 });
+  await t.brk('tsFilter=function(){}');   // control: filter does nothing
+  const r = await t.ev(`const tb=document.getElementById("wjObj").closest("table"), box=tb._tf; if(!box) return {none:1};
+    const q=box.querySelector(".tfq"); q.value="kolhola"; q.dispatchEvent(new Event("input",{bubbles:true}));
+    const vis=tsData(tb).filter(r=>!r.classList.contains("tfh"));
+    return {n: vis.length, all: tb.tBodies[0].rows.length, ok: vis.every(r=>/kolhola/i.test(r.textContent)), cnt: box.querySelector(".tfn").textContent, live: box.querySelector(".tfn").getAttribute("aria-live")}`);
+  if (r.none) bad.push('no filter box on the crime places table');
+  else { if (!(r.n > 0 && r.n < r.all && r.ok)) bad.push('filter did not narrow the rows: ' + JSON.stringify(r));
+    if (!new RegExp('^' + r.n + '\\D').test(r.cnt) || r.live !== 'polite') bad.push('count/announcement wrong: ' + JSON.stringify(r)); }
+  await t.ev('location.hash="#/skills"; return 1'); await t.sleep(800);
+  const c = await t.ev(`const tb=document.getElementById("ktbl"), sel=tb._tf&&tb._tf.querySelector(".tfc"); if(!sel) return {none:1};
+    const i=[...tb.tHead.rows[0].cells].findIndex(h=>/station/i.test(h.textContent)); sel.value=[...sel.options].find(o=>o.value).value; sel.dispatchEvent(new Event("input",{bubbles:true}));
+    const vis=[...tb.tBodies[0].rows].filter(r=>!r.classList.contains("tfh")); return {v: sel.value, n: vis.length, all: tb.tBodies[0].rows.length, ok: vis.every(r=>r.cells[i].innerText.trim()===sel.value)}`);
+  if (c.none) bad.push('no category select on the skills table');
+  else if (!(c.n > 0 && c.n < c.all && c.ok)) bad.push('category select did not filter: ' + JSON.stringify(c));
+  const own = await t.ev('return ["tbl","vtbl","htbl"].filter(id=>document.getElementById(id)._tf).length');
+  if (own) bad.push('filter box added to a table that has its own search');
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'hours-day-clears-header-sort', bug: 'B47', run: async t => {
+  // picking a day or time sets the page's own order (open soonest first), so it clears a header sort; the search keeps it
+  const bad = [];
+  await t.open(undefined, '#/hours', { wait: 1500 });
+  await t.brk('tsClear=function(){}');   // control: switch keeps the header sort
+  await t.ev('document.querySelector("#htbl thead th").click(); return 1'); await t.sleep(200);
+  await t.ev('const q=document.getElementById("hq"); q.value="a"; q.dispatchEvent(new Event("input",{bubbles:true})); return 1'); await t.sleep(500);
+  if ((await t.ev('return document.querySelector("#htbl thead th").getAttribute("aria-sort")')) === 'none') bad.push('search dropped the header sort');
+  await t.ev('const d=document.getElementById("hDay"); d.value=String((+d.value+1)%7); d.dispatchEvent(new Event("change",{bubbles:true})); return 1'); await t.sleep(600);
+  const r = await t.ev('return [...document.querySelectorAll("#htbl thead th")].map(h=>h.getAttribute("aria-sort")).filter(x=>x&&x!=="none")');
+  if (r.length) bad.push('day switch kept the header sort: ' + r);
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'every-tab-after-fresh-load', bug: 'B31', timeout: 180000, run: async t => {
   // lesson: test the state after a fresh load. The app renders the remembered tab at start-up even when a link opens
   // another one; a tab drawn while hidden must still show its content when the user opens it.

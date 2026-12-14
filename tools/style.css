@@ -848,3 +848,7 @@ dialog.lpbar h2{font-size:.85rem;margin:0}dialog.lpbar .lpgrid{display:flex;gap:
   dialog.sheet[open] tr{break-inside:avoid}
   dialog.sheet[open] th, dialog.sheet[open] td{border-bottom:1px solid #999!important}
 }
+/* table filter box (shared sort/filter pattern) */
+.tfilt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.tfilt input{flex:1 1 180px;max-width:320px}
+tr.tfh{display:none}

@@ -1611,7 +1611,7 @@
  "{0} of {1} items shown": "{0} / {1} esinettä näkyvissä",
  "No item matches.": "Yksikään esine ei täsmää.",
  "{0} of {1} perishables shown": "{0} / {1} pilaantuvaa näkyvissä",
- "{0} of {1} shown": "{0} / {1} näkyvissä",
+ "{0} of {1} shown": "{0}/{1} näkyvissä",
  "{0} work places in {1} kinds of job": "{0} työpaikkaa {1} työtyypissä",
  "Costs below use": "Alla olevat kustannukset käyttävät",
  "difficulty: renovation cost (advance and final payment) ×": "vaikeusaste: remonttikustannus (etumaksu ja loppumaksu) ×",
@@ -3229,5 +3229,7 @@
  "Signal zones": "Signaalialueet",
  "Encounters": "Kohtaamiset",
  "Red bodies": "Punaiset ruumiit",
- "Red things": "Punaiset esineet"
+ "Red things": "Punaiset esineet",
+ "Filter this table": "Suodata taulukkoa",
+ "All: {0}": "Kaikki: {0}"
 }

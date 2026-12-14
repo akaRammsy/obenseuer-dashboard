@@ -1,5 +1,25 @@
 [
  {
+  "version": "2.11.6",
+  "date": "2026-12-14",
+  "game": "0.5.19",
+  "en": [
+   "Tables: every data table with 6 or more rows now sorts by its column headers (click again to reverse; numbers start high to low). Tables in a fixed order, such as skill level ladders, sentence steps and opening-hour timetables, stay as they are.",
+   "Long tables without a search of their own (12 of them, e.g. where crimes are set off, furniture models, trader buy lists) get a filter box with an \"N of M shown\" count; two also get a quick select for their category column.",
+   "A search or filter that redraws a table keeps your column sort for this visit. Picking a day or time on Hours goes back to \"open soonest first\"."
+  ],
+  "uk": [
+   "Таблиці: кожна таблиця даних із 6 і більше рядків тепер сортується за заголовками стовпців (повторне клацання змінює напрям; числа спершу від більших). Таблиці з усталеним порядком, як-от рівні навичок, кроки покарань і розклади роботи, лишаються як є.",
+   "Довгі таблиці без власного пошуку (12, наприклад місця злочинів, моделі меблів, списки закупівель торговців) мають поле фільтра з лічильником «показано N з M»; дві також мають швидкий вибір за стовпцем категорії.",
+   "Пошук або фільтр, що перемальовує таблицю, зберігає ваше сортування до кінця відвідин. Вибір дня чи часу на «Години» повертає порядок «відчиняється найраніше»."
+  ],
+  "fi": [
+   "Taulukot: jokainen vähintään 6 rivin datataulukko lajittuu nyt sarakeotsikoista (uusi napsautus kääntää; luvut ensin suurimmasta). Kiinteässä järjestyksessä olevat taulukot, kuten taitotasot, tuomioportaat ja aukioloaikataulut, pysyvät ennallaan.",
+   "Pitkät taulukot ilman omaa hakua (12, esim. rikosten paikat, huonekalumallit, kauppiaiden ostolistat) saavat suodatinkentän ja \"N/M näkyvissä\" -laskurin; kahdessa on myös pikavalinta luokkasarakkeelle.",
+   "Haku tai suodatin, joka piirtää taulukon uudelleen, säilyttää sarakelajittelun tämän käynnin ajan. Päivän tai kellonajan valinta Aukioloajat-sivulla palauttaa järjestyksen \"aukeaa ensin\"."
+  ]
+ },
+ {
   "version": "2.11.5",
   "date": "2026-12-14",
   "game": "0.5.19",
