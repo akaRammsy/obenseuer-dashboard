@@ -1689,7 +1689,7 @@ function tsCat(t, rows){ const hs=[...t.tHead.rows[0].cells];
     const u=[...new Set(v)]; if(u.length>=2 && u.length<=8 && u.length<=rows.length/2) return {i, vals:u.sort((a,b)=>a.localeCompare(b,document.documentElement.lang))}; }
   return null; }
 function tsFilter(t){ const st=TS.get(tsKey(t))||{}, q=(st.q||"").toLowerCase(), rows=tsData(t); let n=0;
-  for(const r of rows){ const hide=(q && !r.textContent.toLowerCase().includes(q)) || (st.cat && st.ci!=null && (r.cells[st.ci]?r.cells[st.ci].textContent.trim():"")!==st.cat); r.classList.toggle("tfh",hide); if(!hide) n++; }
+  for(const r of rows){ const hide=!!((q && !r.textContent.toLowerCase().includes(q)) || (st.cat && st.ci!=null && (r.cells[st.ci]?r.cells[st.ci].textContent.trim():"")!==st.cat)); /* a real boolean: toggle(x, undefined) flips */ r.classList.toggle("tfh",hide); if(!hide) n++; }
   const c=t._tf && t._tf.querySelector(".tfn"); if(c){ const txt=L("tf_cnt",fmt(n),fmt(rows.length)); if(c.textContent!==txt) c.textContent=txt; } }
 function tsEnhance(){
   document.querySelectorAll("#dash table").forEach(t=>{
@@ -1701,15 +1701,16 @@ function tsEnhance(){
       t.classList.add("sortable"); }
     const st=TS.get(tsKey(t));
     if(st && st.dir && t.tHead.rows[0].cells[st.i] && t.tHead.rows[0].cells[st.i].getAttribute("aria-sort")==="none") sortTable(t.tHead.rows[0].cells[st.i], st.dir);   // redrawn: sort again
+    { const w=t.closest(".tablewrap")||t, pv=w.previousElementSibling; if(!t._tf && pv && pv.classList.contains("tfilt")) t._tf=pv; if(t._tf) t._tf._t=t; }   // a redrawn table adopts its box; the box always acts on the live table
     if(!t._tf && rows.length>=15 && !t.closest("dialog") && !tsOwnSearch(t)){
       const cat=tsCat(t,rows), box=document.createElement("div"); box.className="tfilt"; t._tf=box;
       const hdr=cat?t.tHead.rows[0].cells[cat.i].textContent.replace(/[▲▼↕ⓘ]/g,"").trim():"";
       box.innerHTML=`<input type="search" class="tfq" placeholder="${esc(L("tf_ph"))}" aria-label="${esc(L("tf_ph"))}">`+
         (cat?`<select class="tfc" aria-label="${esc(hdr)}"><option value="">${esc(L("tf_all",hdr))}</option>${cat.vals.map(v=>`<option>${esc(v)}</option>`).join("")}</select>`:"")+
         ` <span class="tfn muted" aria-live="polite"></span>`;
-      (t.closest(".tablewrap")||t).before(box);
+      (t.closest(".tablewrap")||t).before(box); box._t=t;
       const s0=TS.get(tsKey(t))||{}; if(s0.q) box.querySelector(".tfq").value=s0.q; if(cat && s0.cat) box.querySelector(".tfc").value=s0.cat;
-      box.addEventListener("input",()=>{ const s1=Object.assign(TS.get(tsKey(t))||{}, {q:box.querySelector(".tfq").value.trim()}); const c=box.querySelector(".tfc"); if(c){ s1.cat=c.value; s1.ci=cat.i; } TS.set(tsKey(t),s1); tsFilter(t); clampTables(); });
+      box.addEventListener("input",()=>{ const nx=box.nextElementSibling, tt=(nx && (nx.matches("table")?nx:nx.querySelector("table"))) || box._t; tt._tf=box; const s1=Object.assign(TS.get(tsKey(tt))||{}, {q:box.querySelector(".tfq").value.trim()}); const c=box.querySelector(".tfc"); if(c){ s1.cat=c.value; s1.ci=cat.i; } TS.set(tsKey(tt),s1); tsFilter(tt); clampTables(); });
     }
     if(t._tf) tsFilter(t);
   });

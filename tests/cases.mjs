@@ -430,8 +430,10 @@ export const TESTS = [
   const bad = [];
   await t.open(undefined, '#/crime', { wait: 1500 });
   await t.brk('tsFilter=function(){}');   // control: filter does nothing
+  // the page may redraw the table after the box exists (seen on the live site): the box must then act on the new table
+  await t.ev('const old=document.getElementById("wjObj").closest("table"), nw=old.cloneNode(true); old.replaceWith(nw); return 1'); await t.sleep(400);
   const r = await t.ev(`const tb=document.getElementById("wjObj").closest("table"), box=tb._tf; if(!box) return {none:1};
-    const q=box.querySelector(".tfq"); q.value="kolhola"; q.dispatchEvent(new Event("input",{bubbles:true}));
+    const q=box.querySelector(".tfq"); q.value="kolhola"; q.dispatchEvent(new Event("input",{bubbles:true})); tsFilter(tb);   // a second pass (any redraw runs one) must not change the result
     const vis=tsData(tb).filter(r=>!r.classList.contains("tfh"));
     return {n: vis.length, all: tb.tBodies[0].rows.length, ok: vis.every(r=>/kolhola/i.test(r.textContent)), cnt: box.querySelector(".tfn").textContent, live: box.querySelector(".tfn").getAttribute("aria-live")}`);
   if (r.none) bad.push('no filter box on the crime places table');
@@ -443,7 +445,7 @@ export const TESTS = [
     const vis=[...tb.tBodies[0].rows].filter(r=>!r.classList.contains("tfh")); return {v: sel.value, n: vis.length, all: tb.tBodies[0].rows.length, ok: vis.every(r=>r.cells[i].innerText.trim()===sel.value)}`);
   if (c.none) bad.push('no category select on the skills table');
   else if (!(c.n > 0 && c.n < c.all && c.ok)) bad.push('category select did not filter: ' + JSON.stringify(c));
-  const own = await t.ev('return ["tbl","vtbl","htbl"].filter(id=>document.getElementById(id)._tf).length');
+  const own = await t.ev('return ["tbl","vtbl","htbl"].filter(id=>document.getElementById(id)._tf).length + (document.querySelectorAll("#tab-crime .tfilt").length>2 ? 10 : 0)');   // no orphan boxes
   if (own) bad.push('filter box added to a table that has its own search');
   t.ok(!bad.length, bad.join('; ')); } },
 

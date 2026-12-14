@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.11.7",
+  "date": "2026-12-14",
+  "game": "0.5.19",
+  "en": [
+   "Fix: the new table filter boxes could hide the matching rows instead of the others, flipping each time the table was redrawn. The filter now gives the same result on every pass."
+  ],
+  "uk": [
+   "Виправлено: нові поля фільтра таблиць могли ховати саме відповідні рядки замість інших, і це перемикалося при кожному перемальовуванні таблиці. Тепер фільтр щоразу дає той самий результат."
+  ],
+  "fi": [
+   "Korjaus: uudet taulukon suodatinkentät saattoivat piilottaa osuvat rivit muiden sijaan, ja tila vaihtui joka kerta kun taulukko piirrettiin uudelleen. Suodatin antaa nyt saman tuloksen joka kerta."
+  ]
+ },
+ {
   "version": "2.11.6",
   "date": "2026-12-14",
   "game": "0.5.19",
