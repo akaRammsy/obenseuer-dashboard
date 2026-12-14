@@ -14,7 +14,7 @@ UI = {
  'Best route for': 'Найкращий шлях для', ': process further via': ': переробити далі через', 'instead of': 'замість', 'OC if sold now (': 'OC при продажу зараз (',
  'selling now': 'продаж зараз', ') is as good as or better than any next step at your current prices.': ') не гірший за будь-який наступний крок за ваших поточних цін.',
  'What you can make from': 'Що можна зробити з',
- 'Each step is valued at what its products are worth if you then take their best route (up to 3 steps deep), minus the other ingredients it needs. Machine time, fuel and your own time are not costed — the per-hour figure helps judge that.':
+ "Each step is valued at what its products are worth if you then take their best route (up to 3 steps deep), minus the other ingredients it needs. Machine time, fuel and your own time are not costed; use the per-hour figure to weigh them.": "Кожен крок оцінено за вартістю його продуктів на їхньому найкращому шляху (до 3 кроків углиб) мінус інші потрібні інгредієнти. Час машини, паливо й ваш час не враховано; зважте їх за показником за годину."
    'Кожен крок оцінено за вартістю його продуктів на їхньому найкращому шляху (до 3 кроків углиб) мінус інші потрібні інгредієнти. Час машини, паливо й ваш час не враховано — показник за годину допомагає це оцінити.',
  '· per apartment': '· за квартиру', '(assumed)': '(припущено)', '· floors': '· поверхи', 'Not matched to an item': 'Не зіставлено з предметом', 'Loot:': 'Здобич:',
  '— wiki price lists = item value × 1.5': '— ціни з вікі = вартість предмета × 1.5', '+ bought pairs': '+ куплені пари',

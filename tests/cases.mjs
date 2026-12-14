@@ -373,9 +373,172 @@ export const TESTS = [
   const n = await t.ev('return Object.values(MLD.osrat).flat().filter(x=>x[2]===2).length');
   t.ok(n >= 200 && /bodies|тіл|ruumi/i.test(await t.ev('return document.getElementById("osratBox").innerText')), 'guide lost the bodies'); } },
 
+{ name: 'every-tab-after-fresh-load', bug: 'B31', timeout: 180000, run: async t => {
+  // lesson: test the state after a fresh load. The app renders the remembered tab at start-up even when a link opens
+  // another one; a tab drawn while hidden must still show its content when the user opens it.
+  const bad = [];
+  await t.open(undefined, '#/recipes', { wait: 800 });
+  const tabs = await t.ev('return TABS');
+  for (const tab of tabs) {
+    const start = tab === 'recipes' ? 'quests' : 'recipes';
+    await t.ev(`localStorage.setItem("ob-tab", JSON.stringify(${JSON.stringify(tab)})); location.hash="#/${start}"; return 1`);
+    await t.reload(1200);
+    if (tab === 'map') await t.brk('dirtyTabs.delete("map")');   // control: the old bug, a hidden map marked as drawn
+    await t.ev(`location.hash="#/${tab}"; return 1`); await t.sleep(tab === 'map' ? 2500 : 900);
+    const r = await t.ev(`const el=document.getElementById("tab-"+${JSON.stringify(tab)}); return {vis:!!el&&!el.hidden&&el.getBoundingClientRect().height>100, len:el?el.innerText.trim().length:0, map:${JSON.stringify(tab)}!=="map"||(!!gmMap&&gmMap.getLayers().getLength()>0)}`);
+    if (!r.vis || r.len < 80 || !r.map) bad.push(`${tab} (last used before load) looks empty: ${JSON.stringify(r)}`);
+  }
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'no-duplicate-names', bug: 'B33', run: async t => {
+  // lesson: in one big script a second "function x" silently replaces the first. Top-level functions and column-0 const/let must be unique.
+  const page = [path.join(HERE, '..', 'obenseuer-dashboard.html'), path.join(HERE, '..', '..', 'obenseuer-dashboard.html')].find(p => fs.existsSync(p));
+  let src = [...fs.readFileSync(page, 'utf8').matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+  await t.brk('1'); if (t.control) src += '\nfunction gmDraw(){}';   // control: plant a second definition
+  const seen = new Map(), dup = [];
+  for (const m of src.matchAll(/^(?:async\s+)?function\s+([\w$]+)\s*\(|^(?:const|let|var)\s+([\w$]+)\s*=/gm)) { const n = m[1] || m[2]; if (seen.has(n)) dup.push(n); seen.set(n, 1); }
+  t.ok(seen.size > 100, 'parser found too few names: ' + seen.size);
+  t.ok(!dup.length, 'defined twice: ' + [...new Set(dup)].join(', ')); } },
+
+{ name: 'works-without-storage', bug: 'B34', timeout: 120000, run: async t => {
+  // lesson: the page must still work when the browser blocks saved data (private modes, strict settings)
+  await t.preload('(()=>{ const no=()=>{ throw new DOMException("blocked","SecurityError"); }; for (const k of ["getItem","setItem","removeItem","clear","key"]) Storage.prototype[k]=no; })()');
+  const bad = [];
+  for (const h of ['#/recipes', '#/map', '#/quests', '#/traders']) {
+    await t.open(undefined, h, { wait: 1500, fresh: true });   // fresh: the helper's own storage writes would throw here
+    const r = await t.ev(`const el=document.getElementById("tab-"+location.hash.split("/")[1]); return {len: el ? el.innerText.trim().length : 0, rows: ${rows}}`);
+    if (r.len < 80) bad.push(h + ' empty with storage blocked');
+  }
+  await t.ev('location.hash="#/recipes"; return 1'); await t.sleep(600);
+  await t.brk('document.getElementById("tab-recipes").innerHTML=""');   // control: the page failing to draw
+  const n = await t.ev(`return document.getElementById("tab-recipes").innerText.trim().length`);
+  if (n < 80) bad.push('recipes empty');
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'no-tour-on-shared-link', bug: 'B35', run: async t => {
+  // lesson: someone who opens a shared link wants that content, not a tour on top of it; a plain visit still gets the tour
+  const bad = [], tourOn = 'return !document.getElementById("tipBox").hidden';
+  const fresh = 'localStorage.setItem("ob-langpick",\'"en"\'); localStorage.removeItem("ob-tipsoff"); localStorage.removeItem("ob-tipsdone"); return 1';
+  await t.open(undefined, '#/recipes', { wait: 300 }); await t.ev(fresh);
+  await t.nav(t.BASE + '/obenseuer-dashboard.html?v=1#/traders'); await t.sleep(1800);
+  await t.brk('tipRun()');   // control: the old start-up behaviour on the shared link
+  if (await t.ev(tourOn)) bad.push('tour opened over a shared link to #/traders');
+  await t.ev(fresh); await t.nav(t.BASE + '/obenseuer-dashboard.html?v=2#/i/10620'); await t.sleep(1800);
+  if (await t.ev(tourOn)) bad.push('tour opened over a shared item link');
+  await t.ev(fresh); await t.nav(t.BASE + '/obenseuer-dashboard.html?v=3'); await t.sleep(1800);
+  if (!(await t.ev(tourOn))) bad.push('plain visit: tour did not start');
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'language-switch-during-tour', bug: 'B36', run: async t => {
+  // lesson: a language switch must cover the tour too; test by switching while a tip is open
+  const bad = [];
+  await t.open(undefined, '#/recipes', { wait: 300 });
+  await t.ev('localStorage.setItem("ob-langpick",\'"en"\'); localStorage.removeItem("ob-tipsoff"); localStorage.removeItem("ob-tipsdone"); return 1');
+  await t.nav(t.BASE + '/obenseuer-dashboard.html?v=4'); await t.sleep(1800);
+  t.ok(await t.ev('return !document.getElementById("tipBox").hidden'), 'setup: the tour should be open');
+  const en = await t.ev('return document.getElementById("tipBox").innerText');
+  await t.ev('document.querySelector(\'.langsw a[href*="-uk"]\').click(); return 1'); await t.sleep(2500);
+  const r = await t.ev('const b=document.getElementById("tipBox"); return {uk: document.documentElement.lang, open: !b.hidden, txt: b.innerText}');
+  if (!/^uk/.test(r.uk)) bad.push('did not switch to UA: ' + r.uk);
+  await t.brk(`const b=document.getElementById("tipBox"); b.hidden=false; b.textContent=${JSON.stringify(en)}`);   // control: an English tip left on the UA page
+  const r2 = await t.ev('const b=document.getElementById("tipBox"); return {open: !b.hidden, txt: b.innerText}');
+  if (r2.open && !/[а-яіїєґ]/i.test(r2.txt)) bad.push('tour on the UA page is not in Ukrainian: ' + r2.txt.slice(0, 60));
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'live-connection-states', bug: 'B37', run: async t => {
+  // lesson: every loading state ends and a lost connection never looks like live data. Connected -> game paused -> game closed.
+  const bad = [];
+  await t.open(undefined, '#/map', { wait: 1500 });
+  await t.ev(`window.__lv={mode:"ok",real:1}; const of=window.fetch; window.fetch=function(u,o){ if(String(u).includes("/live")){ if(__lv.mode==="down") return Promise.reject(new TypeError("Failed to fetch")); if(__lv.mode==="ok") __lv.real++;
+      return Promise.resolve(new Response(JSON.stringify({ok:true,scene:"Open Sewer Bazaar",idx:-1,pos:[-30,0,18],yaw:90,time:{h:6,m:30,day:9,wd:1,dn:"Tuesday"},run:5,real:__lv.real})));} return of.apply(this,arguments); };
+    LIV.on=true; store("lvFold",false); return 1`);
+  await t.sleep(2500);
+  const hud = () => t.ev('return document.getElementById("liveHud").innerText');
+  let h = await hud(); if (!/Tuesday/.test(h)) bad.push('connected: no game data shown: ' + h.slice(0, 80));
+  await t.ev('__lv.mode="paused"; LIV.realAt=Date.now()-7000; return 1'); await t.sleep(1600);
+  h = await hud(); if (!/paused/i.test(h)) bad.push('paused game not shown as paused: ' + h.slice(0, 80));
+  await t.ev('__lv.mode="down"; return 1'); await t.sleep(2200);
+  await t.brk('lvApply=function(){}; document.getElementById("liveHud").innerText="Tuesday 06:30 · Open Sewer Bazaar"');   // control: the panel keeps showing old data
+  h = await hud();
+  if (/Tuesday/.test(h) || !/Looking for the game/i.test(h)) bad.push('game closed but the panel still shows: ' + h.slice(0, 80));
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'touch-targets-44', bug: 'B38', timeout: 180000, run: async t => {
+  // lesson: on touch screens every control is at least 44 x 44 px (inline text links in sentences and table cells excepted)
+  const probe = `const out=[]; for(const e of document.querySelectorAll("button, a.btn, .topbar a, #nav a, input:not([type=hidden]), select, label.toggle, [role=tab], summary")){
+      if(!e.getClientRects().length || e.closest("dialog:not([open]), [hidden], td, p, li.lvdim, .tipbox") || e.closest("svg")) continue; /* svg: drawing icons (blueprint, map) have a list with the same actions */ const r=e.getBoundingClientRect(), c=getComputedStyle(e);
+      if(c.visibility==="hidden"||c.display==="none"||r.width===0) continue;
+      const lab=e.closest("label"), R=lab?lab.getBoundingClientRect():r;   // a checkbox inside a label: the label is the target
+      if(Math.round(R.height)<44 || Math.round(R.width)<44) out.push((e.id||e.className||e.outerHTML.slice(0,60)).toString().slice(0,60)+" "+Math.round(R.width)+"x"+Math.round(R.height)); }
+    const vis=[...document.querySelectorAll(".topbar a, .topbar button")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden").map(e=>[e,e.getBoundingClientRect()]).filter(([,r])=>r.width);
+    for(let i=0;i<vis.length;i++) for(let j=i+1;j<vis.length;j++){ const [a,A]=vis[i],[b,B]=vis[j]; if(a.contains(b)||b.contains(a)) continue; const ox=Math.min(A.right,B.right)-Math.max(A.left,B.left), oy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top); if(ox>2&&oy>2) out.push("overlap: "+(a.textContent.trim()||a.id).slice(0,12)+" / "+(b.textContent.trim()||b.id).slice(0,12)); }
+    for(const [e] of vis) if(e.scrollWidth>e.clientWidth+2) out.push("text spills: "+e.textContent.trim().slice(0,12)+" "+e.clientWidth+"<"+e.scrollWidth);
+    return [...new Set(out)]`;
+  const bad = [];
+  await t.size(375); await t.touch(true);
+  for (const h of ['#/recipes', '#/map', '#/traders', '#/quests', '#/tenement']) {
+    await t.open(undefined, h, { wait: 1300 }); const o = await t.ev(probe); if (o.length) bad.push(`${h}: ${o.length} small: ${o.slice(0, 6).join(', ')}`);
+    const sw = await t.ev('document.documentElement.scrollWidth'); if (sw > 376) bad.push(`${h} wider than the phone: ${sw}px`); }
+  await t.brk('const b=document.querySelector(".topbar .iconbtn"); for (const k of ["min-height","height","min-width","width"]) b.style.setProperty(k,"20px","important")');
+  const o = await t.ev(probe); if (o.length) bad.push('after load: ' + o[0]);
+  await t.touch(false);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'changelog-new-dot', bug: 'B39', run: async t => {
+  // lesson: tell returning users what is new, once. First visit: no dot. Older version seen: dot on About; opening About marks the new entries and clears the dot.
+  const bad = [];
+  await t.open(undefined, '#/recipes', { wait: 1200 });
+  const v = await t.ev('return D.changelog.map(c=>c.version)');
+  if (await t.ev('return !!document.querySelector("#t-about .lnew")')) bad.push('first visit shows a New dot');
+  await t.ev(`localStorage.setItem("ob-clogseen", JSON.stringify(${JSON.stringify(v[2])})); return 1`); await t.reload(1200);
+  await t.brk('document.querySelectorAll("#t-about .lnew").forEach(e=>e.remove())');   // control: no dot
+  if (!(await t.ev('return !!document.querySelector("#t-about .lnew")'))) bad.push('no New dot after an update');
+  await t.ev('location.hash="#/about"; return 1'); await t.sleep(800);
+  const marked = await t.ev('return document.querySelectorAll("#aboutLog .clog h4 .lnew").length');
+  if (marked !== 2) bad.push(`expected 2 entries marked new, got ${marked}`);
+  await t.sleep(1800);
+  const r = await t.ev('return {dot: !!document.querySelector("#t-about .lnew"), seen: JSON.parse(localStorage.getItem("ob-clogseen"))}');
+  if (r.dot || r.seen !== v[0]) bad.push('opening About did not clear the dot: ' + JSON.stringify(r));
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'craft-list-prints', bug: 'B40', run: async t => {
+  // lesson: a list people take away gets a print layout. With the craft list open, printing shows only the list, dark on white.
+  const bad = [];
+  await t.open(undefined, '#/recipes', { wait: 900 });
+  await t.ev('const o={}; R.slice(0,3).forEach(r=>o[r.id]=2); localStorage.setItem("ob-clist", JSON.stringify(o)); return 1'); await t.reload(1200);
+  await t.ev('document.getElementById("clBtn").click(); return 1'); await t.sleep(500);
+  if (!(await t.ev('return !!document.getElementById("clPrint")'))) bad.push('no print button in the craft list');
+  await t.media('print');
+  await t.brk('document.head.insertAdjacentHTML("beforeend","<style>@media print{#clDlg.sheet[open]{display:none!important}}</style>")');   // control: the old print rule
+  const r = await t.ev(`const d=document.getElementById("clDlg"), rows=[...d.querySelectorAll(".cltbl tbody tr")].filter(x=>x.getBoundingClientRect().height>0);
+    const main=document.querySelector("main"); const c=getComputedStyle(d.querySelector(".cltbl td")||d);
+    return {rows: rows.length, mainShown: getComputedStyle(main).display!=="none", color: c.color, bg: getComputedStyle(d).backgroundColor}`);
+  await t.media('');
+  if (r.rows < 3) bad.push('craft list rows not printed: ' + r.rows);
+  if (r.mainShown) bad.push('the page behind the list is printed too');
+  if (r.color !== 'rgb(0, 0, 0)' || !/255, 255, 255/.test(r.bg)) bad.push(`not dark on white: ${r.color} on ${r.bg}`);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'visitor-count-per-language', bug: 'B42', run: async t => {
+  // one hit per page load to lang-<code>; never in tests, never on localhost, and a failing counter never breaks the page
+  const bad = [];
+  await t.preload('window.__hits=[]; const __f=window.fetch; window.fetch=function(u,o){ if(String(u).includes("abacus")){ __hits.push(String(u)); return Promise.reject(new TypeError("counter down")); } return __f.apply(this,arguments); }');
+  await t.open(undefined, '#/recipes', { wait: 800 });
+  if (await t.ev('return __hits.length')) bad.push('counted a test/localhost visit');
+  // the published-site path: allow it explicitly here, then the counter must send exactly one hit for this language
+  for (const [pg, lang] of [['obenseuer-dashboard.html', 'en'], ['obenseuer-dashboard-uk.html', 'uk'], ['obenseuer-dashboard-fi.html', 'fi']]) {
+    await t.open(pg, '#/recipes', { wait: 600 });
+    await t.brk('countVisit=function(){ return false; }');   // control: counter removed
+    const r = await t.ev('window.__noCount=0; window.__countForce=1; __hits.length=0; const ok=countVisit(); return {ok, hits:[...__hits]}');
+    if (!r.hits.length || !r.hits[0].endsWith('/obenseuer-dash/lang-' + lang)) bad.push(`${pg}: expected one hit to lang-${lang}, got ${JSON.stringify(r.hits)}`);
+    await t.sleep(300);
+    if (!(await t.ev('return document.getElementById("tab-recipes").innerText.trim().length>80'))) bad.push(pg + ': page broken after counter failure');
+  }
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'ui-page-width', run: async t => {
   const bad = [];
-  for (const w of [1920, 1366, 375]) { await t.size(w);
+  for (const w of [1920, 1366, 640, 480, 375]) { await t.size(w);   // 640/480: a 1280/960 screen at 200 % zoom
     for (const h of ['#/recipes', '#/tenement', '#/survival', '#/traders', '#/i/10620']) {
       await t.open(undefined, h, { wait: 1100 }); await t.shot(`w${w}-${h.replace(/[#/]/g, '_')}`);
       const sw = await t.ev('document.documentElement.scrollWidth'); if (sw > w + 1) bad.push(`${h} at ${w}px is ${sw}px wide`); } }
@@ -392,7 +555,7 @@ export const TESTS = [
     const out=[]; const tgt=[...document.querySelectorAll("main a, main button, main input, main select, main p, main li, footer *")].filter(e=>{ const r=e.getBoundingClientRect(); return r.width&&r.height&&r.bottom<=innerHeight&&r.top>innerHeight-260&&!fx.some(f=>f.contains(e)); });
     for(const e of tgt){ const r=e.getBoundingClientRect(); const x=r.left+r.width/2, y=r.top+r.height/2, top=document.elementFromPoint(x,y); const f=R.find(([f])=>f.contains(top)); if(f) out.push((e.id||e.tagName)+" under "+(f[0].id||f[0].className)); }
     return out.slice(0,3)`;
-  for (const w of [1920, 1366, 375]) { await t.size(w);
+  for (const w of [1920, 1366, 640, 480, 375]) { await t.size(w);
     for (const h of ['#/recipes', '#/tenement', '#/survival']) { await t.open(undefined, h, { wait: 1100 });
       if (h === '#/tenement') { await t.ev('document.querySelector("[data-bpk]").click(); return 1'); await t.sleep(300); }
       const o = await t.ev(probe); if (o.length) bad.push(`${h} at ${w}px: ${o.join(', ')}`); } }
@@ -405,13 +568,15 @@ export const TESTS = [
   const bad = [];
   const probe = `const lum=c=>{ let m=c.match(/[\\d.]+/g).map(Number); if(c.startsWith("color(")) m=[m[0]*255,m[1]*255,m[2]*255,m[3]]; const f=v=>{ v/=255; return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4; }; return [0.2126*f(m[0])+0.7152*f(m[1])+0.0722*f(m[2]), m[3]??1]; };
     const bgOf=e=>{ for(let x=e;x;x=x.parentElement){ const c=getComputedStyle(x).backgroundColor; const m=c.match(/[\\d.]+/g); if(m&&(m[3]===undefined||+m[3]>0.5)) return c; } return "rgb(255,255,255)"; };
-    const out=[]; const els=[...document.querySelectorAll("main .ok, main .no, main .muted, main .note, main a.lnk, main button, main td, main .badge, main label, footer, .topbar a, .topbar button")].filter(e=>e.offsetParent&&e.textContent.trim()).slice(0,400);
+    const out=[]; const els=[...document.querySelectorAll("main .ok, main .no, main .muted, main .note, main a.lnk, main button, main td, main .badge, main label, footer, .topbar a, .topbar button, .livehud div, .livehud a, .livehud span, .gmbar button, .gmbar a")].filter(e=>e.offsetParent&&e.textContent.trim()).slice(0,400);
     for(const e of els){ const cs=getComputedStyle(e); if(+cs.opacity<1) continue; const [a]=lum(cs.color), [b]=lum(bgOf(e)); const r=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
       const big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.6&&+cs.fontWeight>=700); if(r<(big?3:4.5)) out.push((e.className||e.tagName)+" "+r.toFixed(2)+" ("+cs.color+" on "+bgOf(e)+"): "+e.textContent.trim().slice(0,20)); }
     return [...new Set(out)].slice(0,4)`;
   for (const th of ['dark', 'light']) {
     await t.open(undefined, '#/recipes'); await t.ev(`localStorage.setItem("ob-theme",'"${th}"'); localStorage.setItem("ob-rdone",'{"0":true}'); localStorage.setItem("ob-rplan",'{"1":true}'); return 1`);
-    for (const h of ['#/recipes', '#/survival', '#/tenement']) { await t.open(undefined, h, { wait: 1100 }); const o = await t.ev(probe); if (o.length) bad.push(`${th} ${h}: ${o.join(' | ')}`); } }
+    for (const h of ['#/recipes', '#/survival', '#/tenement', '#/traders', '#/quests', '#/map', '#/money']) { await t.open(undefined, h, { wait: 1100 });
+      if (h === '#/map') { await t.ev(`LIV.on=true; LIV.ok=true; LIV.stale=false; LIV.d={ok:true,scene:"Open Sewer Bazaar",idx:-1,pos:[-30,0,18],yaw:90,time:{h:6,m:30,day:9,wd:1,dn:"Tuesday"},run:5,real:1}; LIV.where=null; lvApply(); store("lvFold",false); lvHud(); return 1`); await t.sleep(300); }
+      const o = await t.ev(probe); if (o.length) bad.push(`${th} ${h}: ${o.join(' | ')}`); } }
   await t.brk('document.head.insertAdjacentHTML("beforeend","<style>main .muted,main .note{color:#777!important}main td{color:#666!important}</style>")');
   const o = await t.ev(probe); if (o.length && t.control) bad.push('control: ' + o[0]);
   t.ok(!bad.length, bad.join('; ')); } },

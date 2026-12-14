@@ -12,7 +12,7 @@ UI = {
  'Skip to content': 'Перейти до вмісту', 'Obenseuer': 'Obenseuer', 'Sections': 'Розділи', 'Tenement': 'Будинок', 'Animals': 'Тварини',
  'Crime': 'Злочини', 'Resources': 'Ресурси', 'About &amp; sources': 'Про сайт і джерела',
  'Field guide · game data 0.5.19': 'Довідник · дані гри 0.5.19',
- 'Find what’s worth crafting, plan your tenement, see where to get everything.': 'Дізнайтеся, що вигідно виготовляти, сплануйте ремонт будинку й знайдіть, де все взяти.',
+ "Crafting profit, tenement upgrades and where to get each item, read from the game files.": "Вигода від крафту, покращення будинку і де взяти кожен предмет, прочитано з файлів гри.",
  'Crafting': 'Крафт', 'Sort by': 'Сортувати за', 'Show only what I can make': 'Лише те, що я можу зробити', '⚙ Settings': '⚙ Налаштування',
  'Category': 'Категорія', 'Area': 'Зона', 'Locked': 'Заблоковано',
  'Growth time and slots per cage are': 'Час росту та кількість місць у клітці',

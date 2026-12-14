@@ -10,6 +10,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import { TESTS } from './cases.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -72,6 +73,7 @@ async function newPage() {
     if (d.method === 'Runtime.exceptionThrown') errors.push((d.params.exceptionDetails.exception || {}).description || d.params.exceptionDetails.text);
     if (d.method === 'Page.loadEventFired') loads.push(1); });
   await s('Page.enable'); await s('Runtime.enable'); await s('Network.enable');
+  await s('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__noCount=1' });   // test visits never reach the public visitor counter (live-site runs too)
   return { targetId, browserContextId, s, errors, loads };
 }
 
@@ -90,6 +92,9 @@ function makeT(p, name, control) {
       await t.nav(BASE + '/' + page + hash); await sleep(wait); },
     async nav(url) { const n = p.loads.length; await p.s('Page.navigate', { url }); for (let i = 0; i < 200 && p.loads.length === n; i++) await sleep(50); },
     async reload(wait = 900) { const n = p.loads.length; await p.s('Page.reload', { ignoreCache: false }); for (let i = 0; i < 200 && p.loads.length === n; i++) await sleep(50); await sleep(wait); },
+    async touch(on) { await p.s('Emulation.setTouchEmulationEnabled', on ? { enabled: true, maxTouchPoints: 5 } : { enabled: false }); },   // a phone: (pointer:coarse) matches
+    async media(m) { await p.s('Emulation.setEmulatedMedia', { media: m || '' }); },   // 'print' to check the printed layout
+    async preload(js) { await p.s('Page.addScriptToEvaluateOnNewDocument', { source: js }); },   // runs before the page's own scripts on every later load
     async size(width, height = 900) { await p.s('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 }); await sleep(250); },
     async shot(file) { const { data } = await p.s('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(OUT, 'shots', file + '.png'), Buffer.from(data, 'base64')); },
     async offline(on) { await p.s('Network.emulateNetworkConditions', { offline: on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }); },
@@ -133,6 +138,10 @@ for (const tc of list) {
 }
 const line = `${sum.pass} passed, ${sum.fail} failed, ${sum.skip} skipped` + (QUICK ? ' (controls not run)' : `; controls: ${sum.cOk} red as expected, ${sum.cBad} stayed green, ${sum.cNone} missing`);
 console.log(line); log(line);
+// stamp for the publish step: which page files this run covered and whether it was a full green run (publish refuses otherwise)
+{ const files = ['obenseuer-dashboard.html', 'obenseuer-dashboard-uk.html', 'obenseuer-dashboard-fi.html', 'sw.js'];
+  const hashes = Object.fromEntries(files.map(f => { const fp = path.join(ROOT, f); return [f, fs.existsSync(fp) ? crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') : null]; }));
+  fs.writeFileSync(path.join(OUT, args.includes('--base') ? 'last-run-remote.json' : 'last-run.json'), JSON.stringify({ at: new Date().toISOString(), base: BASE, full: !QUICK && !ONLY.length, green: !red && !sum.cNone && !sum.skip, ...sum, hashes }, null, 1)); }
 fs.writeFileSync(path.join(OUT, 'log.txt'), logLines.join('\n') + '\n');
 await cdp.send('Browser.close').catch(() => {}); await new Promise(r => { chrome.once('exit', r); setTimeout(r, 5000); }); chrome.kill(); server.close();
 try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* removed on the next run */ }

@@ -823,3 +823,28 @@ dialog.lpbar h2{font-size:.85rem;margin:0}dialog.lpbar .lpgrid{display:flex;gap:
 .livehud .lvnear li{flex-wrap:wrap}
 .livehud .lvnear a{flex:1 1 0}
 .livehud .lvnote{flex-basis:100%;padding-left:15px;white-space:normal}
+.livehud{--ink:#eee}   /* the map panel is always dark: keep its text light in the light theme too (found by ui-contrast) */
+/* touch screens: every control at least 44 x 44 px (lesson; test touch-targets-44). Mouse layouts stay as they are. */
+@media (pointer:coarse){
+  .topbar a, .topbar button, #nav a, .btn, .iconbtn, .tab, .toggle, button, select, summary, a.brand,
+  input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}
+  .iconbtn, button, .tab{min-width:44px}
+  .langsw a{min-width:44px;justify-content:center}   /* never min-width on text links in flex rows: it lets them shrink below their text (labels ran into each other) */
+  a.brand{display:inline-flex;align-items:center}   /* never set display on .nav a: .nav a.ov{display:none} hides tabs moved into More */
+  .topbar button, button.btn, button.plain, .thb, .sortdir, [data-unf], .bppips button{min-height:44px!important;min-width:44px!important}
+  .topbar a{min-height:44px!important}   /* beat fixed sizes set elsewhere */
+  label:has(> input[type=checkbox]), label:has(> input[type=radio]){min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+}
+#navMore:has(#navMenu .lnew) .navmore-b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-left:4px;vertical-align:middle}   /* About (with its New label) sits in More */
+/* print: with a sheet open (craft list), print only that sheet, black on white, landscape; rows never split across pages */
+@media print{
+  @page{size:landscape;margin:12mm}
+  body:has(dialog.sheet[open]) > :not(dialog[open]){display:none!important}
+  dialog.sheet[open]{display:block!important;position:static!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important}
+  dialog.sheet[open] *{color:#000!important;background:transparent!important;box-shadow:none!important}
+  dialog.sheet[open] .sh-head button, dialog.sheet[open] .dp, dialog.sheet[open] details{display:none!important}
+  dialog.sheet[open] .sh-head .t{display:block;font-size:16pt;margin-bottom:6pt}
+  dialog.sheet[open] .tablewrap{overflow:visible!important;max-height:none!important}
+  dialog.sheet[open] tr{break-inside:avoid}
+  dialog.sheet[open] th, dialog.sheet[open] td{border-bottom:1px solid #999!important}
+}
