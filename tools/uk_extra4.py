@@ -20,6 +20,8 @@ UI = {
  "Not possible on: {0}. The game allows this recipe only on machines of the right kind.": "Неможливо на: {0}. Гра дозволяє цей рецепт лише на машинах відповідного типу.",
  "Remove all {0} planned upgrades from the plan? Upgrades marked Done stay done.": "Прибрати з плану всі {0} запланованих покращень? Позначені «Готово» лишаться готовими.",
  "Plan cleared": "План очищено",
+"The level here counts effects: (level + mushroom high ÷ 10) × (1 − SMV ÷ 200), kept between 0 and 15. A mushroom high can lift you past level 10; SMV pulls you down.": "Рівень тут враховує ефекти: (рівень + грибний кайф ÷ 10) × (1 − SMV ÷ 200), у межах від 0 до 15. Грибний кайф може підняти вас вище 10-го рівня; SMV тягне вниз.",
+"Each point of alcohol in the blood cuts quality by 1%. Machine upgrades add to machine quality.": "Кожна одиниця алкоголю в крові знижує якість на 1%. Покращення машини додають до її якості.",
  "Filter this table": "Фільтр таблиці",
  "{0} of {1} shown": "показано {0} з {1}",
  "All: {0}": "Усі: {0}",

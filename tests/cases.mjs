@@ -449,6 +449,17 @@ export const TESTS = [
   if (own) bad.push('filter box added to a table that has its own search');
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'quality-level-counts-mushroom-high', bug: 'B49', run: async t => {
+  // player question: how to raise crop quality at max Farming. Game code: level = (skill + high/10) x (1 - SMV/200), 0..15; alcohol cuts quality
+  const bad = []; const word = {'obenseuer-dashboard.html': /mushroom high/i, 'obenseuer-dashboard-uk.html': /грибний кайф/i, 'obenseuer-dashboard-fi.html': /sienihuuma/i};
+  for (const pg of PAGES) {
+    await t.open(pg, '#/skills', { wait: 1500 });
+    await t.brk('document.querySelectorAll("#skLevel li").forEach(li=>{ if(/200/.test(li.textContent)) li.remove(); })');   // control: line gone
+    const txt = await t.ev('return document.getElementById("skLevel").innerText');
+    if (!/÷ ?10\b/.test(txt) || !/÷ ?200/.test(txt) || !/\b15\b/.test(txt) || !word[pg].test(txt)) bad.push(pg + ': mushroom-high level line missing');
+    if (/call site|місця виклику|kutsukohtaan/.test(txt)) bad.push(pg + ': old "not traced" line still there'); }
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'hours-day-clears-header-sort', bug: 'B47', run: async t => {
   // picking a day or time sets the page's own order (open soonest first), so it clears a header sort; the search keeps it
   const bad = [];

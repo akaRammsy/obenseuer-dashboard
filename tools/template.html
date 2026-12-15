@@ -2819,7 +2819,8 @@ function renderSkillsTab(){
       `A better machine lowers it too; ⚙ Settings has your levels and machines, and every recipe panel shows the result.`])+
     refbox(`Quality of what you make ${ESTB}`,[`Quality = <b>level × ${nx(K.qual)} × the recipe’s skill factor × (1 − fail chance) × machine quality × ingredient quality</b>, plus a random spread of ±${nx(K.noise)}, kept between ${nx(K.qmin)} and ${K.qmax}.`,
       `Quality 1 sells at the normal price; quality 2 sells at four times that. Only food and goods that come in quality are affected.`,
-      `Not every factor was traced to its call site in the game’s code, so treat these numbers as approximate.`])+
+      `The level here counts effects: (level + mushroom high ÷ 10) × (1 − SMV ÷ 200), kept between 0 and 15. A mushroom high can lift you past level 10; SMV pulls you down.`,
+      `Each point of alcohol in the blood cuts quality by 1%. Machine upgrades add to machine quality.`])+
     refbox(`Lockpicking`,[`Chance = <b>(1 − 1 ÷ (1 + ${nx(K.lock)} × level)) ÷ lock difficulty</b>. It sets the size of the sweet spot in the lockpicking game; it is not a flat dice roll. Level 5 gives ${nx(lockChance(5,1))} and level 10 gives ${nx(lockChance(10,1))} on a difficulty-1 lock.`,
       `A successful pick gives 1 ÷ (chance² + ${K.lg.k} × chance) skill, kept between ${nx(K.lg.min)} and ${K.lg.max}; a broken pick gives ${nx(K.lg.fail)} of that.`,
       `Being seen picking a lock is a crime: ${K.lcrime} × the lock’s difficulty in crime points per attempt.`]);

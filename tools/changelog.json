@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.11.8",
+  "date": "2026-12-15",
+  "game": "0.5.19",
+  "en": [
+   "Skills, quality of what you make: the level the game uses for quality counts effects. A mushroom high adds a tenth of its strength (so it can lift you past level 10, up to 15), SMV lowers it, and each point of alcohol in the blood cuts quality by 1%. This replaces the note that not every factor was traced."
+  ],
+  "uk": [
+   "Навички, якість виготовленого: рівень, який гра бере для якості, враховує ефекти. Грибний кайф додає десяту частину своєї сили (тож може підняти вас вище 10-го рівня, до 15), SMV його знижує, а кожна одиниця алкоголю в крові знижує якість на 1%. Це замінює примітку про те, що не всі коефіцієнти простежено."
+  ],
+  "fi": [
+   "Taidot, valmistamasi laatu: taso, jota peli käyttää laatuun, laskee mukaan vaikutukset. Sienihuuma lisää kymmenesosan voimakkuudestaan (joten se voi nostaa sinut tason 10 yli, enintään 15:een), SMV laskee sitä, ja jokainen veren alkoholiyksikkö laskee laatua 1 %. Tämä korvaa huomautuksen, ettei kaikkia tekijöitä jäljitetty."
+  ]
+ },
+ {
   "version": "2.11.7",
   "date": "2026-12-14",
   "game": "0.5.19",

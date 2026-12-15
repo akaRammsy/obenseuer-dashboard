@@ -3231,5 +3231,7 @@
  "Red bodies": "Punaiset ruumiit",
  "Red things": "Punaiset esineet",
  "Filter this table": "Suodata taulukkoa",
- "All: {0}": "Kaikki: {0}"
+ "All: {0}": "Kaikki: {0}",
+ "The level here counts effects: (level + mushroom high ÷ 10) × (1 − SMV ÷ 200), kept between 0 and 15. A mushroom high can lift you past level 10; SMV pulls you down.": "Taso laskee tässä mukaan vaikutukset: (taso + sienihuuma ÷ 10) × (1 − SMV ÷ 200), välillä 0–15. Sienihuuma voi nostaa sinut tason 10 yli; SMV painaa alas.",
+ "Each point of alcohol in the blood cuts quality by 1%. Machine upgrades add to machine quality.": "Jokainen veren alkoholiyksikkö laskee laatua 1 %. Koneen päivitykset lisäävät koneen laatua."
 }
