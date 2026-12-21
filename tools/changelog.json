@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.11.9",
+  "date": "2026-12-21",
+  "game": "0.5.19",
+  "en": [
+   "Recipe table on wide screens (1700 px and up): the page uses more of the width and long column headers wrap, so all columns fit without side scrolling, also on the Ukrainian page. Headers with and without a sort button now line up."
+  ],
+  "uk": [
+   "Таблиця рецептів на широких екранах (від 1700 px): сторінка займає більше ширини, а довгі заголовки стовпців переносяться, тож усі стовпці вміщаються без прокрутки вбік, і на українській сторінці теж. Заголовки з кнопкою сортування і без неї тепер на одному рівні."
+  ],
+  "fi": [
+   "Reseptitaulukko leveillä näytöillä (1700 px ja yli): sivu käyttää enemmän leveyttä ja pitkät sarakeotsikot rivittyvät, joten kaikki sarakkeet mahtuvat ilman sivuttaisvieritystä, myös ukrainankielisellä sivulla. Lajittelupainikkeelliset ja -painikkeettomat otsikot ovat nyt samalla tasolla."
+  ]
+ },
+ {
   "version": "2.11.8",
   "date": "2026-12-15",
   "game": "0.5.19",

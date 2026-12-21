@@ -460,6 +460,19 @@ export const TESTS = [
     if (/call site|місця виклику|kutsukohtaan/.test(txt)) bad.push(pg + ': old "not traced" line still there'); }
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'recipe-table-fits-1920', bug: 'B50', run: async t => {
+  // UI review O6: at 1920 the recipe table was wider than its box (last header cut) and "Ingredients" sat higher than the sort headers
+  const bad = []; await t.size(1920, 1080);
+  for (const pg of PAGES) {
+    await t.open(pg, '#/recipes', { wait: 1500 });
+    await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.in{max-width:1500px!important}thead th{vertical-align:top!important}</style>")');   // control: old layout
+    const r = await t.ev(`const tb=[...document.querySelectorAll("table")].find(x=>x.offsetWidth>0&&x.tHead&&x.tHead.querySelector(".thb")); const w=tb.parentElement;
+      const tops=[...tb.tHead.querySelectorAll("th")].slice(0,3).map(th=>{ const n=document.createTreeWalker(th,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.data.trim()?1:3}).nextNode(); const r=document.createRange(); r.selectNodeContents(n); return Math.round(r.getBoundingClientRect().top); });
+      return {over: w.scrollWidth-w.clientWidth, tops}`);
+    if (r.over > 1) bad.push(`${pg}: table ${r.over}px wider than its box`);
+    if (Math.max(...r.tops) - Math.min(...r.tops) > 2) bad.push(`${pg}: header text tops ${r.tops}`); }
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'hours-day-clears-header-sort', bug: 'B47', run: async t => {
   // picking a day or time sets the page's own order (open soonest first), so it clears a header sort; the search keeps it
   const bad = [];

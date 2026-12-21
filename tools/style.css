@@ -852,3 +852,7 @@ dialog.lpbar h2{font-size:.85rem;margin:0}dialog.lpbar .lpgrid{display:flex;gap:
 .tfilt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
 .tfilt input{flex:1 1 180px;max-width:320px}
 tr.tfh{display:none}
+/* wide screens: room for the recipe table; headers wrap instead of widening columns (B50) */
+@media (min-width:1700px){.in,.tb-in{max-width:1640px}.livepromo{max-width:1600px}}
+thead th,thead th.n,thead .thb{white-space:normal}
+thead th{vertical-align:middle}
