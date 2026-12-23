@@ -1,5 +1,19 @@
 [
  {
+  "version": "2.11.11",
+  "date": "2026-12-23",
+  "game": "0.5.19",
+  "en": [
+   "Help: the “?” button and the Guide links now scroll to the guide for that page. Before, only the general guide opened in the right place."
+  ],
+  "uk": [
+   "Довідка: кнопка «?» і посилання на посібники тепер прокручують до посібника потрібної сторінки. Раніше на правильному місці відкривався лише загальний посібник."
+  ],
+  "fi": [
+   "Ohje: ”?”-painike ja opaslinkit vierittävät nyt kyseisen sivun oppaaseen. Aiemmin vain yleinen opas avautui oikeasta kohdasta."
+  ]
+ },
+ {
   "version": "2.11.10",
   "date": "2026-12-23",
   "game": "0.5.19",

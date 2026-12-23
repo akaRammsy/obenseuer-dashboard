@@ -818,6 +818,26 @@ export const TESTS = [
       if (r.both.length) bad.push(`${pg} at ${w}px: in the bar and the menu: ${r.both}`); } }
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'help-links-scroll', bug: 'B57', timeout: 90000, run: async t => {
+  // help cards shared their ids with the hidden page headings, so "?" and the Guide links scrolled nowhere
+  const bad = [];
+  const at = id => t.ev(`const a=document.querySelector("#tab-help .hcard#${id}"); if(!a) return "no card"; const r=a.getBoundingClientRect(), gap=Math.round(r.top-document.querySelector(".topbar").getBoundingClientRect().bottom);
+    const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2; return gap>=0&&(gap<=40||(end&&r.top<innerHeight-60)) ? "" : gap+"px from the bar"`);
+  for (const w of [375, 1366]) { await t.touch(w < 760); await t.size(w, 812);
+    for (const pg of PAGES) {
+      await t.open(pg, '#/tenement', { wait: 900 });
+      await t.brk('document.querySelectorAll("#tab-help .hcard").forEach(a=>{ const h=document.createElement("h2"); h.id=a.id; h.hidden=true; document.body.prepend(h); })');
+      await t.ev('document.getElementById("helpBtn").click(); return 1'); await t.sleep(400);
+      let r = await at('help-tenement'); if (r) bad.push(`${pg} at ${w}px, "?" on Tenement: ${r}`);
+      const links = await t.ev('[...document.querySelectorAll("#tab-help .hpick a[href^=\\"#/help/\\"]")].map(a=>a.getAttribute("href"))');
+      if (links.length !== 13) bad.push(`${pg}: ${links.length} Guide links`);
+      for (const h of links) { await t.ev(`scrollTo(0,0); document.querySelector('#tab-help .hpick a[href="${h}"]').click(); return 1`); await t.sleep(250);
+        r = await at('help-' + h.slice(7)); if (r) bad.push(`${pg} at ${w}px, ${h}: ${r}`); } } }
+  await t.open(undefined, '#/help/crime', { wait: 1400 });   // opened directly from a saved link
+  const r = await at('help-crime'); if (r) bad.push('direct link: ' + r);
+  const dup = await t.ev('[...document.querySelectorAll("main [id]")].map(e=>e.id).filter((x,i,a)=>a.indexOf(x)!==i)'); if (dup.length) bad.push('ids used twice: ' + dup);
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'repo-hygiene', run: async t => {
   const list = [path.join(HERE, '..', 'qa', 'forbidden.txt'), path.join(HERE, '..', '..', 'obenseuer', 'qa', 'forbidden.txt')].find(p => fs.existsSync(p));
   if (!list) return { skip: 'forbidden-word list is local only (qa/forbidden.txt)' };

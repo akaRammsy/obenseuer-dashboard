@@ -595,7 +595,7 @@
   <div class="hpick"><b>About</b><span class="hbtns"><a class="lnk" href="#/help/about">Guide</a><a class="lnk" href="#/about">Open page</a></span></div>
   </div>
   <div class="hdeep">
-<article class="hcard" id="h-general">
+<article class="hcard" id="help-general">
  <h3>General</h3>
  <p class="hlead">How the dashboard works everywhere: tabs, settings, language, item pages, map links, Live mode and tips.</p>
  <h4>What you see</h4>
@@ -627,7 +627,7 @@
   <li>Clicking “No more tips” by accident. It ends all tips until you press “Restart all tips” here or “Show the tips again” in Settings.</li>
  </ul>
 </article>
-<article class="hcard" id="h-recipes">
+<article class="hcard" id="help-recipes">
  <h3>Recipes</h3>
  <p class="hlead">Find what is worth crafting, with cost, sell price, fail chance and profit at your own prices.</p>
  <h4>What you see</h4>
@@ -657,7 +657,7 @@
   <li>Trusting profit while “Count fail chance” is off in Settings.</li>
  </ul>
 </article>
-<article class="hcard" id="h-sourcing">
+<article class="hcard" id="help-sourcing">
  <h3>Resources</h3>
  <p class="hlead">Find where to get any item: shops, crafting, gathering, farming and more.</p>
  <h4>What you see</h4>
@@ -685,7 +685,7 @@
   <li>Forgetting that machines, fuel and power are not costed.</li>
  </ul>
 </article>
-<article class="hcard" id="h-map">
+<article class="hcard" id="help-map">
  <h3>Map</h3>
  <p class="hlead">The game’s own maps with layers for shops, loot, people, ore and door codes.</p>
  <h4>What you see</h4>
@@ -713,7 +713,7 @@
   <li>Looking for where a key is found. The files name the key a door needs, but not where the key lies.</li>
  </ul>
 </article>
-<article class="hcard" id="h-traders">
+<article class="hcard" id="help-traders">
  <h3>Traders</h3>
  <p class="hlead">See every trader with their prices, what they buy and sell, cash and restocks.</p>
  <h4>What you see</h4>
@@ -742,7 +742,7 @@
   <li>Forgetting that RM traders show prices in RM.</li>
  </ul>
 </article>
-<article class="hcard" id="h-money">
+<article class="hcard" id="help-money">
  <h3>Money</h3>
  <p class="hlead">Understand the two currencies, exchange offices and banks, jobs and gambling.</p>
  <h4>What you see</h4>
@@ -771,7 +771,7 @@
   <li>Reading est. numbers as sure income.</li>
  </ul>
 </article>
-<article class="hcard" id="h-tenement">
+<article class="hcard" id="help-tenement">
  <h3>Tenement</h3>
  <p class="hlead">Plan the renovation of your tenement step by step, with costs, materials and rent.</p>
  <h4>What you see</h4>
@@ -801,7 +801,7 @@
   <li>Expecting level V to be buyable. It has no price yet in version 0.5.19.</li>
  </ul>
 </article>
-<article class="hcard" id="h-survival">
+<article class="hcard" id="help-survival">
  <h3>Survival</h3>
  <p class="hlead">Look up needs, food, drink, medicine, disease, radiation, mood and shelf life.</p>
  <h4>What you see</h4>
@@ -830,7 +830,7 @@
   <li>Trusting the radiation calculator through walls. It ignores walls.</li>
  </ul>
 </article>
-<article class="hcard" id="h-skills">
+<article class="hcard" id="help-skills">
  <h3>Skills</h3>
  <p class="hlead">See how skills grow, what a level gives, and which crafts level you fastest.</p>
  <h4>What you see</h4>
@@ -857,7 +857,7 @@
   <li>Expecting exact times. Craft times are read as game seconds and assume you are sober.</li>
  </ul>
 </article>
-<article class="hcard" id="h-quests">
+<article class="hcard" id="help-quests">
  <h3>Quests</h3>
  <p class="hlead">Browse quests, achievements and people from the game files.</p>
  <h4>What you see</h4>
@@ -884,7 +884,7 @@
   <li>Expecting real achievement names. They are made from the game’s ids.</li>
  </ul>
 </article>
-<article class="hcard" id="h-hours">
+<article class="hcard" id="help-hours">
  <h3>Hours</h3>
  <p class="hlead">See which shops and traders are open at a chosen in-game day and time.</p>
  <h4>What you see</h4>
@@ -910,7 +910,7 @@
   <li>Looking for vending machines or O-Market. They have no hours in the game files.</li>
  </ul>
 </article>
-<article class="hcard" id="h-animals">
+<article class="hcard" id="help-animals">
  <h3>Animals</h3>
  <p class="hlead">Plan an animal farm and see what slaughtering gives.</p>
  <h4>What you see</h4>
@@ -932,7 +932,7 @@
   <li>Forgetting that slaughtering needs an axe.</li>
  </ul>
 </article>
-<article class="hcard" id="h-crime">
+<article class="hcard" id="help-crime">
  <h3>Crime</h3>
  <p class="hlead">Compare scam profit with the risk, check expensive goods, and see what an arrest costs.</p>
  <h4>What you see</h4>
@@ -959,7 +959,7 @@
   <li>Trusting jail formulas. They come from the game’s code and were not checked in play.</li>
  </ul>
 </article>
-<article class="hcard" id="h-about">
+<article class="hcard" id="help-about">
  <h3>About &amp; sources</h3>
  <p class="hlead">Learn where the data comes from, how to read the numbers, and what is still unknown.</p>
  <h4>What you see</h4>
@@ -2281,7 +2281,7 @@ function applyRoute(){
   prevHash=h;
   if($("detail").open){ $("detail").close(); }
   const hp=h.match(/^#\/help\/(\w+)$/);
-  if(hp){ showTab("help"); const go=()=>{ const a=$("h-"+hp[1]); if(!a || location.hash!==h) return; a.scrollIntoView({block:"start"}); a.classList.add("hflash"); setTimeout(()=>a.classList.remove("hflash"),1600); }; setTimeout(go,60); if(!booted) setTimeout(go,700); return; }
+  if(hp){ showTab("help"); const go=()=>{ const a=$("help-"+hp[1]); if(!a || location.hash!==h) return; a.scrollIntoView({block:"start"}); a.classList.add("hflash"); setTimeout(()=>a.classList.remove("hflash"),1600); }; setTimeout(go,60); if(!booted) setTimeout(go,700); return; }
   const t=(h.match(/^#\/(\w+)$/)||[])[1] || LEGACY[h.slice(1)] || curTab;
   const changed=t!==curTab;
   showTab(TABS.includes(t)?t:"recipes");
@@ -4200,7 +4200,7 @@ function gsIndex(){
     const x=out[out.length-1]; x.ins=r.i.map(([k])=>nm(k)); x.outs=r.o.map(([k])=>nm(k)); x.m=gsNorm(x.ins.join(" ")+" "+x.outs.join(" ")); });
   MI.forEach((m,i)=>add("st",m.n,L("gs_station"),{h:"#/m/"+i},m.n0));
   if(MLD) try{ for(const x of gmIndex()) add("pl",x.label,"",{map:x.label}); }catch(e){}
-  document.querySelectorAll("#tab-help .hcard").forEach(c=>{ const h=c.querySelector("h3"); if(h) add("hp",h.textContent.trim(),L("gs_guide"),{h:"#/help/"+c.id.slice(2)}); });
+  document.querySelectorAll("#tab-help .hcard").forEach(c=>{ const h=c.querySelector("h3"); if(h) add("hp",h.textContent.trim(),L("gs_guide"),{h:"#/help/"+c.id.slice(5)}); });
   return gsIdx=out;
 }
 const GSG=[["fv","gs_favs"],["rv","gs_recent"],["pg","gs_pages"],["it","gs_items"],["rc","gs_recipes"],["st","gs_stations"],["pl","gs_places"],["hp","gs_helps"]];
