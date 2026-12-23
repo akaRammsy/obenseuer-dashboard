@@ -1,5 +1,31 @@
 [
  {
+  "version": "2.11.10",
+  "date": "2026-12-23",
+  "game": "0.5.19",
+  "en": [
+   "Phones: the top bar takes two rows instead of four, about half the height. The theme switch, the UA mod and the install button are now in the More menu, and jumping to a section stops below the bar.",
+   "Phones: labels and levels on the tenement drawing are large enough to read, and long labels in table cards no longer run into the next line.",
+   "Item map: shop names no longer print over each other. Every dot stays; tap one, or zoom in, to see its name.",
+   "Wide screens: the Live mode note fits beside an open item instead of disappearing behind it.",
+   "Small phones and narrow windows: no page is wider than the screen any more. Below 1024 px, the theme switch, the UA mod and the install button are in the More menu, so the top bar buttons no longer overlap."
+  ],
+  "uk": [
+   "Телефони: верхня панель займає два рядки замість чотирьох, приблизно вдвічі менше місця. Перемикач теми, «UA mod» і кнопка встановлення тепер у меню «Ще», а перехід до розділу зупиняється під панеллю.",
+   "Телефони: підписи й рівні на кресленні будинку достатньо великі, щоб їх прочитати, а довгі підписи в картках таблиць більше не наїжджають на наступний рядок.",
+   "Карта предмета: назви крамниць більше не накладаються одна на одну. Усі точки лишаються; торкніться точки або наблизьте карту, щоб побачити назву.",
+   "Широкі екрани: повідомлення про режим Live вміщується поруч із відкритим предметом, а не ховається за ним.",
+   "Малі телефони й вузькі вікна: сторінки більше не ширші за екран. На екранах, вужчих за 1024 px, перемикач теми, «UA mod» і кнопка встановлення — у меню «Ще», тож кнопки верхньої панелі більше не накладаються."
+  ],
+  "fi": [
+   "Puhelimet: yläpalkki vie kaksi riviä neljän sijaan, noin puolet korkeudesta. Teeman vaihto, UA mod ja asennuspainike ovat nyt Lisää-valikossa, ja osioon siirtyminen pysähtyy palkin alapuolelle.",
+   "Puhelimet: vuokratalon piirroksen tekstit ja tasot ovat tarpeeksi suuria luettaviksi, eivätkä taulukkokorttien pitkät otsikot enää mene seuraavan rivin päälle.",
+   "Esineen kartta: kauppojen nimet eivät enää mene päällekkäin. Kaikki pisteet näkyvät; napauta pistettä tai lähennä karttaa, niin näet nimen.",
+   "Leveät näytöt: Live-tilan ilmoitus mahtuu avatun esineen viereen eikä jää sen taakse.",
+   "Pienet puhelimet ja kapeat ikkunat: sivut eivät enää ole näyttöä leveämpiä. Alle 1024 px leveällä näytöllä teeman vaihto, UA mod ja asennuspainike ovat Lisää-valikossa, joten yläpalkin painikkeet eivät enää mene päällekkäin."
+  ]
+ },
+ {
   "version": "2.11.9",
   "date": "2026-12-21",
   "game": "0.5.19",

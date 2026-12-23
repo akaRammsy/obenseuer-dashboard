@@ -302,7 +302,7 @@ label.chg::after{content:"●";color:var(--accent);font-size:.7rem;margin-left:2
   .tb-in::after{content:"";order:2;flex-basis:100%;height:0}
   .nav{order:3;flex:1 1 0;height:42px}
   .navmore{order:4;height:42px}
-  .navmenu{right:-12px;width:min(320px,100vw);max-height:70dvh}
+  .navmenu{right:-12px;width:min(320px,calc(100vw - 72px))}
   .navmenu a{padding:13px 18px}
   .brand{flex:1}
   .in{padding:0 12px}
@@ -317,7 +317,8 @@ label.chg::after{content:"●";color:var(--accent);font-size:.7rem;margin-left:2
   table.cards tr.avail td:first-child{box-shadow:none}
   table.cards td{border:0;padding:4px 0 4px 38%;min-width:0!important;width:100%!important;text-align:left!important;white-space:normal;position:relative;min-height:28px}
   table.cards td[data-l=""],table.cards td.rc,table.cards tr.cat td,table.cards td[colspan]{padding-left:0}
-  table.cards td::before{content:attr(data-l);position:absolute;left:0;top:6px;width:35%;font:700 .7rem/1.6 var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+  table.cards td{display:flow-root}   /* contains the floated label, so long labels make the row taller */
+  table.cards td::before{content:attr(data-l);float:left;margin:2px 0 0 -61.3%;width:56.5%;font:700 .7rem/1.6 var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
   table.cards td[data-l=""]::before,table.cards td.rc::before,table.cards tr.cat td::before,table.cards td[colspan]::before{content:none}
   table.cards td.rc{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
   table.cards .pval{justify-content:flex-start}
@@ -373,6 +374,7 @@ td.ing .ingp img.ico{margin-right:4px}
 @media (min-width:1280px){
   dialog#detail:not(:modal){position:fixed;inset:var(--bar-h) 0 0 auto;margin:0;height:calc(100dvh - var(--bar-h));width:min(46vw,820px);z-index:35;border-left:1px solid var(--line-s)}
   body.split .hero>.in,body.split main .in{margin-right:min(46vw,820px);margin-left:0;max-width:none}
+  body.split .livepromo{width:auto;max-width:none;margin-left:20px;margin-right:calc(min(46vw,820px) + 20px)}
 }
 td.ing .ingp{display:inline-block;max-width:100%;line-height:1.5}
 td.ing{min-width:220px}
@@ -706,7 +708,12 @@ body.mapfull .fab{display:none}
 
 /* phone fit: long selects and card text */
 @media (max-width:760px){
-  .controls label.inl{flex-wrap:wrap;max-width:100%;min-width:0}
+  .controls label.inl,.toolbar label.inl{flex-wrap:wrap;max-width:100%;min-width:0}
+  .toolbar .toggle{max-width:100%}
+  .toolbar .toggle input[type=number]{min-width:0}
+  .ref li{overflow-wrap:anywhere}
+  .hcard dl{grid-template-columns:fit-content(45%) minmax(0,1fr)}
+  .hcard dt{overflow-wrap:anywhere}
   .controls select,.controls input:not([type=checkbox]):not([type=radio]),.toolbar select{max-width:100%;min-width:0}
   table.cards .ingp,table.cards td{white-space:normal;overflow-wrap:anywhere}
 }
@@ -856,3 +863,37 @@ tr.tfh{display:none}
 @media (min-width:1700px){.in,.tb-in{max-width:1640px}.livepromo{max-width:1600px}}
 thead th,thead th.n,thead .thb{white-space:normal}
 thead th{vertical-align:middle}
+/* same width as barMenuMq in template.html */
+@media (max-width:1023px){.tb-in{gap:8px;padding-inline:12px}.tb-r #uaBtn,.tb-r #instBtn,.tb-r #themeBtn{display:none!important}}
+/* phones: top bar in two rows (brand, languages, search, help / tabs, More, settings) */
+.navmenu button{all:unset;box-sizing:border-box;display:block;width:100%;padding:11px 16px;color:var(--ink);cursor:pointer;font:700 .8rem/1.2 var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.navmenu button:hover,.navmenu button:focus-visible{background:var(--surface2);box-shadow:inset 3px 0 var(--acc)}
+.navmenu button[aria-checked=true]::after{content:" ✓"}
+@media (max-width:760px){
+  html{scroll-padding-top:116px}
+  .tb-in{gap:4px;padding-top:4px}
+  .tb-r{display:contents}
+  .brand{min-width:0;overflow:hidden;font-size:1rem}
+  .langsw{margin-right:0}
+  #helpBtn{order:1}
+  .tb-r #setBtnTop{order:5;font-size:1.4rem}
+  .nav,.navmore{height:44px}
+  .tb-r .iconbtn{font-size:1.4rem}
+  .navmenu button{padding:13px 18px}
+  .brand::before{flex:none}
+}
+/* no room for the name: only the square is shown, the link keeps its text for screen readers */
+@media (max-width:370px){.brand{font-size:0!important}.brand::before{margin:0}}
+@media (max-width:413px){.topbar:has(#liveBtn:not([data-st=off])) .brand{font-size:0}}
+/* phones: drawing labels stay readable at the small drawing size; levels as digits to fit */
+.bpic .lvnum{display:none}
+@media (max-width:760px){
+  .bpic .lvrom{display:none}
+  .bpic .lvnum{display:inline}
+  .bpic .lvpill{x:-16px;width:32px}
+  .bpic .lvtag{transform:translateY(-34px) scale(2)}
+}
+@media (max-width:600px){
+  .bpband text{font-size:38px}
+  .bpic .lvtag{transform:translateY(-68px) scale(3)}
+}

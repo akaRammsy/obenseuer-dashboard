@@ -173,6 +173,7 @@ export const TESTS = [
   t.eq(r[1], 'dashed', 'planned level outline'); } },
 
 { name: 'hidden-buttons-hide', bug: 'B14', run: async t => {
+  await t.size(1366);   // below 1024 px the install button is always in More
   await t.open(undefined, '#/i/10620');
   await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.iconbtn[hidden]{display:grid!important}</style>")');
   const vis = await t.ev('[...document.querySelectorAll(".topbar [hidden], #detail [hidden]")].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.id||e.className)');
@@ -473,6 +474,95 @@ export const TESTS = [
     if (Math.max(...r.tops) - Math.min(...r.tops) > 2) bad.push(`${pg}: header text tops ${r.tops}`); }
   t.ok(!bad.length, bad.join('; ')); } },
 
+{ name: 'phone-top-bar-two-rows', bug: 'B51', run: async t => {
+  // UI review O1: the sticky bar took a quarter of a phone screen; buttons moved into More must still work from there
+  const bad = [];
+  for (const w of [375, 371, 360]) { await t.size(w, 812); await t.touch(true);
+    for (const pg of PAGES) {
+      await t.open(pg, '#/recipes', { wait: 1000 });
+      if (pg === PAGES[2]) await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.tb-r{display:flex!important;flex:1 0 100%}</style>")');
+      const r = await t.ev(`const shown=e=>e.getClientRects().length>0; const bar=[...document.querySelectorAll(".tb-r button, .tb-r .langsw>*")].filter(shown);
+        const blank=bar.filter(b=>!b.innerText.trim()).map(b=>b.id), br=document.querySelector(".brand");
+        document.getElementById("navMoreBtn").click();
+        const menu=[...document.querySelectorAll("#navMenu [data-barbtn]")].map(b=>[b.dataset.barbtn,b.innerText.trim(),Math.round(b.getBoundingClientRect().height)]);
+        const mr=document.getElementById("navMenu").getBoundingClientRect(); if(mr.left<0||mr.right>innerWidth) menu.push(["menu off the screen","",0]);
+        const lost=[...document.querySelectorAll(".tb-r button")].filter(b=>!b.hidden&&b.id!=="liveBtn"&&!shown(b)&&!menu.some(m=>m[0]===b.id)).map(b=>b.id);
+        document.getElementById("navMoreBtn").click();
+        return {h:document.querySelector(".topbar").offsetHeight, blank, lost, menu, brand:br.scrollWidth-br.clientWidth, sq:parseFloat(getComputedStyle(br,"::before").width), ua:document.querySelector("#uaBtn .lbl").textContent, shown:[...document.querySelectorAll("#nav a")].filter(a=>!a.classList.contains("ov")).length}`);
+      if (r.h > 110) bad.push(`${pg} at ${w}px: top bar ${r.h}px high`);
+      if (r.blank.length) bad.push(`${pg} at ${w}px: blank buttons ${r.blank}`);
+      if (r.lost.length) bad.push(`${pg} at ${w}px: not in the bar or the menu: ${r.lost}`);
+      if (r.brand > 1) bad.push(`${pg} at ${w}px: name cut by ${r.brand}px`);
+      if (r.sq !== 10) bad.push(`${pg} at ${w}px: brand square ${r.sq}px wide`);
+      if (r.menu.find(m => m[0] === 'uaBtn')?.[1].toLowerCase() !== r.ua.toLowerCase()) bad.push(`${pg}: More does not call the mod "${r.ua}"`);
+      if (r.shown < 1) bad.push(`${pg} at ${w}px: no tab in the bar`);
+      for (const [id, txt, h] of r.menu) if (!txt || h < 44) bad.push(`${pg} menu ${id}: "${txt}" ${h}px`); } }
+  await t.open(undefined, '#/recipes', { wait: 900 });
+  const act = await t.ev(`const go=id=>{ document.getElementById("navMoreBtn").click(); const b=document.querySelector('[data-barbtn="'+id+'"]'); if(!b) return false; b.click(); return true; };
+    const a=document.documentElement.dataset.theme, ok=go("themeBtn"), b=document.documentElement.dataset.theme; go("uaBtn"); return {ok, theme:a!==b, ua:document.getElementById("uaDlg").open, menu:document.getElementById("navMenu").hidden}`);
+  if (!act.ok || !act.theme) bad.push('theme entry in More does nothing'); if (!act.ua) bad.push('UA mod entry in More does not open it'); if (!act.menu) bad.push('More stays open');
+  await t.open(undefined, '#/survival', { wait: 900 });   // the section jump must stop below the bar
+  const top = await t.ev(`document.getElementById("fabSec").click(); const b=[...document.querySelectorAll("[data-fabgo]")][2], h=document.getElementById(b.dataset.fabgo); b.click(); await new Promise(r=>setTimeout(r,1500)); return h.getBoundingClientRect().top-document.querySelector(".topbar").getBoundingClientRect().bottom`);
+  if (top < 0 || top > 40) bad.push(`section jump: heading ${Math.round(top)}px from the bar`);
+  await t.open(undefined, '#/recipes', { wait: 900 });
+  await t.ev('document.getElementById("navMoreBtn").click(); return 1'); await t.size(390, 812);
+  if (!(await t.ev('document.getElementById("navMenu").contains(document.activeElement)'))) bad.push('turning the phone takes the keyboard focus out of the open menu');
+  const kept = await t.ev('document.querySelectorAll("#navMenu [data-barbtn]").length'); if (kept < 2) bad.push(`turning the phone with More open leaves ${kept} button entries`);
+  const gear = await t.ev('["setBtnTop","helpBtn"].map(i=>getComputedStyle(document.getElementById(i)).fontSize)'); if (gear[0] !== gear[1]) bad.push('icon sizes differ: ' + gear);
+  for (const [w, st] of [[375, 'wait'], [360, 'ok'], [320, 'off']]) { await t.size(w, 812);
+    const o = await t.ev(`document.getElementById("liveBtn").dataset.st="${st}"; const b=document.querySelector(".brand"), z=parseFloat(getComputedStyle(b).fontSize); return z?b.scrollWidth-b.clientWidth:0`); if (o > 1) bad.push(`name cut by ${o}px at ${w}px, Live ${st}`); }
+  await t.touch(false);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'phone-labels-readable', bug: 'B52', run: async t => {
+  // UI review O3: drawing labels were 4-8 px on phones; long card labels ran into the next line
+  const bad = [];
+  for (const [pg, w] of [[PAGES[0], 360], [PAGES[1], 481], [PAGES[2], 375]]) { await t.size(w, 812);
+    await t.open(pg, '#/tenement', { wait: 1200 });
+    if (pg === PAGES[2]) await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.bpband text{font-size:26px!important}.bpic .lvtag{transform:none!important}table.cards td::before{float:none!important;position:absolute;left:0;top:6px;margin:0!important;width:35%!important}</style>")');
+    for (const v of ['front', 'apt', 'first', 'base', 'roof', 'yard']) {
+      const o = await t.ev(`document.querySelector('#bpTabs [data-bpv="${v}"]').click(); const st=document.getElementById("bpStage").getBoundingClientRect(), out=[];
+        const T=[...document.querySelectorAll("#bpSvg text")].filter(x=>x.getClientRects().length).map(x=>[x,x.getBoundingClientRect()]);
+        for(const [x,r] of T){ const px=parseFloat(getComputedStyle(x).fontSize)*x.getScreenCTM().a; if(px<11) out.push(x.textContent+" "+px.toFixed(1)+"px"); if(r.left<st.left-1||r.right>st.right+1||r.bottom>st.bottom+1) out.push(x.textContent+" outside the drawing"); }
+        const P=[...T.filter(([x])=>x.closest(".bpband")).map(([,r])=>r), ...[...document.querySelectorAll("#bpSvg .lvpill")].map(x=>x.getBoundingClientRect())];
+        for(let i=0;i<P.length;i++) for(let j=i+1;j<P.length;j++) if(Math.min(P[i].right,P[j].right)-Math.max(P[i].left,P[j].left)>1&&Math.min(P[i].bottom,P[j].bottom)-Math.max(P[i].top,P[j].top)>1) out.push("labels overlap");
+        for(const p of document.querySelectorAll("#bpSvg .lvpill")) for(const c of document.querySelectorAll("#bpSvg .bpic circle")){ if(p.closest(".bpic")===c.closest(".bpic")) continue; const a=p.getBoundingClientRect(), b=c.getBoundingClientRect(); if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1) out.push(p.closest(".bpic").dataset.bpi+" level under "+c.closest(".bpic").dataset.bpi); }
+        return [...new Set(out)].slice(0,3)`);
+      if (o.length) bad.push(`${pg} ${v}: ${o.join(', ')}`); }
+    for (const h of ['#/survival', '#/tenement', '#/money']) {
+      await t.ev(`location.hash="${h}"; return 1`); await t.sleep(700);
+      const o = await t.ev(`const out=[]; for(const td of document.querySelectorAll("table.cards td")){ if(!td.offsetHeight) continue; const c=getComputedStyle(td,"::before"); if(!c.content||c.content==="none"||!td.dataset.l) continue;
+          const lh=parseFloat(c.lineHeight), w=parseFloat(c.width), s=document.createElement("span"); s.textContent=td.dataset.l; s.style.cssText="position:absolute;visibility:hidden;display:block;width:"+w+"px;font:"+c.font+";text-transform:"+c.textTransform+";letter-spacing:"+c.letterSpacing;
+          document.body.append(s); const need=s.offsetHeight; s.remove(); if(need>td.clientHeight) out.push(td.dataset.l+" "+need+">"+td.clientHeight); }
+        return [...new Set(out)].slice(0,3)`);
+      if (o.length) bad.push(`${pg} ${h}: label taller than its row: ${o.join(', ')}`); } }
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'item-map-labels-apart', bug: 'B53', run: async t => {
+  // UI review O4: shop names on the item map were drawn over each other; every dot must stay
+  await t.size(375, 812); await t.open(undefined, '#/i/10620', { wait: 2500 });
+  await t.brk('const l=olMap.getLayers().getArray().find(l=>l.getDeclutter&&l.getSource().getFeatures); l.declutter_=false; l.changed(); await new Promise(r=>setTimeout(r,400))');
+  const r = await t.ev(`const lay=olMap.getLayers().getArray().find(l=>l.getSource().getFeatures); const c=document.createElement("canvas").getContext("2d"); c.font="12px system-ui,sans-serif";
+    let tree=null; olMap.once("postrender",e=>{ tree=e.frameState.declutter||e.frameState.declutterTree; }); olMap.renderSync();
+    const t0=tree&&(tree.all?tree:Object.values(tree)[0]), all=t0&&t0.all().map(b=>[b.minX,b.minY,b.maxX,b.maxY]);
+    const F=lay.getSource().getFeatures(), L=F.map(f=>{ const p=olMap.getPixelFromCoordinate(f.getGeometry().getCoordinates()), w=c.measureText(f.getStyle().getText().getText()).width/2; return [p[0]-w,p[1]-22,p[0]+w,p[1]-10]; }), drawn=all||L;   // no label tree: every name is drawn
+    const hits=B=>{ let n=0; for(let i=0;i<B.length;i++) for(let j=i+1;j<B.length;j++) if(Math.min(B[i][2],B[j][2])>Math.max(B[i][0],B[j][0])&&Math.min(B[i][3],B[j][3])>Math.max(B[i][1],B[j][1])) n++; return n; };
+    return {n:F.length, would:hits(L), drawn:drawn.length, over:hits(drawn), dots:F.every(f=>f.getStyle().getImage().getDeclutterMode()==="none")}`);
+  t.ok(r.would > 0, 'test item no longer has colliding names, pick another: ' + JSON.stringify(r));
+  t.ok(r.drawn > 0 && r.drawn < r.n && r.over === 0, 'names collide: ' + JSON.stringify(r));
+  t.ok(r.dots, 'dots can disappear with their names'); } },
+
+{ name: 'live-banner-beside-item', bug: 'B54', run: async t => {
+  // UI review O5: the open item panel covered the end of the Live banner
+  const bad = [];
+  for (const w of [1280, 1366, 1920]) { await t.size(w, 768);
+    for (const pg of PAGES) { await t.open(pg, '#/i/10620', { wait: 1200 });
+      await t.ev('document.getElementById("livePromo").hidden=false; return 1');
+      if (pg === PAGES[2]) await t.brk('document.getElementById("livePromo").style.margin="8px auto 0"; document.getElementById("livePromo").style.width="calc(100% - 40px)"');
+      const r = await t.ev(`const p=document.getElementById("livePromo"), d=document.getElementById("detail").getBoundingClientRect(), R=p.getBoundingClientRect(); return {split:document.body.classList.contains("split"), over:Math.round(R.right-d.left), w:R.width, in:[...p.children].every(e=>e.getBoundingClientRect().right<=R.right+1)}`);
+      if (!r.split) bad.push(`${pg} at ${w}px: panel not beside the page`); else if (r.over > 0 || r.w < 200 || !r.in) bad.push(`${pg} at ${w}px: ${JSON.stringify(r)}`); } }
+  t.ok(!bad.length, bad.join('; ')); } },
+
 { name: 'hours-day-clears-header-sort', bug: 'B47', run: async t => {
   // picking a day or time sets the page's own order (open soonest first), so it clears a header sort; the search keeps it
   const bad = [];
@@ -592,7 +682,7 @@ export const TESTS = [
   for (const h of ['#/recipes', '#/map', '#/traders', '#/quests', '#/tenement']) {
     await t.open(undefined, h, { wait: 1300 }); const o = await t.ev(probe); if (o.length) bad.push(`${h}: ${o.length} small: ${o.slice(0, 6).join(', ')}`);
     const sw = await t.ev('document.documentElement.scrollWidth'); if (sw > 376) bad.push(`${h} wider than the phone: ${sw}px`); }
-  await t.brk('const b=document.querySelector(".topbar .iconbtn"); for (const k of ["min-height","height","min-width","width"]) b.style.setProperty(k,"20px","important")');
+  await t.brk('const b=document.getElementById("gsBtn"); for (const k of ["min-height","height","min-width","width"]) b.style.setProperty(k,"20px","important")');
   const o = await t.ev(probe); if (o.length) bad.push('after load: ' + o[0]);
   await t.touch(false);
   t.ok(!bad.length, bad.join('; ')); } },
@@ -692,6 +782,40 @@ export const TESTS = [
       const o = await t.ev(probe); if (o.length) bad.push(`${th} ${h}: ${o.join(' | ')}`); } }
   await t.brk('document.head.insertAdjacentHTML("beforeend","<style>main .muted,main .note{color:#777!important}main td{color:#666!important}</style>")');
   const o = await t.ev(probe); if (o.length && t.control) bad.push('control: ' + o[0]);
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'small-phone-page-width', bug: 'B55', timeout: 90000, run: async t => {
+  // UI review O8: number fields, a long select, a long formula word and long help terms made some pages wider than a 320 px screen
+  const bad = [];
+  await t.touch(true); await t.size(320, 640);
+  for (const pg of PAGES) {
+    await t.open(pg, '#/recipes', { wait: 900 });
+    if (pg === PAGES[2]) await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.toolbar .toggle{max-width:none!important}.toolbar .toggle input[type=number]{min-width:auto!important}.ref li{overflow-wrap:normal!important}.hcard dl{grid-template-columns:max-content 1fr!important}</style>")');
+    for (const h of [...await t.ev('[...document.querySelectorAll("#nav a")].map(a=>a.getAttribute("href"))'), '#/help/general']) {
+      await t.ev(`location.hash=${JSON.stringify(h)}; return 1`); await t.sleep(500);
+      const sw = await t.ev('document.documentElement.scrollWidth'); if (sw > 321) bad.push(`${pg} ${h}: ${sw}px wide`); } }
+  t.ok(!bad.length, bad.join('; ')); } },
+
+{ name: 'mid-width-top-bar', bug: 'B56', timeout: 120000, run: async t => {
+  // UI review O9: between phone and desktop width the bar buttons overlapped and widened the page; fullest state: longest tab open, Live on, install offered
+  const bad = [];
+  await t.touch(true);
+  for (const w of [761, 800, 900, 1023, 1024]) { await t.size(w);
+    for (const pg of PAGES) {
+      await t.open(pg, '#/about', { wait: 900 });
+      if (pg === PAGES[1]) await t.brk('document.head.insertAdjacentHTML("beforeend","<style>.tb-r #uaBtn,.tb-r #themeBtn{display:inline-flex!important}.tb-in{gap:16px!important}</style>")');
+      await t.ev('const l=document.getElementById("liveBtn"); l.dataset.st="ok"; document.getElementById("liveNew").hidden=false; document.getElementById("instBtn").hidden=false; return 1'); await t.sleep(300);
+      const r = await t.ev(`const shown=e=>e.getClientRects().length>0, nm=e=>e.id||e.textContent.trim(), v=[...document.querySelectorAll(".topbar a,.topbar button,.topbar b")].filter(shown), hit=[];
+        v.forEach((a,i)=>v.slice(i+1).forEach(b=>{ if(a.contains(b)||b.contains(a)) return; const p=a.getBoundingClientRect(), q=b.getBoundingClientRect();
+          if(Math.min(p.right,q.right)-Math.max(p.left,q.left)>1&&Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)>1) hit.push(nm(a)+" over "+nm(b)); }));
+        const sw=document.documentElement.scrollWidth; document.getElementById("navMoreBtn").click();
+        const menu=[...document.querySelectorAll("#navMenu [data-barbtn]")].map(b=>b.dataset.barbtn), both=menu.filter(id=>shown(document.getElementById(id)));
+        const lost=[...document.querySelectorAll(".tb-r button")].filter(b=>!b.hidden&&!shown(b)&&!menu.includes(b.id)).map(b=>b.id);
+        return {sw, hit, both, lost}`);
+      if (r.sw > w + 1) bad.push(`${pg} at ${w}px: ${r.sw}px wide`);
+      if (r.hit.length) bad.push(`${pg} at ${w}px: ${r.hit.join(', ')}`);
+      if (r.lost.length) bad.push(`${pg} at ${w}px: not in the bar or the menu: ${r.lost}`);
+      if (r.both.length) bad.push(`${pg} at ${w}px: in the bar and the menu: ${r.both}`); } }
   t.ok(!bad.length, bad.join('; ')); } },
 
 { name: 'repo-hygiene', run: async t => {

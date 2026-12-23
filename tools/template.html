@@ -601,7 +601,7 @@
  <h4>What you see</h4>
  <ul>
   <li>A top bar with all pages as tabs. If they do not fit, the rest go into the “More” menu.</li>
-  <li>On the right: the language switch, the Live button, ⚙ Settings and a light or dark theme button.</li>
+  <li>On the right: the language switch, the Live button, ⚙ Settings and a light or dark theme button. On phones and in narrow windows, the theme button, the UA mod and the install button are in the “More” menu.</li>
   <li>Item names are underlined links. They open a page for that item: who buys it, how to make it, and a map.</li>
   <li>A 📍 next to a shop name shows that shop on the map.</li>
   <li>The “?” button opens the help for the page you are on.</li>
@@ -1294,7 +1294,7 @@
  <span data-k="mappin">Pin the map</span>
  <span data-k="tipmore">More about this page</span>
  <span data-k="tipend">End tour</span>
- <span data-k="tip_nav">The sections of the guide. Drag a tab to put the ones you use most first.</span>
+ <span data-k="tip_nav">The sections of the guide. Drag a tab to put the ones you use most first. On phones and in narrow windows, the More menu also holds the UA mod, the install button and the theme switch.</span>
  <span data-k="tip_rq">Search a recipe, an ingredient or a workstation. The table shows profit per batch at your prices.</span>
  <span data-k="tip_ronly">Tick this, then tick your workstations in ⚙ Settings, to see only what you can make right now.</span>
  <span data-k="tip_rname">Click a recipe name for a step-by-step guide: what to buy, where, and a map.</span>
@@ -1934,10 +1934,10 @@ function showMap(){
     for(const p of Object.values(mapData)) if(p.m===mapSel){
       const kind = p.mach.length&&!p.buy.length&&!p.sell.length?"mach":p.learn.length&&!p.buy.length&&!p.sell.length?"learn":p.gather.length&&!p.buy.length&&!p.sell.length?"gather":p.buy.length&&p.sell.length?"both":p.buy.length?"buy":"sell";
       const f=new ol.Feature({geometry:new ol.geom.Point(p.xy)}); f.set("p",p);
-      f.setStyle(new ol.style.Style({image:new ol.style.Circle({radius:8,fill:new ol.style.Fill({color:COL[kind]}),stroke:new ol.style.Stroke({color:"#fff",width:2})}),
+      f.setStyle(new ol.style.Style({image:new ol.style.Circle({radius:8,declutterMode:"none",fill:new ol.style.Fill({color:COL[kind]}),stroke:new ol.style.Stroke({color:"#fff",width:2})}),
         text:new ol.style.Text({text:p.label.split(" — ")[0],offsetY:-16,font:"12px system-ui,sans-serif",fill:new ol.style.Fill({color:"#fff"}),stroke:new ol.style.Stroke({color:"#000",width:3})})}));
       src.addFeature(f); }
-    layers.push(new ol.layer.Vector({source:src}));
+    layers.push(new ol.layer.Vector({source:src,declutter:true}));   // colliding names hide, dots stay; a tap shows the name
     const pop=new ol.Overlay({element:$("mpop"),offset:[10,-10],positioning:"bottom-left"});
     olMap=new ol.Map({target:el,layers,overlays:[pop],controls:olCtl(),view:new ol.View({projection:proj,extent:M.extent,constrainOnlyCenter:true,resolutions:M.res.concat([M.res[M.res.length-1]/2]),enableRotation:false})});
     const ext=src.getExtent();
@@ -2336,8 +2336,10 @@ document.addEventListener("drop", e=>{ if(!tabDrag) return; const a=e.target.clo
   store("taborder", ord); applyTabOrder(); fitNav(); navMenu(false); });
 document.addEventListener("click", e=>{ if(e.target.closest("#tabOrderReset")){ store("taborder", null); applyTabOrder(); fitNav(); } });
 applyTabOrder();
+// narrow: these top-bar buttons live in the More menu; each entry clicks the real button
+const BAR_IN_MENU = ["uaBtn","instBtn","themeBtn"], barMenuMq = matchMedia("(max-width:1023px)");
 function fitNav(){
-  const nav=$("nav"), more=$("navMore"), menu=$("navMenu"), as=[...nav.querySelectorAll("a")];
+  const nav=$("nav"), more=$("navMore"), menu=$("navMenu"), as=[...nav.querySelectorAll("a")], inMenu=menu.contains(document.activeElement);
   as.forEach(a=>a.classList.remove("ov")); more.hidden=true;
   if(nav.scrollWidth<=nav.clientWidth+1){ menu.innerHTML=""; navMenu(false); return; }
   more.hidden=false;
@@ -2354,15 +2356,21 @@ function fitNav(){
   const cur=sel>=0 && as[sel]; if(cur && !cur.classList.contains("ov") && cur.getBoundingClientRect().right>edge()){ cur.classList.add("ov"); mb.firstChild.textContent=cur.textContent.trim()+" "; } else mb.firstChild.textContent=mb.dataset.lbl;
   const ov=as.filter(a=>a.classList.contains("ov"));
   menu.innerHTML=ov.map((a,i)=>`${i&&a.classList.contains("gs")?'<hr role="separator">':""}<a role="menuitem" tabindex="-1" href="${a.getAttribute("href")}">${a.innerHTML}</a>`).join("");
+  if(!menu.hidden){ navMenuBar(menu); if(inMenu) navItems()[0].focus(); }
 }
+function navMenuBar(m){
+  m.querySelectorAll(".mbar").forEach(x=>x.remove()); if(!barMenuMq.matches) return;
+  m.insertAdjacentHTML("beforeend", '<hr class="mbar" role="separator">'+BAR_IN_MENU.map($).filter(b=>!b.hidden).map(b=>{ const on=b.getAttribute("aria-pressed");
+    return `<button type="button" class="mbar" role="${on===null?"menuitem":"menuitemcheckbox"}"${on===null?"":` aria-checked="${on}"`} tabindex="-1" data-barbtn="${b.id}">${esc((b.querySelector(".lbl")||{}).textContent||b.getAttribute("aria-label"))}</button>`; }).join("")); }
+const navItems = () => [...$("navMenu").querySelectorAll('[role^="menuitem"]')];
 function navMenu(open,focus){
-  const b=$("navMoreBtn"), m=$("navMenu"); b.setAttribute("aria-expanded",!!open); m.hidden=!open;
-  if(open && focus){ const f=m.querySelector("a"); if(f) f.focus(); }
+  const b=$("navMoreBtn"), m=$("navMenu"); b.setAttribute("aria-expanded",!!open); m.hidden=!open; if(open) navMenuBar(m);
+  if(open && focus){ const f=navItems()[0]; if(f) f.focus(); }
 }
 $("navMoreBtn").addEventListener("click", ()=>navMenu($("navMenu").hidden, true));
 $("navMoreBtn").addEventListener("keydown", e=>{ if(e.key==="ArrowDown"){ e.preventDefault(); navMenu(true,true); } });
-$("navMenu").addEventListener("click", e=>{ if(e.target.closest("a")){ navMenu(false); $("navMoreBtn").focus(); } });
-$("navMenu").addEventListener("keydown", e=>{ const it=[...$("navMenu").querySelectorAll("a")], i=it.indexOf(document.activeElement);
+$("navMenu").addEventListener("click", e=>{ const it=e.target.closest("a,[data-barbtn]"); if(!it) return; navMenu(false); $("navMoreBtn").focus(); if(it.dataset.barbtn) $(it.dataset.barbtn).click(); });
+$("navMenu").addEventListener("keydown", e=>{ const it=navItems(), i=it.indexOf(document.activeElement);
   if(e.key==="Escape"){ e.preventDefault(); navMenu(false); $("navMoreBtn").focus(); return; }
   if(e.key==="Tab"){ navMenu(false); return; }
   const j = e.key==="ArrowDown"?(i+1)%it.length : e.key==="ArrowUp"?(i-1+it.length)%it.length : e.key==="Home"?0 : e.key==="End"?it.length-1 : -1;
@@ -2450,7 +2458,7 @@ const BPV = {
 const BPBANDS = [["roof",[462,20,100,96],"bpb_roof"],["apt",[112,118,800,480],"bpb_apt"],["first",[112,598,800,96],"bpb_first"],["base",[112,694,800,98],"bpb_base"]];
 // the game's own upgrade-level icons (level_*.png), placed on the drawings by us for orientation; each shows the level you reach with your Done + Plan ticks
 const BPI = {front:{Stairwell:[512,470],Elevator:[614,330],Facade:[800,450]},
-  apt:{Small_Walls:[190,330],Small_Kitchen:[415,262],Small_Bathroom:[322,345],Small_Heating:[190,482],Small_Water:[628,372],Small_Electricity:[512,440],Small_Balcony:[222,562],Large_Balcony_Back:[800,242]},
+  apt:{Small_Walls:[190,330],Small_Kitchen:[415,262],Small_Bathroom:[322,345],Small_Heating:[160,482],Small_Water:[628,372],Small_Electricity:[512,440],Small_Balcony:[254,562],Large_Balcony_Back:[800,242]},
   first:{Player_Extension_Front:[222,242],Player_Extension_Back:[800,562],Shop_Bathroom:[612,375]},
   base:{Sauna:[150,165],Electricity:[135,318],Heating:[252,322],Shrooms:[210,482],Basement:[500,455],Workshop:[560,270],Water:[720,400],Mines:[445,676]},
   roof:{Roof:[512,415]}, yard:{Courtyard:[300,690],Sauna_and_pier:[485,112]}};
@@ -2476,7 +2484,7 @@ function renderBP(){
     const d=ks.filter(k=>rDone[k]).length, p=ks.reduce((m,k,i)=>rPlan[k]&&!rDone[k]?i+1:m,0), lv=Math.max(d,p), cls=lv===0?(avail(ks[0])?"avail":"none"):d>=lv?"done":"plan";
     const key=bpView+g, bump=bpLast[key]!=null&&bpLast[key]!==lv; bpLast[key]=lv; const x=RN[ks[0]], R=["","I","II","III","IV","V","VI"];
     return `<g class="bpic s-${cls}${bump?" bump":""}" data-bpi="${g}" role="button" tabindex="0" transform="translate(${cx} ${cy})"><title>${esc(x.a)} · ${lv?esc(RN[ks[lv-1]].rk):"—"} (${esc(L(cls==="done"?"bp_isdone":cls==="plan"?"bp_unplan":"bp_doplan"))})</title>
-      <circle r="44"/><image href="${bpLvImg(g,lv)}" x="-34" y="-34" width="68" height="68" preserveAspectRatio="xMidYMid meet"/><rect class="lvpill" x="-22" y="34" width="44" height="18" rx="9"/><text y="48" text-anchor="middle">${lv?R[lv]:"0"}/${R[ks.length]}</text></g>`; }).join(""));
+      <circle r="44"/><image href="${bpLvImg(g,lv)}" x="-34" y="-34" width="68" height="68" preserveAspectRatio="xMidYMid meet"/><g class="lvtag"><rect class="lvpill" x="-22" y="34" width="44" height="18" rx="9"/><text class="lvrom" y="48" text-anchor="middle">${lv?R[lv]:"0"}/${R[ks.length]}</text><text class="lvnum" y="48" text-anchor="middle">${lv}/${ks.length}</text></g></g>`; }).join(""));
   const groups=[]; for(const g of V.g){ const ks=bpKeys([g]); if(ks.length) groups.push({g,ks,x:RN[ks[0]]}); }
   $("bpSide").innerHTML = `<h3>${esc(L(V.k))}</h3><p class="note small">${esc(L("bpl_plan"))}</p>` + groups.map(({g,ks,x})=>`<div class="bpg" data-bpg="${g}"><span class="bpn">${esc(x.a)}${x.apt?` <span class="muted">· ${esc(L("bpper"))}</span>`:""}</span><span class="bppips">${ks.map(k=>{ const c=rDone[k]?"done":rPlan[k]?"plan":avail(k)?"avail":"lock"; return `<button type="button" class="s-${c}" data-bpk="${k}" aria-pressed="${!!(rDone[k]||rPlan[k])}" title="${esc(RN[k].rk)} · ${esc(L(rDone[k]?"bp_isdone":rPlan[k]?"bp_unplan":"bp_doplan"))}">${esc(RN[k].rk.split(" - ")[0])}</button>`; }).join("")}</span></div>`).join("");
 }
@@ -4175,7 +4183,7 @@ document.addEventListener("click", e=>{
     const hs=fabHeads(); hs.forEach((h,i)=>{ if(!h.id) h.id="sec-"+curTab+"-"+i; });
     m.innerHTML=hs.map(h=>`<button type="button" role="menuitem" class="${h.tagName==="H2"?"h2":""}" data-fabgo="${h.id}">${esc(h.textContent.trim())}</button>`).join("");
     m.hidden=false; $("fabSec").setAttribute("aria-expanded","true"); const f=m.querySelector("button"); if(f) f.focus(); return; }
-  const g=e.target.closest("[data-fabgo]"); if(g){ const h=$(g.dataset.fabgo); fabClose(); if(h){ const y=h.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h"))||56)-12; scrollTo({top:y,behavior:"smooth"}); } return; }
+  const g=e.target.closest("[data-fabgo]"); if(g){ const h=$(g.dataset.fabgo); fabClose(); if(h){ const y=h.getBoundingClientRect().top+scrollY-document.querySelector(".topbar").offsetHeight-12; scrollTo({top:y,behavior:"smooth"}); } return; }
   if(!e.target.closest("#fab")) fabClose();
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") fabClose(); });
